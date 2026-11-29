@@ -85,7 +85,8 @@ Vor dem Start wählt er Grün, Gelb oder Rot (Schlaf, Rücken, Energie):
 - **Zirkel:** automatischer Ablauf Arbeit → Pause → nächste Übung → … → Rundenpause, mit Countdown, Ansage der nächsten Übung und Signaltönen 3-2-1. In Runde 1 trägt er nach jeder Übung kurz die Wiederholungen ein (optional überspringbar).
 - **Cardio:** Timer für die Gesamtdauer mit Abschnitten (z. B. 20 Min Rudern, dann 10 Min Rad, Wechsel-Signal). Für Intervalle ein Ablauf mit Belastung und Erholung.
 - **Mobilität:** Auswahl aus mehreren YouTube-Mobilitätsvideos (z. B. kurz, sanft, Rücken) je nach Tagesform. Das Video öffnet sich in YouTube, danach tippt er „Erledigt“. Ohne Internet: eingebauter Ablauf mit den 6 Ersatzübungen, je 30 Sekunden mit Timer.
-- Immer verfügbar: Pause, Übung überspringen, Übung tauschen (Alternativübung aus den Daten), Einheit vorzeitig beenden (zählt als Kurzversion, wenn mindestens die Hälfte geschafft ist).
+- Immer verfügbar: Pause, Übung überspringen, Übung tauschen (Alternativübung aus den Daten), Einheit vorzeitig beenden.
+- **Wann eine Einheit zählt:** Übersprungene Übungen zählen nicht als geschafft. Eine Einheit zählt für die Wochenziele nur, wenn mindestens die Hälfte ihrer Arbeit erledigt ist: bei Kraft die Hälfte der Arbeitssätze, beim Zirkel die Hälfte der Stationen, beim Cardio die Hälfte der Minuten. Dann zählt sie als Kurzversion, egal ob vorzeitig beendet oder viel übersprungen. Darunter wird sie im Verlauf als „angefangen“ gespeichert (die eingetragenen Sätze zählen für die Progression), aber nicht für das Wochenziel. Die App sagt das freundlich, z. B. „Gut angefangen. Für das Wochenziel zählt es ab der Hälfte.“ Getauschte Übungen zählen voll.
 - Vor dem Start zeigt jede Einheit ihre **Dauer**. Er kann wählen: **Kurz**, **Normal** oder **Mehr** (Mehr = 1 Satz oder 1 Runde zusätzlich, nur bei Grün).
 
 ### 4. Nach jeder Einheit
