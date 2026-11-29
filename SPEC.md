@@ -116,6 +116,7 @@ Liste aller Übungen mit Suche, gruppiert nach Bereich (Beine, Drücken, Ziehen,
 - Einträge für Körpergewicht (täglich möglich), Taille (alle 2 Wochen), Haltungsfoto (alle 4 Wochen), Ruhepuls und Morgensteifigkeit in Minuten.
 - Kalenderansicht der Woche und des Monats mit allen Einheiten. Serie der alkoholfreien Tage.
 - Alle 4 Wochen (in der leichten Woche) ein geführter **Test** mit den Messungen aus dem Trainingsplan, ergänzt um VO2max, Ruhepuls und optional Schlaf (Werte von der Garmin-Uhr).
+- **2.000-m-Rudertest** im Test: Er rudert 2.000 m zügig, aber kontrolliert (6–7 von 10, gleiche Klappe) und trägt **Zeit** und **Durchschnittspuls** ein. Die App vergleicht beide Werte mit dem letzten Test und bewertet sie zusammen: schneller bei gleichem oder niedrigerem Puls = fitter („8 Sekunden schneller bei gleichem Puls – du bist fitter“). Schneller mit deutlich höherem Puls wird nicht als Fortschritt gewertet, sondern neutral benannt („diesmal härter gezogen“). Im Verlauf: Kurve für Zeit und Kurve für Puls.
 
 ### 8. Einstellungen
 
