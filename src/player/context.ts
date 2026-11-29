@@ -1,5 +1,6 @@
 import { plan } from '../data';
-import type { Exercise } from '../data/types';
+import type { EquipmentDefaults, Exercise } from '../data/types';
+import type { Training } from './training';
 import type { AppSettings } from '../db/db';
 import { toISODate } from '../logic/dates';
 import type { PlanContext, SessionVariant } from '../logic/sessionPlan';
@@ -15,10 +16,22 @@ export function makeContext(
   variant: SessionVariant,
   extra: Partial<PlanContext> = {},
   today = new Date(),
+  training?: Training,
 ): PlanContext {
-  const week = currentWeek(settings, today);
+  const week = training ? training.state.trainingWeek : currentWeek(settings, today);
   const phase = phaseForWeek(plan, week);
-  return { plan, phase, week, weekInPhase: weekInPhase(phase, week), lightWeek: isLightWeek(plan, week), variant, ...extra };
+  const lightWeek = training ? training.state.light : isLightWeek(plan, week);
+  return {
+    plan,
+    phase,
+    week,
+    weekInPhase: weekInPhase(phase, week),
+    lightWeek,
+    variant,
+    ladderSteps: training?.ladderSteps,
+    ladderFallback: training?.ladderFallback,
+    ...extra,
+  };
 }
 
 export function todayISO(): string {
@@ -26,8 +39,8 @@ export function todayISO(): string {
 }
 
 /** Weights that can be set up at home for this exercise (empty: no weight). */
-export function weightOptionsFor(ex: Exercise): WeightOption[] {
-  const eq = plan.equipmentDefaults;
+export function weightOptionsFor(ex: Exercise, equipment?: EquipmentDefaults): WeightOption[] {
+  const eq = equipment ?? plan.equipmentDefaults;
   if (ex.equipment.includes('barbell')) return barbellOptions(eq.barbell.barKg, eq.barbell.plates);
   if (ex.equipment.includes('dumbbell') || ex.optionalEquipment?.includes('dumbbell')) {
     return dumbbellOptions(eq.dumbbell.handleKg, eq.dumbbell.plates, ex.dumbbells ?? 2);

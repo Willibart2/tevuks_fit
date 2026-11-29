@@ -65,6 +65,13 @@ describe('strength plan', () => {
     const p = buildStrengthPlan(w('strength_a'), ctx(6, 'normal', { ladderSteps: { press: 3 } }), getExercise);
     expect(p.blocks[1].exerciseId).toBe('db_bench_press');
   });
+  test('side plank follows its ladder (knees → feet), floor press as fallback without a rack', () => {
+    const b = buildStrengthPlan(w('strength_b'), ctx(1, 'normal', { ladderSteps: { side_plank: 1 } }), getExercise);
+    expect(b.blocks.find((x) => x.exerciseId === 'side_plank')?.variantId).toBe('feet');
+    const a = buildStrengthPlan(w('strength_a'), ctx(20, 'normal', { ladderSteps: { press: 4 }, ladderFallback: { press: true } }), getExercise);
+    expect(a.blocks[1].exerciseId).toBe('barbell_floor_press');
+  });
+
   test('strength B ends with tibialis raise', () => {
     expect(buildStrengthPlan(w('strength_b'), ctx(1), getExercise).blocks.at(-1)?.exerciseId).toBe('tibialis_raise');
   });
@@ -91,14 +98,19 @@ describe('circuit', () => {
 });
 
 describe('cardio minutes', () => {
-  test('phase 1 easy: 20 min in week 1, +5 per week up to 25', () => {
+  test('phase 1 easy: 20 min first, +5 in a new week if the last one was easy, up to 25', () => {
     expect(cardioMinutes('easy', ctx(1), 15)).toBe(20);
-    expect(cardioMinutes('easy', ctx(2), 15)).toBe(25);
-    expect(cardioMinutes('easy', ctx(3), 15)).toBe(25);
+    expect(cardioMinutes('easy', ctx(2), 15, { plannedMin: 20, effort: 5, sameWeek: false })).toBe(25);
+    expect(cardioMinutes('easy', ctx(2), 15, { plannedMin: 20, effort: 5, sameWeek: true })).toBe(20);
+    expect(cardioMinutes('easy', ctx(2), 15, { plannedMin: 20, effort: 8, sameWeek: false })).toBe(20);
+    expect(cardioMinutes('easy', ctx(3), 15, { plannedMin: 25, sameWeek: false })).toBe(25);
+  });
+  test('a new phase starts at its lower value', () => {
+    expect(cardioMinutes('easy', ctx(5), 15, { plannedMin: 25, sameWeek: false })).toBe(30);
   });
   test('light week ×0.7, short version, more +5', () => {
-    expect(cardioMinutes('easy', ctx(4), 15)).toBe(20); // 25 × 0.7 ≈ 17.5 → 20 (rounded to 5)
-    expect(cardioMinutes('long', ctx(6), 30)).toBe(45);
+    expect(cardioMinutes('easy', ctx(4), 15, { plannedMin: 25, sameWeek: false })).toBe(20); // 25 × 0.7 ≈ 17.5 → 20
+    expect(cardioMinutes('long', ctx(6), 30, { plannedMin: 40, sameWeek: false })).toBe(45);
     expect(cardioMinutes('easy', ctx(6, 'short'), 15)).toBe(15);
     expect(cardioMinutes('easy', ctx(1, 'more'), 15)).toBe(25);
   });

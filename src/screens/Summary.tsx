@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { exerciseName, getExercise, text } from '../data';
-import type { SetRecord } from '../db/db';
+import type { AppSettings, SetRecord } from '../db/db';
+import { ProgressSuggestions } from './ProgressSuggestions';
 import { lastSetsForExercise, updateSession, useSession } from '../db/sessions';
 import { useI18n } from '../i18n/useI18n';
 import { improvements, pacePer500 } from '../logic/compare';
@@ -9,7 +10,7 @@ import { formatClock } from '../logic/timer';
 import { workoutById } from '../player/engine';
 import { href } from '../router';
 
-export function Summary({ id }: { id: string }) {
+export function Summary({ id, settings }: { id: string; settings: AppSettings }) {
   const { t, lang, num } = useI18n();
   const data = useSession(id);
   const session = data?.session;
@@ -98,6 +99,8 @@ export function Summary({ id }: { id: string }) {
           </ul>
         </section>
       )}
+
+      <ProgressSuggestions session={session} sets={sets} effort={effort} settings={settings} />
 
       {byExercise.size > 0 && (
         <section className="card">

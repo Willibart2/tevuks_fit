@@ -2,7 +2,7 @@
 // never through Dexie directly, so a sync layer can be added later.
 // Every record carries a unique id and an updatedAt timestamp for that reason.
 import Dexie, { type EntityTable } from 'dexie';
-import type { Lang, Location } from '../data/types';
+import type { EquipmentDefaults, Lang, Location } from '../data/types';
 import type { SessionVariant, CardioSegment } from '../logic/sessionPlan';
 
 export interface BaseRecord {
@@ -30,6 +30,36 @@ export interface AppSettings extends BaseRecord {
   location: Location;
   /** Remembered choice for walks ("with poles"). */
   nordicWalking: boolean;
+  /** Before this hour only quiet sessions are suggested at home. */
+  quietBeforeHour: number;
+  /** Manual correction: from the week starting on weekStart the training week is `week`. */
+  manualWeek?: { weekStart: string; week: number };
+  /** Manual corrections per calendar week (Monday ISO date). */
+  weekOverrides: Record<string, 'done' | 'repeat' | 'travel'>;
+  /** Home equipment (defaults from plan.json). */
+  equipment?: EquipmentDefaults;
+}
+
+/** One record per calendar day. */
+export interface DayLog extends BaseRecord {
+  /** id = YYYY-MM-DD */
+  location?: Location;
+  mobility?: boolean;
+  alcoholFree?: boolean;
+}
+
+/**
+ * Accepted progression decisions. Ids: "ex:<exerciseId>" (weight),
+ * "ladder:<ladderId>" (step), "circuit" (level).
+ */
+export interface ProgressRecord extends BaseRecord {
+  weightKg?: number;
+  step?: number;
+  /** Ladder: use the fallback exercise (e.g. floor press without a rack). */
+  fallback?: boolean;
+  level?: number;
+  /** Date (YYYY-MM-DD) the decision was taken. */
+  since: string;
 }
 
 /**
@@ -64,6 +94,9 @@ export interface SessionRecord extends BaseRecord {
   };
   circuit?: { level: number; rounds: number };
   walk?: { minutes: number; nordic: boolean };
+  /** Traffic light chosen before the session. */
+  ampel?: 'green' | 'yellow' | 'red';
+  ampelReason?: 'sleep' | 'back' | 'energy';
 }
 
 export interface SetRecord extends BaseRecord {
@@ -92,6 +125,8 @@ export class TevuksDb extends Dexie {
   sessions!: EntityTable<SessionRecord, 'id'>;
   sets!: EntityTable<SetRecord, 'id'>;
   active!: EntityTable<ActiveRecord, 'id'>;
+  dayLog!: EntityTable<DayLog, 'id'>;
+  progress!: EntityTable<ProgressRecord, 'id'>;
 
   constructor(name = 'tevuks_fit') {
     super(name);
@@ -103,6 +138,14 @@ export class TevuksDb extends Dexie {
       sessions: 'id, date, workoutId, updatedAt',
       sets: 'id, sessionId, exerciseId, date, updatedAt',
       active: 'id',
+    });
+    this.version(3).stores({
+      settings: 'id',
+      sessions: 'id, date, workoutId, updatedAt',
+      sets: 'id, sessionId, exerciseId, date, updatedAt',
+      active: 'id',
+      dayLog: 'id, updatedAt',
+      progress: 'id, updatedAt',
     });
   }
 }

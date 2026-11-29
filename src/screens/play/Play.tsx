@@ -46,6 +46,8 @@ export async function finishWorkout(a: Active, settings: AppSettings) {
     mainDevice: settings.isMainDevice,
     cardio,
     circuit: a.kind === 'circuit' ? { level: a.plan.level, rounds: a.plan.rounds } : undefined,
+    ampel: a.ampel,
+    ampelReason: a.ampelReason,
   });
   await clearActive();
   signalDone({ sound: settings.sound, vibration: settings.vibration });

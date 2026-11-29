@@ -83,3 +83,16 @@ export function useActive<T>(): { loaded: boolean; data: T | undefined } {
   const row = useLiveQuery(async () => ({ row: await db.active.get('current') }), []);
   return { loaded: row !== undefined, data: row?.row?.data as T | undefined };
 }
+
+/** All earlier sessions of one exercise, newest first, each with its sets. */
+export async function exerciseHistory(exerciseId: string, limit = 3, database: TevuksDb = db) {
+  const sets = await database.sets.where('exerciseId').equals(exerciseId).toArray();
+  const bySession = new Map<string, SetRecord[]>();
+  for (const s of sets) bySession.set(s.sessionId, [...(bySession.get(s.sessionId) ?? []), s]);
+  const sessions = await database.sessions.bulkGet([...bySession.keys()]);
+  return sessions
+    .filter((s): s is SessionRecord => !!s)
+    .sort((a, b) => (b.date === a.date ? b.startedAt - a.startedAt : b.date.localeCompare(a.date)))
+    .slice(0, limit)
+    .map((s) => ({ sessionId: s.id, date: s.date, sets: bySession.get(s.id)!.sort((a, b) => a.setIndex - b.setIndex) }));
+}

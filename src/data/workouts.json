@@ -128,8 +128,8 @@
           "role": "main"
         },
         {
-          "exercise": "side_plank",
-          "role": "core"
+          "role": "core",
+          "ladder": "side_plank"
         },
         {
           "exercise": "lateral_raise",
@@ -199,9 +199,9 @@
           "role": "station"
         },
         {
-          "exercise": "side_plank",
           "role": "station",
-          "halfTimePerSide": true
+          "halfTimePerSide": true,
+          "ladder": "side_plank"
         },
         {
           "exercise": "band_curl",

@@ -10,7 +10,10 @@ export type Route =
   | { name: 'start'; id: string }
   | { name: 'play' }
   | { name: 'summary'; id: string }
-  | { name: 'backfill' };
+  | { name: 'backfill' }
+  | { name: 'choose' }
+  | { name: 'phases' }
+  | { name: 'help'; topic?: string };
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').split('?')[0];
@@ -30,6 +33,12 @@ export function parseHash(hash: string): Route {
       return parts[1] ? { name: 'summary', id: parts[1] } : { name: 'today' };
     case 'backfill':
       return { name: 'backfill' };
+    case 'choose':
+      return { name: 'choose' };
+    case 'phases':
+      return { name: 'phases' };
+    case 'help':
+      return { name: 'help', topic: parts[1] };
     default:
       return { name: 'today' };
   }
@@ -43,6 +52,8 @@ export function href(route: Route): string {
       return `#/start/${encodeURIComponent(route.id)}`;
     case 'summary':
       return `#/summary/${encodeURIComponent(route.id)}`;
+    case 'help':
+      return route.topic ? `#/help/${route.topic}` : '#/help';
     default:
       return `#/${route.name}`;
   }
