@@ -1,15 +1,13 @@
 import { plan, text, workouts } from '../data';
 import { LOCATIONS, type Location } from '../data/types';
 import type { AppSettings } from '../db/db';
-import { useActive } from '../db/sessions';
 import { updateSettings } from '../db/settings';
 import { useI18n } from '../i18n/useI18n';
 import { daysBetween, parseISODate } from '../logic/dates';
 import { cardioMinutes, type CardioIntensity } from '../logic/sessionPlan';
 import { makeContext } from '../player/context';
-import { workoutById, type Active } from '../player/engine';
 import { href } from '../router';
-import { IconChevron, IconPlay } from '../components/Icons';
+import { IconChevron } from '../components/Icons';
 
 /**
  * Stage 2 version of the Today screen: week header, running workout, list of
@@ -17,7 +15,6 @@ import { IconChevron, IconPlay } from '../components/Icons';
  */
 export function Today({ settings }: { settings: AppSettings }) {
   const { t, lang, date } = useI18n();
-  const { data: active } = useActive<Active>();
   const now = new Date();
   const start = parseISODate(settings.startDate);
   const daysToStart = daysBetween(now, start);
@@ -54,16 +51,6 @@ export function Today({ settings }: { settings: AppSettings }) {
           <p className="big">{daysToStart === 1 ? t('today.startsTomorrow') : t('today.startsIn', { count: daysToStart })}</p>
           <p className="muted">{t('today.startsOn', { date: date(start) })}</p>
         </section>
-      )}
-
-      {active && (
-        <a className="suggestion" href={href({ name: 'play' })}>
-          <span className="suggestion-eyebrow">{t('today.running')}</span>
-          <span className="suggestion-title">{text(workoutById(active.workoutId)!.name, lang)}</span>
-          <span className="btn btn-on-accent">
-            <IconPlay /> {t('today.resume')}
-          </span>
-        </a>
       )}
 
       <div className="segmented" role="radiogroup" aria-label={t('today.location')}>

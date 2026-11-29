@@ -79,11 +79,16 @@ export function skipStep(state: TimerState, now: number): TimerState {
   return { ...s, index: s.index + 1, stepStartedAt: t };
 }
 
-/** Adds (or with a negative value removes) time to the current step. */
+/**
+ * Adds (or with a negative value removes) time to the current step by making
+ * the step longer. (Shifting the start time instead would be clipped when more
+ * time is added than has already passed.)
+ */
 export function addTime(state: TimerState, ms: number, now: number): TimerState {
   const s = advance(state, now);
   if (s.index >= s.steps.length) return s;
-  return { ...s, stepStartedAt: s.stepStartedAt + ms };
+  const steps = s.steps.map((st, i) => (i === s.index ? { ...st, durationMs: Math.max(0, st.durationMs + ms) } : st));
+  return { ...s, steps };
 }
 
 export function totalDurationMs(steps: TimerStep[]): number {

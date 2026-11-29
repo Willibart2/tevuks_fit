@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { exerciseCues, exerciseName, getExercise, variantName } from '../../data';
 import type { AppSettings } from '../../db/db';
 import { lastSetsForExercise, saveActive, saveSet } from '../../db/sessions';
 import { useI18n } from '../../i18n/useI18n';
 import { useTimer } from '../../lib/hooks';
+import { signalReminder } from '../../lib/feedback';
 import { pause, resume, startTimer, addTime } from '../../logic/timer';
 import { nearestOption } from '../../logic/weights';
 import { weightOptionsFor, weightOptional } from '../../player/context';
@@ -68,6 +69,19 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
   const [weight, setWeight] = useState<number | undefined>(undefined);
   const [clean, setClean] = useState(true);
   const [picker, setPicker] = useState<'weight' | 'swap' | null>(null);
+  /** "Satz fertig" was tapped but the weight was still missing. */
+  const [pendingLog, setPendingLog] = useState(false);
+  // Reminder if "Set done" was not tapped for a while (SPEC feedback).
+  const setShownAt = useRef({ key: '', at: Date.now(), reminded: false });
+  if (setShownAt.current.key !== setKey) setShownAt.current = { key: setKey, at: Date.now(), reminded: false };
+  const remindAfterMs = 4 * 60_000;
+  const showReminder = active.stage === 'set' && now - setShownAt.current.at > remindAfterMs;
+  useEffect(() => {
+    if (showReminder && !setShownAt.current.reminded) {
+      setShownAt.current.reminded = true;
+      signalReminder(prefs);
+    }
+  });
 
   useEffect(() => {
     if (!loaded) return;
@@ -103,7 +117,13 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
 
   const save = (a: StrengthActive) => saveActive(a);
 
-  const logSet = async () => {
+  const needsWeight = weightOpts.length > 0 && !weightOptional(ex);
+  const logSet = async (kg: number | undefined = weight) => {
+    if (needsWeight && kg === undefined) {
+      setPendingLog(true);
+      setPicker('weight');
+      return;
+    }
     await saveSet({
       sessionId: active.sessionId,
       date: active.date,
@@ -113,7 +133,7 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
       reps: unit === 'reps' ? value : undefined,
       seconds: unit === 'seconds' ? value : undefined,
       meters: unit === 'meters' ? value : undefined,
-      weightKg: weightOpts.length ? weight : undefined,
+      weightKg: weightOpts.length ? kg : undefined,
       clean,
     });
     const next = afterSet(active, Date.now());
@@ -276,6 +296,7 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
       </div>
 
       <div className="player-sheet">
+        {showReminder && <p className="reminder">{t('player.setReminder')}</p>}
         <NumberInput
           value={value}
           onChange={setValue}
@@ -324,11 +345,19 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
           options={weightOpts}
           value={weight}
           allowNone={weightOptional(ex)}
+          title={pendingLog ? t('player.weightFirst') : undefined}
           onPick={(kg) => {
             setWeight(kg);
             setPicker(null);
+            if (pendingLog) {
+              setPendingLog(false);
+              void logSet(kg);
+            }
           }}
-          onClose={() => setPicker(null)}
+          onClose={() => {
+            setPendingLog(false);
+            setPicker(null);
+          }}
         />
       )}
       {picker === 'swap' && (

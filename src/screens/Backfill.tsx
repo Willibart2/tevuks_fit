@@ -23,7 +23,18 @@ export function Backfill({ settings }: { settings: AppSettings }) {
   const [meters, setMeters] = useState('');
   const [hr, setHr] = useState('');
   const [note, setNote] = useState('');
-  const [values, setValues] = useState<Record<string, { reps: string; kg: string }>>({});
+  const [time, setTime] = useState(() => {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  });
+  /** Per exercise: one value per set, and the weight. */
+  const [values, setValues] = useState<Record<string, { sets: string[]; kg: string }>>({});
+  const setValue = (exId: string, i: number, v: string) => {
+    const cur = values[exId] ?? { sets: [], kg: '' };
+    const sets = [...cur.sets];
+    sets[i] = v.replace(/[^0-9]/g, '').slice(0, 3);
+    setValues({ ...values, [exId]: { ...cur, sets } });
+  };
   const workout = workouts.find((w) => w.id === workoutId)!;
 
   const plan = useMemo(() => {
@@ -33,7 +44,8 @@ export function Backfill({ settings }: { settings: AppSettings }) {
 
   const save = async () => {
     const id = newId();
-    const start = parseISODate(date).getTime() + 18 * 3_600_000;
+    const [hh, mm] = time.split(':').map(Number);
+    const start = parseISODate(date).getTime() + ((hh || 18) * 60 + (mm || 0)) * 60_000;
     const min = Number(minutes) || undefined;
     await saveSession({
       id,
@@ -57,10 +69,7 @@ export function Backfill({ settings }: { settings: AppSettings }) {
     if (plan) {
       for (const b of plan.blocks) {
         const v = values[b.exerciseId];
-        const reps = v?.reps
-          .split(/[^0-9]+/)
-          .map(Number)
-          .filter((n) => n > 0);
+        const reps = (v?.sets ?? []).map(Number).filter((n) => n > 0);
         if (!reps || reps.length === 0) continue;
         const kg = Number(v.kg.replace(',', '.')) || undefined;
         const unit = getExercise(b.exerciseId)?.reps.unit ?? 'reps';
@@ -103,6 +112,10 @@ export function Backfill({ settings }: { settings: AppSettings }) {
         <span>{t('backfill.date')}</span>
         <input type="date" value={date} max={today} onChange={(e) => e.target.value && setDate(e.target.value)} />
       </label>
+      <label className="field">
+        <span>{t('backfill.time')}</span>
+        <input type="time" value={time} onChange={(e) => e.target.value && setTime(e.target.value)} />
+      </label>
       <div className="segmented-2" role="radiogroup" aria-label={t('backfill.version')}>
         {(['short', 'normal'] as SessionVariant[]).map((v) => (
           <button key={v} type="button" role="radio" aria-checked={variant === v} className={variant === v ? 'on' : ''} onClick={() => setVariant(v)}>
@@ -137,23 +150,27 @@ export function Backfill({ settings }: { settings: AppSettings }) {
             return (
               <div key={b.exerciseId} className="backfill-row">
                 <span className="result-name">{exerciseName(ex, lang)}</span>
-                <div className="field-grid">
-                  <label className="field">
-                    <span>{t(`player.unit.${ex.reps.unit ?? 'reps'}`)}</span>
-                    <input
-                      inputMode="numeric"
-                      placeholder="15 14"
-                      value={values[b.exerciseId]?.reps ?? ''}
-                      onChange={(e) => setValues({ ...values, [b.exerciseId]: { reps: e.target.value, kg: values[b.exerciseId]?.kg ?? '' } })}
-                    />
-                  </label>
+                <div className="set-inputs">
+                  {Array.from({ length: b.sets }, (_, i) => (
+                    <label key={i} className="field">
+                      <span>{t('backfill.setN', { n: i + 1 })}</span>
+                      <input
+                        inputMode="numeric"
+                        aria-label={`${exerciseName(ex, lang)} – ${t('backfill.setN', { n: i + 1 })} (${t(`player.unit.${ex.reps.unit ?? 'reps'}`)})`}
+                        value={values[b.exerciseId]?.sets[i] ?? ''}
+                        onChange={(e) => setValue(b.exerciseId, i, e.target.value)}
+                      />
+                    </label>
+                  ))}
                   {usesWeight(ex) && (
                     <label className="field">
                       <span>kg</span>
                       <input
                         inputMode="decimal"
                         value={values[b.exerciseId]?.kg ?? ''}
-                        onChange={(e) => setValues({ ...values, [b.exerciseId]: { reps: values[b.exerciseId]?.reps ?? '', kg: e.target.value } })}
+                        onChange={(e) =>
+                          setValues({ ...values, [b.exerciseId]: { sets: values[b.exerciseId]?.sets ?? [], kg: e.target.value } })
+                        }
                       />
                     </label>
                   )}

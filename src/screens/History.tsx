@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { exerciseName, getExercise, text } from '../data';
 import { deleteSession, useSession, useSessions } from '../db/sessions';
 import { useI18n } from '../i18n/useI18n';
+import { locale } from '../i18n';
 import { parseISODate } from '../logic/dates';
 import { workoutById } from '../player/engine';
 import { href } from '../router';
@@ -26,7 +27,7 @@ export function History() {
           {sessions.map((s) => {
             const w = workoutById(s.workoutId);
             const sub = [
-              date(parseISODate(s.date), 'short'),
+              `${date(parseISODate(s.date), 'short')}, ${new Date(s.startedAt).toLocaleTimeString(locale(lang), { hour: '2-digit', minute: '2-digit' })}`,
               s.walk ? t('target.minutesFixed', { n: s.walk.minutes }) + (s.walk.nordic ? ` · ${t('walk.nordicShort')}` : '') : t(`history.status.${s.status}`),
               s.backfilled ? t('history.backfilled') : '',
               !s.mainDevice ? t('history.secondDevice') : '',

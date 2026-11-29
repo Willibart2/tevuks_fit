@@ -16,7 +16,9 @@ export function WeightPicker({
   allowNone,
   onPick,
   onClose,
+  title,
 }: {
+  title?: string;
   options: WeightOption[];
   value: number | undefined;
   allowNone: boolean;
@@ -25,7 +27,7 @@ export function WeightPicker({
 }) {
   const { t, num } = useI18n();
   return (
-    <Sheet title={t('player.weightPick')} onClose={onClose}>
+    <Sheet title={title ?? t('player.weightPick')} onClose={onClose}>
       <div className="weight-list">
         {allowNone && (
           <button type="button" className={`choice ${value === undefined ? 'selected' : ''}`} onClick={() => onPick(undefined)}>

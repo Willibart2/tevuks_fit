@@ -49,25 +49,41 @@ function vibrate(pattern: number | number[]) {
 
 /** Short beep for 3-2-1. */
 export function signalTick(p: FeedbackPrefs) {
-  if (p.sound) tone(880, 0.12);
-  if (p.vibration) vibrate(60);
+  if (p.sound) tone(880, 0.14, 0.45);
+  if (p.vibration) vibrate(80);
 }
 
-/** Step finished (rest over, next exercise, segment change). */
+/** Step finished (rest over, next exercise, segment change): loud and long. */
 export function signalEnd(p: FeedbackPrefs) {
   if (p.sound) {
-    tone(1046, 0.18, 0.3);
-    tone(1318, 0.35, 0.3, 0.2);
+    tone(1046, 0.22, 0.8);
+    tone(1318, 0.22, 0.8, 0.25);
+    tone(1568, 0.5, 0.8, 0.5);
   }
-  if (p.vibration) vibrate([180, 80, 180]);
+  if (p.vibration) vibrate([400, 120, 400, 120, 700]);
+}
+
+/** Gentle reminder (e.g. "Set done" not tapped for a while). */
+export function signalReminder(p: FeedbackPrefs) {
+  if (p.sound) {
+    tone(660, 0.18, 0.5);
+    tone(660, 0.18, 0.5, 0.3);
+  }
+  if (p.vibration) vibrate([200, 150, 200]);
+}
+
+/** Soft click for important buttons. */
+export function signalClick(p: FeedbackPrefs) {
+  if (p.sound) tone(1800, 0.03, 0.12);
+  if (p.vibration) vibrate(10);
 }
 
 /** Whole workout finished. */
 export function signalDone(p: FeedbackPrefs) {
   if (p.sound) {
-    tone(784, 0.15, 0.3);
-    tone(988, 0.15, 0.3, 0.17);
-    tone(1175, 0.4, 0.3, 0.34);
+    tone(784, 0.15, 0.7);
+    tone(988, 0.15, 0.7, 0.17);
+    tone(1175, 0.45, 0.7, 0.34);
   }
   if (p.vibration) vibrate([120, 60, 120, 60, 300]);
 }
