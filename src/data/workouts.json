@@ -140,6 +140,10 @@
           "exercise": "biceps_curl",
           "role": "accessory",
           "optional": true
+        },
+        {
+          "exercise": "tibialis_raise",
+          "role": "accessory"
         }
       ]
     },
@@ -206,6 +210,11 @@
         },
         {
           "exercise": "band_lateral_raise",
+          "role": "station",
+          "optional": true
+        },
+        {
+          "exercise": "tibialis_raise",
           "role": "station",
           "optional": true
         }

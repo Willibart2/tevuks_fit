@@ -47,6 +47,8 @@ export interface Exercise {
   equipment: Equipment[];
   /** Equipment that is helpful but not required. */
   optionalEquipment?: Equipment[];
+  /** Dumbbells held at once: 1 (all plates on one) or 2 (plates split between both). */
+  dumbbells?: 1 | 2;
   reps: { min: number; max: number; unit?: TargetUnit };
   perSide?: boolean;
   restSec: number | null;
@@ -174,12 +176,24 @@ export interface Phase {
 
 export interface TestMeasurement {
   id: string;
+  optional?: boolean;
   name: Text3;
   how: Text3;
 }
 
+export interface PlateSet {
+  kg: number;
+  count: number;
+}
+
+export interface EquipmentDefaults {
+  dumbbell: { handleKg: number; handles: number; plates: PlateSet[] };
+  barbell: { barKg: number; plates: PlateSet[] };
+}
+
 export interface PlanFile {
   startDate: string;
+  equipmentDefaults: EquipmentDefaults;
   quietBeforeHour: number;
   lightWeekEvery: number;
   lightWeek: { setsMinus: number; circuitRoundsMinus: number; cardioFactor: number };

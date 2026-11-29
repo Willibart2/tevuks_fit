@@ -10,6 +10,7 @@
       "dumbbell",
       "bench"
     ],
+    "dumbbells": 1,
     "reps": {
       "min": 12,
       "max": 20
@@ -189,6 +190,7 @@
       "dumbbell",
       "bench"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 12,
       "max": 20
@@ -330,6 +332,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 12,
       "max": 15
@@ -425,6 +428,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 12,
       "max": 15
@@ -521,6 +525,7 @@
       "dumbbell",
       "bench"
     ],
+    "dumbbells": 1,
     "reps": {
       "min": 12,
       "max": 20
@@ -616,6 +621,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 15,
       "max": 25
@@ -659,6 +665,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 15,
       "max": 25
@@ -777,6 +784,49 @@
     }
   },
   {
+    "id": "tibialis_raise",
+    "name": {
+      "en": "Tibialis Raise",
+      "de": "Tibialis Raise (Zehenheben an der Wand)"
+    },
+    "group": "legs",
+    "equipment": [],
+    "reps": {
+      "min": 15,
+      "max": 25
+    },
+    "restSec": 45,
+    "tempo": "1-1-2",
+    "cues": {
+      "lt": [
+        "Nugara prie sienos, kulnai per pėdą nuo sienos",
+        "Kelk pirštus aukštyn, lėtai nuleisk"
+      ],
+      "en": [
+        "Back against the wall, heels a foot length away",
+        "Lift the toes, lower them slowly"
+      ],
+      "de": [
+        "Rücken an die Wand, Fersen eine Fußlänge davor",
+        "Zehenspitzen hoch, langsam ablassen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/pQcvW08rnAk?si=rfb6US0CPw_nVw8A"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "reps"
+    },
+    "note": {
+      "lt": "Stiprina blauzdas ir pėdos skliautą – naudinga esant plokščiapėdystei. Reikia tik sienos.",
+      "en": "Strengthens shins and arches – good for flat feet. Needs only a wall.",
+      "de": "Stärkt Schienbein und Fußgewölbe – gut bei Plattfüßen. Braucht nur eine Wand."
+    }
+  },
+  {
     "id": "split_squat",
     "name": {
       "en": "Split Squat",
@@ -787,6 +837,7 @@
     "optionalEquipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 10,
       "max": 15
@@ -837,6 +888,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 10,
       "max": 15
@@ -883,6 +935,7 @@
     "optionalEquipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 8,
       "max": 12
@@ -1009,6 +1062,7 @@
     "equipment": [
       "dumbbell"
     ],
+    "dumbbells": 2,
     "reps": {
       "min": 30,
       "max": 40,

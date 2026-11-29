@@ -46,9 +46,19 @@ describe('exercises.json', () => {
       'farmers_walk', 'box_squat', 'band_row', 'glute_bridge', 'band_pull_apart', 'band_curl', 'band_lateral_raise',
       'bird_dog', 'barbell_bench_press', 'barbell_floor_press', 'barbell_deadlift', 'barbell_romanian_deadlift',
       'cat_cow', 'open_book', 'half_kneeling_hip_flexor_stretch', 'doorway_chest_stretch', 'wall_slide', 'chin_tuck',
-      'rower', 'bike', 'treadmill_walk', 'elliptical', 'walk',
+      'rower', 'bike', 'treadmill_walk', 'elliptical', 'walk', 'tibialis_raise',
     ];
     for (const id of spec) expect(ids, id).toContain(id);
+  });
+
+  test('every dumbbell exercise says whether it uses one or two dumbbells', () => {
+    for (const ex of exercises) {
+      const usesDumbbell = ex.equipment.includes('dumbbell') || ex.optionalEquipment?.includes('dumbbell');
+      expect(usesDumbbell ? [1, 2] : [undefined], ex.id).toContain(ex.dumbbells);
+    }
+    expect(getExercise('goblet_squat')?.dumbbells).toBe(1);
+    expect(getExercise('one_arm_db_row')?.dumbbells).toBe(1);
+    expect(getExercise('db_bench_press')?.dumbbells).toBe(2);
   });
 
   test('YouTube video ids have 11 characters', () => {
@@ -97,6 +107,13 @@ describe('workouts.json', () => {
       const firstAccessory = roles.indexOf('accessory');
       expect(roles.slice(firstAccessory).every((r) => r === 'accessory' || r === 'finisher')).toBe(true);
     }
+  });
+
+  test('tibialis raise ends strength B and is an optional circuit station', () => {
+    const b = workouts.find((w) => w.id === 'strength_b')!;
+    expect(b.items[b.items.length - 1]).toMatchObject({ exercise: 'tibialis_raise', role: 'accessory' });
+    const circuit = workouts.find((w) => w.id === 'circuit')!;
+    expect(circuit.items.find((i) => i.exercise === 'tibialis_raise')?.optional).toBe(true);
   });
 
   test('cardio splits reference cardio machines', () => {
@@ -148,6 +165,21 @@ describe('plan.json', () => {
       [40, 15, [3, 4], 90],
       [45, 15, [4, 5], 120],
     ]);
+  });
+
+  test('home equipment defaults (as given by the user)', () => {
+    expect(plan.equipmentDefaults.dumbbell).toEqual({
+      handleKg: 2,
+      handles: 2,
+      plates: [{ kg: 2, count: 4 }, { kg: 1, count: 8 }],
+    });
+    expect(plan.equipmentDefaults.barbell).toEqual({ barKg: 15, plates: [{ kg: 10, count: 4 }, { kg: 4, count: 2 }] });
+  });
+
+  test('4-week test includes the Garmin values', () => {
+    const ids = plan.tests.map((t) => t.id);
+    for (const id of ['vo2max', 'resting_hr', 'sleep']) expect(ids).toContain(id);
+    expect(plan.tests.find((t) => t.id === 'sleep')?.optional).toBe(true);
   });
 
   test('test measurements are translated', () => {

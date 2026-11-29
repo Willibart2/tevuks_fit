@@ -39,7 +39,7 @@ Version 1 ist eine rein lokale, offline fähige PWA ohne Server, ohne Login und 
 | Backup | Menüpunkt „Backup exportieren“: eine Datei (ZIP mit JSON + Fotos, z. B. über JSZip), teilbar über das Teilen-Menü des Handys. „Backup importieren“ stellt alles wieder her. Erinnerung alle 30 Tage |
 | Tests | Unit-Tests (Vitest) für Progressionslogik, Timer-Ablauf und Wochenziele. Diese drei Teile müssen fehlerfrei sein |
 
-**Bewusst nicht in Version 1:** Synchronisation zwischen Geräten, Konto und Login, automatische Erkennung von Zahlen auf Fotos, Push-Benachrichtigungen. Der Code soll so aufgebaut sein, dass eine Synchronisation (z. B. Supabase) später nachgerüstet werden kann: alle Datenzugriffe über eine eigene Datenschicht, jeder Eintrag mit eindeutiger ID und Änderungszeitpunkt.
+**Bewusst nicht in Version 1:** Synchronisation zwischen Geräten, Konto und Login, automatische Erkennung von Zahlen auf Fotos, Push-Benachrichtigungen, Anbindung an Garmin (keine API, siehe „Garmin-Uhr“). **Vorgemerkt für Version 2:** Import von Garmin-`.fit`-Dateien (Puls, Dauer, Distanz einer Einheit). Der Code soll so aufgebaut sein, dass eine Synchronisation (z. B. Supabase) später nachgerüstet werden kann: alle Datenzugriffe über eine eigene Datenschicht, jeder Eintrag mit eindeutiger ID und Änderungszeitpunkt.
 
 **Geräte:** Er hat ein iPhone (Arbeit) und ein Android-Handy (privat). Weil die Daten nur lokal liegen, gibt es **ein Hauptgerät fürs Training: das private Android-Handy** (dort gehen auch Vibration und Installation am einfachsten). Beim ersten Start fragt die App, ob dies das Hauptgerät ist. Auf einem zweiten Gerät zeigt sie dauerhaft den Hinweis „Nicht das Hauptgerät: Einträge hier landen nicht im Verlauf“. Ein Gerätewechsel geht über Backup exportieren und importieren.
 
@@ -98,20 +98,42 @@ Vor dem Start wählt er Grün, Gelb oder Rot (Schlaf, Rücken, Energie):
 
 Nach jeder Rudereinheit fotografiert er das Display. In der App: „Foto hinzufügen“ öffnet Kamera oder Galerie, das Foto wird an die Einheit gehängt. Darunter Felder für **Meter**, **Dauer** und optional **Durchschnittspuls**. Er tippt die Werte vom Foto ab. Die App rechnet daraus das Tempo pro 500 m.
 
+**Garmin-Uhr:** Er trägt eine Garmin-Uhr. Es gibt **keine API-Anbindung** (kein Server, kein Konto). Stattdessen:
+
+- Nach **jeder Cardio-Einheit** (Rudern, Rad, Laufband, Crosstrainer, Intervalle) ein Feld **Durchschnittspuls** (optional, von der Uhr abgelesen).
+- Im **4-Wochen-Test** Felder für **VO2max**, **Ruhepuls** und optional **Schlaf** (durchschnittliche Schlafdauer der letzten 7 Tage in Stunden), abgelesen in Garmin Connect.
+- Jeder dieser Werte bekommt im Verlauf eine **eigene Kurve**: Durchschnittspuls pro Cardio-Einheit, VO2max, Ruhepuls, Schlaf.
+- **Version 2:** Import von `.fit`-Dateien aus Garmin Connect, damit Puls und Dauer nicht mehr abgetippt werden müssen.
+
 ### 6. Übungsbibliothek
 
 Liste aller Übungen mit Suche, gruppiert nach Bereich (Beine, Drücken, Ziehen, Rumpf, Haltung, Mobilität, Cardio). Jede Übung: Name, Technikhinweise, Videolinks, letzte Leistung, Bestwert. Der wichtigste Zugang für „wie ging das nochmal?“, auch außerhalb eines Workouts.
 
 ### 7. Verlauf und Körpermaße
 
-- Einfache Kurven: Körpergewicht (7-Tage-Durchschnitt), Taillenumfang, Rudern (Meter pro Einheit, Tempo pro 500 m), Gewicht und Wiederholungen pro Hauptübung, Zirkel-Wiederholungen in Runde 1.
+- Einfache Kurven: Körpergewicht (7-Tage-Durchschnitt), Taillenumfang, Rudern (Meter pro Einheit, Tempo pro 500 m), Durchschnittspuls pro Cardio-Einheit, VO2max, Ruhepuls, Schlaf, Gewicht und Wiederholungen pro Hauptübung, Zirkel-Wiederholungen in Runde 1.
 - Einträge für Körpergewicht (täglich möglich), Taille (alle 2 Wochen), Haltungsfoto (alle 4 Wochen), Ruhepuls und Morgensteifigkeit in Minuten.
 - Kalenderansicht der Woche und des Monats mit allen Einheiten. Serie der alkoholfreien Tage.
-- Alle 4 Wochen (in der leichten Woche) ein geführter **Test** mit den Messungen aus dem Trainingsplan.
+- Alle 4 Wochen (in der leichten Woche) ein geführter **Test** mit den Messungen aus dem Trainingsplan, ergänzt um VO2max, Ruhepuls und optional Schlaf (Werte von der Garmin-Uhr).
 
 ### 8. Einstellungen
 
-Sprache, Hantel-Ausstattung zu Hause: verstellbare Kurzhanteln (Griffgewicht und vorhandene Scheibenpaare) sowie Langhantel (Stangengewicht und Scheiben). Daraus berechnet die App alle möglichen Gewichte, schlägt das nächstmögliche vor und zeigt, welche Scheiben pro Seite aufgesteckt werden (z. B. „je Seite 1 × 2,5 + 1 × 1,25 kg“), Ton und Vibration an/aus, Backup exportieren/importieren, aktuelle Trainingsphase (wird automatisch nach Wochen gezählt, kann manuell gesetzt werden).
+Sprache, Hantel-Ausstattung zu Hause: verstellbare Kurzhanteln (Griffgewicht und vorhandene Scheiben) sowie Langhantel (Stangengewicht und Scheiben). Daraus berechnet die App alle möglichen Gewichte, schlägt das nächstmögliche vor und zeigt, welche Scheiben pro Seite aufgesteckt werden (z. B. „je Seite 1 × 2 + 1 × 1 kg“). Sie unterscheidet Übungen mit **einer** Kurzhantel (Goblet Squat, einarmiges Rudern) und mit **zwei** Kurzhanteln gleichzeitig, weil die Scheiben dann auf beide Hanteln verteilt werden müssen. Weitere Einstellungen: Ton und Vibration an/aus, Backup exportieren/importieren, aktuelle Trainingsphase (wird automatisch nach Wochen gezählt, kann manuell gesetzt werden).
+
+**Ausstattung zu Hause (Startwerte, in den Einstellungen änderbar):**
+
+| Gerät | Bestand |
+| --- | --- |
+| Kurzhanteln | 2 verstellbare Griffe à 2 kg. Scheiben insgesamt: 4 × 2 kg und 8 × 1 kg (also 2 Paare à 2 kg und 4 Paare à 1 kg) |
+| Langhantel | Stange 15 kg. Scheiben: 4 × 10 kg und 2 × 4 kg |
+| Sonstiges | Flachbank mit Langhantel-Ablage und Dip-Station, Matte, Widerstandsbänder, Rudergerät, Fahrrad-Ergometer |
+
+Daraus ergeben sich (Scheiben immer paarweise, je Seite gleich):
+
+- **Eine Kurzhantel** (Goblet Squat, einarmiges Rudern): 2–18 kg in 2-kg-Schritten. 18 kg = alle Scheiben auf einer Hantel.
+- **Zwei Kurzhanteln gleichzeitig** (Bankdrücken, Kreuzheben, Schulterdrücken, Seitheben, Curls, Farmer's Walk): 2–10 kg pro Hantel in 2-kg-Schritten. Rechnung: 16 kg Scheiben verteilt auf zwei Hanteln = 8 kg + 2 kg Griff = 10 kg pro Hantel. *(Vom Nutzer wurden 12 kg genannt – vor Etappe 3 klären, ob noch Scheiben fehlen.)*
+- **Langhantel:** 15, 23, 35, 43, 55 und 63 kg (Stange + je Seite 4 / 10 / 10 + 4 / 2 × 10 / 2 × 10 + 4 kg).
+- Die **Obergrenze** (Progressionsregel 5) und die **Freischaltung der Langhantel** richten sich nach diesen Werten, nicht nach festen 16 kg.
 
 ## Trainingsinhalte als Daten
 
@@ -166,8 +188,9 @@ Die Videolinks trägt der Sohn selbst ein. Bis dahin Platzhalter, die Video-Scha
 | band\_curl | Band Curl | Band-Curl | 15–25 | – | Band |
 | band\_lateral\_raise | Band Lateral Raise | Band-Seitheben | 15–25 | – | Band |
 | bird\_dog | Bird Dog | Bird Dog | 6–8 je Seite | 45 s | Matte |
+| tibialis\_raise | Tibialis Raise | Tibialis Raise (Zehenheben an der Wand) | 15–25 | 45 s | Wand |
 
-**Langhantel-Übungen (später freigeschaltet):** `barbell_bench_press` Barbell Bench Press / Langhantel-Bankdrücken (12–20, 90 s), `barbell_floor_press` Barbell Floor Press / Langhantel-Bodendrücken (Alternative ohne Ablage), `barbell_deadlift` und `barbell_romanian_deadlift` als spätere Stufen der Kurzhantel-Varianten. Verfügbare Langhantel-Gewichte: Stange + Scheiben 4 × 10 kg und 2 × 5 kg. Die Bank zu Hause hat eine Langhantel-Ablage, Bankdrücken mit der Langhantel ist also möglich. Allein immer mit 2–3 Wiederholungen Reserve. \`dips\` (an der Dip-Station der Bank) ist als spätere Übung vorgesehen, frühestens nach 6–12 Monaten und nur bei schmerzfreien Schultern.
+**Langhantel-Übungen (später freigeschaltet):** `barbell_bench_press` Barbell Bench Press / Langhantel-Bankdrücken (12–20, 90 s), `barbell_floor_press` Barbell Floor Press / Langhantel-Bodendrücken (Alternative ohne Ablage), `barbell_deadlift` und `barbell_romanian_deadlift` als spätere Stufen der Kurzhantel-Varianten. Verfügbare Langhantel-Gewichte: Stange 15 kg + Scheiben 4 × 10 kg und 2 × 4 kg (siehe „Ausstattung zu Hause“). Die Bank zu Hause hat eine Langhantel-Ablage, Bankdrücken mit der Langhantel ist also möglich. Allein immer mit 2–3 Wiederholungen Reserve. \`dips\` (an der Dip-Station der Bank) ist als spätere Übung vorgesehen, frühestens nach 6–12 Monaten und nur bei schmerzfreien Schultern.
 
 **Mobilität: In erster Linie Videos aus \`src/data/mobility\_videos.json\` (Titel, Link, Dauer in Minuten, Typ wie kurz, sanft oder Rücken; beliebig erweiterbar). Offline-Ersatz, je 30 s oder 6–8 Wdh.:** `cat_cow` Cat-Cow / Katze-Kuh, `open_book` Open Book / Offenes Buch, `half_kneeling_hip_flexor_stretch` Hip Flexor Stretch / Hüftbeuger-Dehnung, `doorway_chest_stretch` Doorway Chest Stretch / Brustdehnung im Türrahmen, `wall_slide` Wall Slide / Wall Slides, `chin_tuck` Chin Tuck / Kinn zurück (nur schmerzfrei).
 
@@ -178,15 +201,15 @@ Die Videolinks trägt der Sohn selbst ein. Bis dahin Platzhalter, die Video-Scha
 | ID | Inhalt | Ort | Dauer normal / kurz |
 | --- | --- | --- | --- |
 | strength\_a | goblet\_squat, Drück-Leiter push\_up → db\_bench\_press → barbell\_bench\_press, db\_deadlift, one\_arm\_db\_row, lateral\_raise, biceps\_curl, dead\_bug, optional farmers\_walk | Zuhause, Hotelgym | 40–45 / 15–20 Min |
-| strength\_b | split\_squat, one\_arm\_db\_row oder band\_row, standing\_db\_press, prone\_y\_t\_raise, db\_romanian\_deadlift, side\_plank, optional lateral\_raise und biceps\_curl | Zuhause, Hotelgym | 40–45 / 15–20 Min |
-| circuit | box\_squat oder split\_squat, push\_up (erhöht), band\_row, glute\_bridge, band\_pull\_apart, dead\_bug, side\_plank, optional band\_curl und band\_lateral\_raise | Zuhause morgens, Hotelzimmer | je nach Stufe 12–43 / 12 Min |
+| strength\_b | split\_squat, one\_arm\_db\_row oder band\_row, standing\_db\_press, prone\_y\_t\_raise, db\_romanian\_deadlift, side\_plank, optional lateral\_raise und biceps\_curl, am Ende tibialis\_raise | Zuhause, Hotelgym | 40–45 / 15–20 Min |
+| circuit | box\_squat oder split\_squat, push\_up (erhöht), band\_row, glute\_bridge, band\_pull\_apart, dead\_bug, side\_plank, optional band\_curl, band\_lateral\_raise und tibialis\_raise | Zuhause morgens, Hotelzimmer | je nach Stufe 12–43 / 12 Min |
 | cardio\_easy | lockeres Cardio, Zone 2 | Zuhause, Hotelgym | 25–40 / 15 Min |
 | cardio\_long | lange lockere Einheit | Zuhause, Hotelgym | 45–60 / 30 Min |
 | cardio\_intervals | ab Phase 3, bevorzugt Fahrrad | Zuhause, Hotelgym | 30–35 Min |
 | mobility | die 6 Mobilitätsübungen | überall | 10 / 5 Min |
 | walk | zügiger Spaziergang, nur eintragen | überall | 10–20 Min |
 
-Sätze pro Übung hängen von der Phase ab: Woche 1–4 zwei Sätze, ab Woche 5 drei, ab Woche 13 bei den Hauptübungen bis vier. Seitheben und Curls bleiben bei zwei Sätzen und stehen immer am Ende.
+Sätze pro Übung hängen von der Phase ab: Woche 1–4 zwei Sätze, ab Woche 5 drei, ab Woche 13 bei den Hauptübungen bis vier. Seitheben, Curls und Tibialis Raise bleiben bei zwei Sätzen und stehen immer am Ende.
 
 ### Cardio-Kombinationen
 
@@ -220,7 +243,7 @@ Die Steigerung folgt festen, nachvollziehbaren Regeln in einem eigenen Modul (`s
 2. **Steigern:** Alle Arbeitssätze der letzten Einheit erreichen `reps.max` und sind sauber → Vorschlag: nächstes verfügbares Gewicht (aus der Hantelliste in den Einstellungen), Ziel wieder `reps.min`.
 3. **Halten:** Sonst gleiches Gewicht, Ziel = letzte Wiederholungen + 1 pro Satz (bis `reps.max`).
 4. **Zurücknehmen:** Zwei Einheiten hintereinander unter `reps.min` oder mehrere unsaubere Sätze → Vorschlag: ein Gewicht leichter, mit freundlichem Hinweis auf Technik.
-5. **Obergrenze erreicht** (schwerste verfügbare Hantel, z. B. 16 kg): Statt mehr Gewicht schlägt die App langsameres Tempo (4 Sekunden ablassen), eine Pause in der Dehnposition oder die einbeinige Variante vor.
+5. **Obergrenze erreicht** (schwerstes mögliches Gewicht laut Ausstattung, z. B. 10 kg pro Hantel bei zwei Kurzhanteln oder 18 kg bei einer): Statt mehr Gewicht schlägt die App langsameres Tempo (4 Sekunden ablassen), eine Pause in der Dehnposition oder die einbeinige Variante vor.
 6. Kreuzheben und rumänisches Kreuzheben haben `reps.max` = 15, auch wenn er mehr schafft.
 
 ### Körpergewicht und Zeit
@@ -306,7 +329,7 @@ Die App soll ruhig, warm und motivierend wirken, eher wie ein guter Trainer als 
 - **Navigation:** untere Leiste mit vier Punkten: Heute, Übungen, Verlauf, Einstellungen.
 - **Zugänglichkeit:** Bedienelemente beschriftet, Fokus sichtbar, keine Information nur über Farbe.
 - **Easter Eggs und Meilenstein-Überraschungen (Etappe 5):** kleine Freuden, die er nach und nach entdeckt.
-  - Nachrichten vom Sohn bei Meilensteinen (z. B. 10. Einheit, erste Phase geschafft, erstes Mal 16 kg). Sie liegen als importierbare Datei vor, **nicht im Repository**, und werden in den Einstellungen eingespielt.
+  - Nachrichten vom Sohn bei Meilensteinen (z. B. 10. Einheit, erste Phase geschafft, erstes Mal 10 kg pro Hantel). Sie liegen als importierbare Datei vor, **nicht im Repository**, und werden in den Einstellungen eingespielt.
   - Rudermeter als Reise auf der Karte: Vilnius → Kaunas → Klaipėda → … Jeder erreichte Ort wird gefeiert.
   - Basketball-Animation bei erreichtem Wochenziel.
   - Bierdeckel-Sammlung für alkoholfreie Tage.

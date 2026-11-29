@@ -117,3 +117,6 @@ https://youtube.com/shorts/i_0zLUcE-zk?si=wzJl4-CMG2wyPvux
 
 Chin Tucks / Sanftes Kinn-zurück („Doppelkinn“):
 https://youtu.be/u8C5LgpK3r4?si=m1cmZTOQWvRWHcDA
+
+Tibialis Raise (Zehenheben an der Wand):
+https://youtube.com/shorts/pQcvW08rnAk?si=rfb6US0CPw_nVw8A

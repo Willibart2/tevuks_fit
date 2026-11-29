@@ -174,7 +174,7 @@ Am einfachsten folgt er einem **YouTube-Mobilitätsvideo** von 10–15 Minuten. 
 | Einheit A | Sätze × Wdh. | Hinweis |
 | --- | --- | --- |
 | Goblet Squat (Kurzhantel vor der Brust), Ziel: Bank | 2–3 × 12–20 | 3 Sek runter, Bank kurz antippen, Rücken lang |
-| Liegestütz (erhöht bis normal) → Kurzhantel-Bankdrücken → Langhantel-Bankdrücken | 2–3 × 8–15 (Liegestütz) / 12–20 (Bank) | Start mit Liegestütz, dann hocharbeiten. Langhantel erst, wenn 16 kg Kurzhanteln für 20 saubere Wdh. zu leicht sind, Die Bank hat eine Ablage. Allein immer 2–3 Wiederholungen Reserve, nie bis zum Versagen. Schwere Sätze später mit dir als Partner |
+| Liegestütz (erhöht bis normal) → Kurzhantel-Bankdrücken → Langhantel-Bankdrücken | 2–3 × 8–15 (Liegestütz) / 12–20 (Bank) | Start mit Liegestütz, dann hocharbeiten. Langhantel erst, wenn die schwersten möglichen Kurzhanteln (derzeit 10 kg pro Hantel) für 20 saubere Wdh. zu leicht sind. Die Bank hat eine Ablage. Allein immer 2–3 Wiederholungen Reserve, nie bis zum Versagen. Schwere Sätze später mit dir als Partner |
 | Kreuzheben mit Kurzhanteln, später Langhantel | 2–3 × 12–15 | Hüfte nach hinten, Rücken neutral. Satz beenden, bevor der Rücken rund wird. Vor der Langhantel Technik mit dir oder in der Physiotherapie prüfen |
 | Einarmiges Kurzhantelrudern auf der Bank | 2–3 × 12–20 je Seite | Schulterblatt nach hinten-unten, oben 1 Sek halten |
 | Seitheben, leichte Kurzhanteln | 2 × 15–25 | 2 Sek hoch, 3 Sek runter, nur bis Schulterhöhe, kein Schwung |
@@ -191,6 +191,9 @@ Am einfachsten folgt er einem **YouTube-Mobilitätsvideo** von 10–15 Minuten. 
 | Seitstütz auf Knien, später auf Füßen | 2 × 20–40 Sek je Seite |  |
 | Optional: Seitheben | 2 × 15–25 | wie in A |
 | Optional: Bizepscurls | 2 × 15–25 | wie in A |
+| Tibialis Raise (Zehenheben an der Wand) | 2 × 15–25 | Rücken an die Wand, Fersen etwa eine Fußlänge vor der Wand, Zehenspitzen hoch und langsam ab. Stärkt Schienbein und Fußgewölbe, gut bei Plattfüßen. Pause 45 Sek |
+
+**Ausstattung zu Hause:** zwei verstellbare Kurzhanteln (Griff je 2 kg, Scheiben insgesamt 4 × 2 kg und 8 × 1 kg), damit 2–10 kg pro Hantel, wenn beide gleichzeitig benutzt werden, und bis 18 kg mit einer Hantel (Goblet Squat, einarmiges Rudern). Langhantel: Stange 15 kg, Scheiben 4 × 10 kg und 2 × 4 kg, also bis 63 kg. Flachbank mit Langhantel-Ablage und Dip-Station.
 
 Alle Übungen gehen mit einer Flachbank. Die Widerstandsbänder aus Abschnitt D lohnen sich doppelt: zu Hause für den Zirkel, auf Reisen für alles.
 
@@ -207,6 +210,7 @@ Alle Übungen gehen mit einer Flachbank. Die Widerstandsbänder aus Abschnitt D 
 7. Seitstütz, halbe Zeit pro Seite
 8. Optional: Band-Curl
 9. Optional: Band-Seitheben
+10. Optional: Tibialis Raise (Zehenheben an der Wand)
 
 | Stufe | Arbeit / Pause | Runden | Dauer ca. (7 Übungen) |
 | --- | --- | --- | --- |
@@ -274,7 +278,7 @@ Er folgt vier festen Regeln und schreibt nach jeder Einheit drei Zahlen auf: Min
 - Er bleibt beim Gewicht, bis er **in allen Sätzen die obere Zahl sauber** schafft und noch 2 Wiederholungen im Tank hat.
 - Dann die nächstschwerere Hantel (+1–2 kg) und zurück zur unteren Zahl.
 - Körpergewichtsübungen: erst Wiederholungen, dann schwerere Variante. Liegestütz: Bank → niedrige Erhöhung → Boden → Füße leicht erhöht.
-- Wenn die 16-kg-Hanteln zu leicht werden: noch langsamer (4 Sekunden ablassen), Pause in der gedehnten Position, einbeinige Varianten, später die Langhantel.
+- Wenn die schwersten möglichen Kurzhanteln zu leicht werden (derzeit 10 kg pro Hantel bei zwei Hanteln, 18 kg bei einer Hantel): noch langsamer (4 Sekunden ablassen), Pause in der gedehnten Position, einbeinige Varianten, später die Langhantel.
 - Schwere Gewichte mit niedrigen Wiederholungszahlen (6–10) frühestens nach 9–12 Monaten und erst, wenn die Technik sitzt, am besten gemeinsam mit dir.
 - Zirkel: nach den Stufen in Abschnitt C.
 
@@ -303,6 +307,11 @@ Voraussetzung: Phase 3 erreicht, ärztliche Untersuchung ohne Einwände, 3× 40 
 | Liegestütz | maximale saubere Wiederholungen in der aktuellen Variante |
 | Haltungsfoto | seitlich, gleicher Ort, gleiches Licht |
 | Morgensteifigkeit | Minuten bis „locker“ |
+| VO2max | Wert von der Garmin-Uhr (Garmin Connect) |
+| Ruhepuls | Wert von der Garmin-Uhr, Durchschnitt der letzten 7 Tage |
+| Schlaf (optional) | durchschnittliche Schlafdauer der letzten 7 Tage in Stunden, von der Garmin-Uhr |
+
+**Garmin-Uhr:** Puls, VO2max, Ruhepuls und Schlaf werden von der Uhr abgelesen und in der App eingetragen. Nach jeder Cardio-Einheit wird der Durchschnittspuls notiert. Eine direkte Verbindung gibt es nicht. Der Import von `.fit`-Dateien ist für eine spätere Version vorgemerkt.
 
 ## F. Ernährung, Alkohol und Tracking
 
