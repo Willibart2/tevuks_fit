@@ -64,7 +64,7 @@ Die App gibt es auf Litauisch, Englisch und Deutsch. Standard ist Litauisch, ums
 
 **Ganz oben: Phase und Woche**, z. B. „Phase 2 · Aufbau · Trainingswoche 6 von 16“, mit einem Balken bis zum nächsten Test, dem Hinweis „leichte Woche“, wenn eine ansteht, und dem voraussichtlichen Datum für das Phasenende. Antippen öffnet den Phasenplan mit den Zielen jeder Phase und dem aktuellen Stand.
 
-- Oben die **Wochenziele** als Fortschrittsringe oder Balken: Kraft 0/3, Zirkel 0/2–3, Rudern 0/2, lange Einheit 0/1, Mobilität und Gehen als Tageshäkchen.
+- Oben die **Wochenziele** als Fortschrittsringe oder Balken: Kraft 0/3, Zirkel 0/2–3, Rudern 0/2, langes Cardio 0/1 (jeweils mit aktueller Dauer, z. B. „je 20–25 Min“), Mobilität und Gehen als Tageshäkchen. Welche Ziele erscheinen, richtet sich nach der Trainingswoche aus `plan.json`: z. B. Zirkel erst ab Woche 3, Intervalle ab Phase 3.
 - Darunter **ein großer Vorschlag für die nächste Einheit**, abhängig von Tageszeit, Wochenfortschritt und den Regeln (z. B. morgens nur leise Einheiten, keine Kraft an zwei Tagen hintereinander). Daneben „Andere Einheit wählen“.
 - Schnell-Knöpfe: „Spaziergang eintragen“ (Minuten, ein Tipp), „Mobilität erledigt“, „Alkoholfreier Tag“.
 - Umschalter **Zuhause / Hotelzimmer / Hotelgym**. Er bestimmt, welche Varianten vorgeschlagen werden.
@@ -342,7 +342,7 @@ Die App soll ruhig, warm und motivierend wirken, eher wie ein guter Trainer als 
 
 - **Groß und klar:** Grundschrift mindestens 18 px, Knöpfe mindestens 56 px hoch, Timer-Ziffern aus 2 m lesbar. Bedienbar mit einer Hand und mit verschwitzten Fingern.
 - **Wenig auf einmal:** Ein Bildschirm, eine Aufgabe. Im Workout nur das Nötigste, Details per Antippen.
-- **Farben:** heller und dunkler Modus (folgt dem System). Eine warme Akzentfarbe, Grün/Gelb/Rot nur für die Ampel. Hoher Kontrast.
+- **Farben:** heller und dunkler Modus. In den Einstellungen wählbar: **Hell** (Standard, Wunsch des Vaters), **Dunkel** oder **Wie das Handy**. Eine warme Akzentfarbe, Grün/Gelb/Rot nur für die Ampel. Hoher Kontrast.
 - **Fortschritt sichtbar:** Fortschrittsringe für die Wochenziele, kleine Feier-Animation bei erreichtem Wochenziel oder neuem Gewicht. Dezent, kurz, ohne Ton, wenn Ton aus ist.
 - **Kein schlechtes Gewissen:** keine roten Warnungen für verpasste Tage, keine gebrochenen Serien. Stattdessen „Diese Woche: 4 von 6“.
 - **Navigation:** untere Leiste mit vier Punkten: Heute, Übungen, Verlauf, Einstellungen.
