@@ -80,3 +80,26 @@ describe('timer', () => {
     expect(formatClock(3_600_000)).toBe('60:00');
   });
 });
+
+import { improvements, pacePer500 } from './compare';
+
+describe('summary comparisons', () => {
+  const set = (exerciseId: string, reps: number, weightKg?: number) =>
+    ({ id: 'x', updatedAt: 0, sessionId: 's', date: 'd', exerciseId, setIndex: 0, reps, weightKg, clean: true });
+  test('more weight beats more reps; fewer sets are not "better"', () => {
+    const now = [set('goblet_squat', 12, 14), set('goblet_squat', 12, 14), set('push_up', 10), set('push_up', 11), set('dead_bug', 8)];
+    const prev = {
+      goblet_squat: [set('goblet_squat', 20, 12), set('goblet_squat', 20, 12)],
+      push_up: [set('push_up', 9), set('push_up', 9)],
+      dead_bug: [set('dead_bug', 6), set('dead_bug', 6)],
+    };
+    expect(improvements(now, prev)).toEqual([
+      { exerciseId: 'goblet_squat', kind: 'weight', diff: 2 },
+      { exerciseId: 'push_up', kind: 'reps', diff: 3 },
+    ]);
+  });
+  test('rowing pace per 500 m', () => {
+    expect(pacePer500(5000, 25)).toBe(150);
+    expect(pacePer500(0, 25)).toBeUndefined();
+  });
+});

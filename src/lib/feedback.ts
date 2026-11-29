@@ -1,0 +1,73 @@
+// Signal tones (Web Audio, generated – no audio files) and vibration.
+// iPhone Safari has no vibration; tones need one user tap to unlock audio.
+
+let ctx: AudioContext | null = null;
+
+/** Call from a user gesture (e.g. the Start button) so tones can play later. */
+export function unlockAudio() {
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') void ctx.resume();
+    // A silent blip fully unlocks iOS.
+    tone(0, 0.01, 0);
+  } catch {
+    /* audio not available */
+  }
+}
+
+function tone(freq: number, seconds: number, volume = 0.25, delay = 0) {
+  if (!ctx) return;
+  const t = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq || 440;
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(Math.max(volume, 0.0001), t + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + seconds + 0.05);
+}
+
+export interface FeedbackPrefs {
+  sound: boolean;
+  vibration: boolean;
+}
+
+function vibrate(pattern: number | number[]) {
+  try {
+    navigator.vibrate?.(pattern);
+  } catch {
+    /* not supported */
+  }
+}
+
+/** Short beep for 3-2-1. */
+export function signalTick(p: FeedbackPrefs) {
+  if (p.sound) tone(880, 0.12);
+  if (p.vibration) vibrate(60);
+}
+
+/** Step finished (rest over, next exercise, segment change). */
+export function signalEnd(p: FeedbackPrefs) {
+  if (p.sound) {
+    tone(1046, 0.18, 0.3);
+    tone(1318, 0.35, 0.3, 0.2);
+  }
+  if (p.vibration) vibrate([180, 80, 180]);
+}
+
+/** Whole workout finished. */
+export function signalDone(p: FeedbackPrefs) {
+  if (p.sound) {
+    tone(784, 0.15, 0.3);
+    tone(988, 0.15, 0.3, 0.17);
+    tone(1175, 0.4, 0.3, 0.34);
+  }
+  if (p.vibration) vibrate([120, 60, 120, 60, 300]);
+}

@@ -3,9 +3,9 @@ import { href, type Route } from '../router';
 import { IconChart, IconDumbbell, IconSettings, IconToday } from './Icons';
 
 const ITEMS = [
-  { route: { name: 'today' } as Route, key: 'nav.today', Icon: IconToday, match: ['today'] },
+  { route: { name: 'today' } as Route, key: 'nav.today', Icon: IconToday, match: ['today', 'start', 'summary'] },
   { route: { name: 'exercises' } as Route, key: 'nav.exercises', Icon: IconDumbbell, match: ['exercises', 'exercise'] },
-  { route: { name: 'history' } as Route, key: 'nav.history', Icon: IconChart, match: ['history'] },
+  { route: { name: 'history' } as Route, key: 'nav.history', Icon: IconChart, match: ['history', 'backfill'] },
   { route: { name: 'settings' } as Route, key: 'nav.settings', Icon: IconSettings, match: ['settings'] },
 ];
 
