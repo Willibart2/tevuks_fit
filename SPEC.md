@@ -104,6 +104,7 @@ Nach jeder Rudereinheit fotografiert er das Display. In der App: „Foto hinzuf�
 - Nach **jeder Cardio-Einheit** (Rudern, Rad, Laufband, Crosstrainer, Intervalle) ein Feld **Durchschnittspuls** (optional, von der Uhr abgelesen).
 - Im **4-Wochen-Test** Felder für **VO2max**, **Ruhepuls** und optional **Schlaf** (durchschnittliche Schlafdauer der letzten 7 Tage in Stunden), abgelesen in Garmin Connect.
 - Jeder dieser Werte bekommt im Verlauf eine **eigene Kurve**: Durchschnittspuls pro Cardio-Einheit, VO2max, Ruhepuls, Schlaf.
+- **Tagesschritte (optional):** In den Einstellungen der Schalter „Tagesschritte erfassen“, standardmäßig aus. Ist er an, erscheint auf dem Heute-Bildschirm ein Schnell-Knopf „Schritte“: einmal am Tag die Zahl von der Uhr eintippen, auch nachträglich für gestern. Der Schrittwert aus dem Plan (`steps` in `plan.json`, z. B. 8.000+ in Phase 2) erscheint nur als freundlicher Hinweis. Er zählt nicht für „Woche geschafft“, kein Tag gilt deswegen als verpasst. Im Verlauf eine eigene Kurve mit Wochenschnitt.
 - **Version 2:** Import von `.fit`-Dateien aus Garmin Connect, damit Puls und Dauer nicht mehr abgetippt werden müssen.
 
 ### 6. Übungsbibliothek
