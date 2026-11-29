@@ -118,6 +118,18 @@ Liste aller Übungen mit Suche, gruppiert nach Bereich (Beine, Drücken, Ziehen,
 - Alle 4 Wochen (in der leichten Woche) ein geführter **Test** mit den Messungen aus dem Trainingsplan, ergänzt um VO2max, Ruhepuls und optional Schlaf (Werte von der Garmin-Uhr).
 - **2.000-m-Rudertest** im Test: Er rudert 2.000 m zügig, aber kontrolliert (6–7 von 10, gleiche Klappe) und trägt **Zeit** und **Durchschnittspuls** ein. Die App vergleicht beide Werte mit dem letzten Test und bewertet sie zusammen: schneller bei gleichem oder niedrigerem Puls = fitter („8 Sekunden schneller bei gleichem Puls – du bist fitter“). Schneller mit deutlich höherem Puls wird nicht als Fortschritt gewertet, sondern neutral benannt („diesmal härter gezogen“). Im Verlauf: Kurve für Zeit und Kurve für Puls.
 
+### So funktioniert's (Hilfe)
+
+Ein einfacher Bereich „So funktioniert's“, erreichbar über ein Fragezeichen auf dem Heute-Bildschirm (an der Wochenziel-Karte) und in den Einstellungen. Kurze Erklärungen in allen drei Sprachen, je ein Bildschirm pro Thema, ohne Fachbegriffe:
+
+- **Wochenziel:** was für „Woche geschafft“ zählt (mind. 2 × Kraft + 2 weitere Einheiten), dass Mobilität und Gehen Tagesgewohnheiten sind und nicht mitzählen, dass Kurzversionen voll zählen und eine Einheit erst ab der Hälfte zählt.
+- **Trainingswochen:** warum der Plan geschaffte Wochen zählt, was bei einer nicht geschafften Woche passiert, leichte Wochen und Test.
+- **Reisen und Orte:** die Regeln für gemischte Wochen und Reisewochen von oben, mit einem Beispiel.
+- **Steigern:** wann die App mehr Gewicht vorschlägt und warum „sauber ausgeführt“ wichtig ist.
+- **Ampel:** was Grün, Gelb und Rot bedeuten.
+
+Wo eine Regel greift, verlinkt die App direkt auf das passende Thema (z. B. „Warum Reisewoche?“ unter dem Wochenziel). Die Texte liegen in den Übersetzungsdateien, die Zahlen darin (z. B. „2 × Kraft“) kommen aus `plan.json`, damit Hilfe und Logik nie auseinanderlaufen.
+
 ### 8. Einstellungen
 
 Sprache, Hantel-Ausstattung zu Hause: verstellbare Kurzhanteln (Griffgewicht und vorhandene Scheiben) sowie Langhantel (Stangengewicht und Scheiben). Daraus berechnet die App alle möglichen Gewichte, schlägt das nächstmögliche vor und zeigt, welche Scheiben pro Seite aufgesteckt werden (z. B. „je Seite 1 × 2 + 1 × 1 kg“). Sie unterscheidet Übungen mit **einer** Kurzhantel (Goblet Squat, einarmiges Rudern) und mit **zwei** Kurzhanteln gleichzeitig, weil die Scheiben dann auf beide Hanteln verteilt werden müssen. Weitere Einstellungen: Ton und Vibration an/aus, Backup exportieren/importieren, aktuelle Trainingsphase (wird automatisch nach Wochen gezählt, kann manuell gesetzt werden).
@@ -305,7 +317,12 @@ Der Plan zählt **geschaffte Trainingswochen**, nicht Kalenderwochen. Verzögert
 
 1. **Eine Woche zählt als geschafft**, wenn bis Sonntag mindestens 2 Krafteinheiten und mindestens 2 weitere Einheiten (Rudern, Zirkel oder lange Einheit) erledigt sind. Kurzversionen zählen voll.
 2. **Nicht geschafft:** Die nächste Kalenderwoche wiederholt dieselbe Trainingswoche mit denselben Zielen. Nichts wird nachgeholt. Die App sagt das freundlich: „Wir machen Woche 6 noch einmal. Kein Problem.“
-3. **Reisewoche:** Ist er mindestens 3 Tage auf Reisen (Ort Hotel), zählt die Woche als Reisewoche. Sie verschiebt den Plan um eine Woche ohne Rückschritt. Gewichte und Stufen bleiben.
+3. **Gemischte Wochen und Reisewoche:**
+   - Der **Ort gilt pro Tag.** Der Umschalter stellt den heutigen Ort ein und bleibt so, bis er geändert wird. Jede Einheit speichert ihren Ort. Der Vorschlag richtet sich nach dem Ort des Tages (Zuhause: alles, morgens nur Leises; Hotelzimmer: Zirkel, Mobilität, Gehen; Hotelgym: Kraft A/B und Cardio auf jedem Gerät).
+   - **0–2 Hoteltage** (Zimmer oder Gym) in der Woche: normales Wochenziel. Kraft im Hotelgym zählt als Kraft, ein Zirkel im Hotelzimmer als weitere Einheit.
+   - **Ab 3 Hoteltagen** wird die Woche automatisch zur **Reisewoche**, Ziel: täglich gehen + 2–3 beliebige Einheiten. Er kann eine Woche auch vorab mit einem Tipp als Reisewoche markieren.
+   - **Es zählt immer das Bessere:** Schafft er trotz Reise das normale Ziel, zählt die Woche als normale Trainingswoche. Schafft er nur das Reiseziel, wird die Trainingswoche wiederholt, ohne Rückschritt: Gewichte und Stufen bleiben, und sie gilt nicht als „nicht geschafft“ (löst also keine leichte Wiedereinstiegswoche aus).
+   - Der Heute-Bildschirm sagt immer, welches Ziel gerade gilt, z. B. „Reisewoche: noch 1 Einheit + täglich gehen“.
 4. **Leichte Woche:** jede 4. geschaffte Trainingswoche. Folgen zwei nicht geschaffte Wochen aufeinander, wird die nächste Woche automatisch eine leichte Wiedereinstiegswoche.
 5. **Nach 10 oder mehr Tagen ohne Training** gilt weiter die Neustart-Regel oben.
 6. **Wochenende zählt:** Die Bewertung läuft am Sonntagabend (bzw. beim ersten Öffnen danach). Bis dahin zeigt die App, was für „geschafft“ noch fehlt.
