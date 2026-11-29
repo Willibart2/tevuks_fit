@@ -25,7 +25,8 @@
     "update": "Update available",
     "reload": "Reload",
     "offlineReady": "Ready – the app now also works offline.",
-    "close": "Close"
+    "close": "Close",
+    "running": "Workout running: {name}"
   },
   "onboarding": {
     "welcomeTitle": "Welcome!",
@@ -54,7 +55,6 @@
     "week": "Week {n}",
     "phaseLine": "Phase {n} · {name}",
     "lightWeek": "Light week – a little less this week.",
-    "running": "Workout in progress",
     "resume": "Continue",
     "location": "Where are you today?",
     "chooseWorkout": "Choose a session",
@@ -244,7 +244,9 @@
     "keepGoing": "Keep going",
     "endNow": "End and save",
     "discard": "Discard (nothing is saved)",
-    "noActive": "No workout is running."
+    "noActive": "No workout is running.",
+    "setReminder": "Done with the set? Tap “Set done” below.",
+    "weightFirst": "Which weight did you use?"
   },
   "circuit": {
     "round": "Round {i} of {n}",
@@ -316,7 +318,9 @@
     "date": "Date",
     "version": "Version",
     "values": "Values (optional)",
-    "valuesHint": "Reps per set separated by spaces, e.g. “15 14”, and the weight.",
-    "save": "Save"
+    "valuesHint": "Enter what you did in each set, and the weight.",
+    "save": "Save",
+    "time": "Time",
+    "setN": "Set {n}"
   }
 }

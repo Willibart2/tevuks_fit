@@ -25,7 +25,8 @@
     "update": "Update verfügbar",
     "reload": "Neu laden",
     "offlineReady": "Fertig – die App funktioniert jetzt auch offline.",
-    "close": "Schließen"
+    "close": "Schließen",
+    "running": "Laufende Einheit: {name}"
   },
   "onboarding": {
     "welcomeTitle": "Willkommen!",
@@ -54,7 +55,6 @@
     "week": "Woche {n}",
     "phaseLine": "Phase {n} · {name}",
     "lightWeek": "Leichte Woche – diese Woche etwas weniger.",
-    "running": "Laufende Einheit",
     "resume": "Weitermachen",
     "location": "Wo bist du heute?",
     "chooseWorkout": "Einheit wählen",
@@ -244,7 +244,9 @@
     "keepGoing": "Weitermachen",
     "endNow": "Beenden und speichern",
     "discard": "Verwerfen (nichts speichern)",
-    "noActive": "Gerade läuft keine Einheit."
+    "noActive": "Gerade läuft keine Einheit.",
+    "setReminder": "Satz schon fertig? Tippe unten auf „Satz fertig“.",
+    "weightFirst": "Mit welchem Gewicht?"
   },
   "circuit": {
     "round": "Runde {i} von {n}",
@@ -316,7 +318,9 @@
     "date": "Datum",
     "version": "Version",
     "values": "Werte (optional)",
-    "valuesHint": "Wiederholungen pro Satz mit Leerzeichen, z. B. „15 14“, und das Gewicht.",
-    "save": "Speichern"
+    "valuesHint": "Trage pro Satz ein, was du geschafft hast, und das Gewicht.",
+    "save": "Speichern",
+    "time": "Uhrzeit",
+    "setN": "Satz {n}"
   }
 }

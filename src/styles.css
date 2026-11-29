@@ -640,6 +640,19 @@ button:disabled {
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
 }
+.set-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+.set-inputs .field {
+  margin: 4px 0;
+}
+.set-inputs input {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
 .minute-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1076,6 +1089,23 @@ button:disabled {
 .banner-warn {
   background: var(--warn-bg);
   color: var(--warn-text);
+}
+.banner-running {
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+.banner-running .btn-small {
+  background: var(--surface);
+  color: var(--accent-strong);
+}
+.reminder {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 700;
+  text-align: center;
 }
 .banner-update,
 .banner-info {

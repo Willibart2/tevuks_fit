@@ -58,6 +58,15 @@ describe('timer', () => {
     expect(snapshot(t, T0 + 50_000).remainingMs).toBe(40_000);
   });
 
+  test('+30 s early in a rest is not swallowed (1:10 left → 1:40)', () => {
+    let t = startTimer([s(90, 'rest')], T0);
+    t = addTime(t, 30_000, T0 + 20_000);
+    expect(snapshot(t, T0 + 20_000).remainingMs).toBe(100_000);
+    t = addTime(t, 30_000, T0 + 20_000);
+    expect(snapshot(t, T0 + 20_000).remainingMs).toBe(130_000);
+    expect(snapshot(t, T0 + 150_000).finished).toBe(true);
+  });
+
   test('cues: beep at 3, 2, 1 seconds and at the end, never twice', () => {
     const t = startTimer([s(5), s(5)], T0);
     const at = (ms: number) => snapshot(t, T0 + ms);

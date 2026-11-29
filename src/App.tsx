@@ -1,5 +1,10 @@
 import { useEffect } from 'react';
 import { useSettings, updateSettings, requestPersistentStorage } from './db/settings';
+import { useActive } from './db/sessions';
+import { signalClick, unlockAudio } from './lib/feedback';
+import { href } from './router';
+import { workoutById, type Active } from './player/engine';
+import { text } from './data';
 import { I18nProvider, useI18n } from './i18n/useI18n';
 import { useRoute } from './router';
 import { BottomNav } from './components/BottomNav';
@@ -32,6 +37,20 @@ export function App() {
     meta?.setAttribute('content', dark ? '#171310' : '#FBF7F2');
   }, [settings?.theme]);
 
+  // Soft click on important buttons (only with sound on).
+  useEffect(() => {
+    if (!settings?.sound && !settings?.vibration) return;
+    const prefs = { sound: !!settings?.sound, vibration: false };
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement | null)?.closest('.btn, .step-btn, .segmented-2 button, .pill-btn, .tile-button, .chip');
+      if (!el) return;
+      unlockAudio();
+      signalClick(prefs);
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [settings?.sound, settings?.vibration]);
+
   // Re-check storage protection: some browsers grant it only after installing the app.
   useEffect(() => {
     if (settings?.onboarded && !settings.storagePersisted) {
@@ -52,8 +71,9 @@ export function App() {
 }
 
 function Shell({ settings }: { settings: AppSettings }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const route = useRoute();
+  const { data: running } = useActive<Active>();
   const inWorkout = route.name === 'play';
   return (
     <div className={`shell ${inWorkout ? 'shell-player' : ''}`}>
@@ -61,6 +81,12 @@ function Shell({ settings }: { settings: AppSettings }) {
         <div className="banner banner-warn" role="note">
           {t('banner.secondDevice')}
         </div>
+      )}
+      {running && route.name !== 'play' && (
+        <a className="banner banner-running" href={href({ name: 'play' })}>
+          <span>{t('banner.running', { name: text(workoutById(running.workoutId)?.name, lang) })}</span>
+          <span className="btn btn-small">{t('today.resume')}</span>
+        </a>
       )}
       {route.name === 'today' && <Today settings={settings} />}
       {route.name === 'exercises' && <Exercises />}
