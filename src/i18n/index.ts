@@ -49,10 +49,18 @@ export function formatNumber(lang: Lang, value: number, maxFractionDigits = 2): 
   } as Intl.NumberFormatOptions).format(value);
 }
 
-export function formatDate(lang: Lang, date: Date, style: 'long' | 'short' = 'long'): string {
-  const opts: Intl.DateTimeFormatOptions =
-    style === 'long'
-      ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
-      : { day: 'numeric', month: 'numeric', year: 'numeric' };
-  return new Intl.DateTimeFormat(LOCALES[lang], opts).format(date);
+export type DateStyle = 'long' | 'short' | 'day' | 'dayMonth';
+
+export function formatDate(lang: Lang, date: Date, style: DateStyle = 'long'): string {
+  const opts: Record<DateStyle, Intl.DateTimeFormatOptions> = {
+    long: { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+    short: { day: 'numeric', month: 'numeric', year: 'numeric' },
+    day: { weekday: 'short', day: 'numeric', month: 'short' },
+    dayMonth: { day: 'numeric', month: 'short' },
+  };
+  return new Intl.DateTimeFormat(LOCALES[lang], opts[style]).format(date);
+}
+
+export function formatTime(lang: Lang, ms: number): string {
+  return new Date(ms).toLocaleTimeString(LOCALES[lang], { hour: '2-digit', minute: '2-digit' });
 }
