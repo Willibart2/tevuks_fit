@@ -227,8 +227,6 @@
     "switchSides": "Seite wechseln",
     "startHold": "Timer starten ({sec} s)",
     "stopHold": "Stopp",
-    "tapToType": "Antippen zum Eintippen",
-    "quickChoice": "Schnellwahl",
     "weightPick": "Gewicht wählen",
     "platesPerSide": "je Seite {plates}",
     "plateFmt": "{n} × {kg} kg",

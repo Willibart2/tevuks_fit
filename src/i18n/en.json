@@ -227,8 +227,6 @@
     "switchSides": "Switch sides",
     "startHold": "Start timer ({sec} s)",
     "stopHold": "Stop",
-    "tapToType": "Tap to type",
-    "quickChoice": "Quick choice",
     "weightPick": "Choose weight",
     "platesPerSide": "per side {plates}",
     "plateFmt": "{n} × {kg} kg",

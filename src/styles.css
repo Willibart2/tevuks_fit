@@ -935,10 +935,6 @@ button:disabled {
   display: flex;
   flex-direction: column;
   align-items: center;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  padding: 0;
 }
 .number-big {
   font-size: 5.6rem;
@@ -954,14 +950,27 @@ button:disabled {
   color: var(--muted);
   margin-top: 4px;
 }
-.number-edit {
-  width: 140px;
-  font-size: 3.6rem;
+.number-field {
+  width: 170px;
+  font-size: 5.2rem;
   font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
   text-align: center;
-  border: 2px solid var(--accent);
-  border-radius: 16px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 3px solid transparent;
+  border-radius: 20px;
+  padding: 6px 0;
+}
+.number-field:focus {
+  border-color: var(--accent);
   background: var(--surface);
+  outline: none;
+}
+.number-input {
+  margin-bottom: 14px;
 }
 .player-center {
   flex: 1;

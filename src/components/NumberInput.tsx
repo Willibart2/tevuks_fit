@@ -1,34 +1,36 @@
 import { useEffect, useRef, useState } from 'react';
-import { useI18n } from '../i18n/useI18n';
 
 interface Props {
   value: number;
   onChange: (v: number) => void;
-  /** Target value: highlighted in the quick row. */
-  target: number;
   min?: number;
   max?: number;
   step?: number;
   label: string;
-  /** Show quick choices around the target. */
-  quick?: boolean;
 }
 
 /**
- * Big value with − / +. Three fast ways to change it (SPEC):
- * a quick-choice row, tapping the number to type it, and holding − / +.
+ * Big number field that can be typed into directly (tap → keypad opens, the
+ * value is selected so the new number replaces it), with − / + on the sides.
+ * Holding − / + counts fast.
  */
-export function NumberInput({ value, onChange, target, min = 0, max = 999, step = 1, label, quick = true }: Props) {
-  const { t } = useI18n();
-  const [editing, setEditing] = useState(false);
+export function NumberInput({ value, onChange, min = 0, max = 999, step = 1, label }: Props) {
   const [draft, setDraft] = useState(String(value));
+  const [focused, setFocused] = useState(false);
   const valueRef = useRef(value);
   valueRef.current = value;
   const hold = useRef<{ timeout?: number; interval?: number }>({});
 
+  useEffect(() => {
+    if (!focused) setDraft(String(value));
+  }, [value, focused]);
+
   const clamp = (v: number) => Math.min(max, Math.max(min, v));
   const change = (delta: number) => onChange(clamp(valueRef.current + delta));
-
+  const stopHold = () => {
+    window.clearTimeout(hold.current.timeout);
+    window.clearInterval(hold.current.interval);
+  };
   const startHold = (delta: number) => {
     change(delta);
     stopHold();
@@ -36,89 +38,57 @@ export function NumberInput({ value, onChange, target, min = 0, max = 999, step 
       hold.current.interval = window.setInterval(() => change(delta), 90);
     }, 450);
   };
-  const stopHold = () => {
-    window.clearTimeout(hold.current.timeout);
-    window.clearInterval(hold.current.interval);
-  };
   useEffect(() => stopHold, []);
 
-  const quickValues = quick
-    ? [target - 3 * step, target - 2 * step, target - step, target, target + step].filter((v) => v >= min && v <= max)
-    : [];
+  const commit = (text: string) => {
+    const v = Number(text);
+    if (text !== '' && Number.isFinite(v)) onChange(clamp(Math.round(v)));
+    else setDraft(String(valueRef.current));
+  };
+
+  const stepProps = (delta: number) => ({
+    type: 'button' as const,
+    className: 'step-btn',
+    'aria-label': `${label} ${delta > 0 ? '+' : '−'}${Math.abs(delta)}`,
+    onPointerDown: () => startHold(delta),
+    onPointerUp: stopHold,
+    onPointerLeave: stopHold,
+    onPointerCancel: stopHold,
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  });
 
   return (
     <div className="number-input">
       <div className="number-row">
-        <button
-          type="button"
-          className="step-btn"
-          aria-label={`${label} −${step}`}
-          onPointerDown={() => startHold(-step)}
-          onPointerUp={stopHold}
-          onPointerLeave={stopHold}
-          onPointerCancel={stopHold}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          −
-        </button>
-        {editing ? (
+        <button {...stepProps(-step)}>−</button>
+        <label className="number-value">
           <input
-            className="number-edit"
-            type="number"
+            className="number-field"
+            type="text"
             inputMode="numeric"
-            autoFocus
+            pattern="[0-9]*"
+            enterKeyHint="done"
             aria-label={label}
             value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onBlur={() => {
-              const v = Number(draft);
-              if (draft !== '' && Number.isFinite(v)) onChange(clamp(Math.round(v)));
-              setEditing(false);
+            onFocus={(e) => {
+              setFocused(true);
+              e.target.select();
+            }}
+            onChange={(e) => {
+              const text = e.target.value.replace(/[^0-9]/g, '').slice(0, 3);
+              setDraft(text);
+              if (text !== '') onChange(clamp(Number(text)));
+            }}
+            onBlur={(e) => {
+              setFocused(false);
+              commit(e.target.value);
             }}
             onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
           />
-        ) : (
-          <button
-            type="button"
-            className="number-value"
-            aria-label={`${label}: ${value}. ${t('player.tapToType')}`}
-            onClick={() => {
-              setDraft(String(value));
-              setEditing(true);
-            }}
-          >
-            <span className="number-big">{value}</span>
-            <span className="number-label">{label}</span>
-          </button>
-        )}
-        <button
-          type="button"
-          className="step-btn"
-          aria-label={`${label} +${step}`}
-          onPointerDown={() => startHold(step)}
-          onPointerUp={stopHold}
-          onPointerLeave={stopHold}
-          onPointerCancel={stopHold}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          +
-        </button>
+          <span className="number-label">{label}</span>
+        </label>
+        <button {...stepProps(step)}>+</button>
       </div>
-      {quickValues.length > 0 && (
-        <div className="quick-row" role="group" aria-label={t('player.quickChoice')}>
-          {quickValues.map((v) => (
-            <button
-              key={v}
-              type="button"
-              className={`chip ${v === value ? 'chip-selected' : ''} ${v === target ? 'chip-target' : ''}`}
-              onClick={() => onChange(v)}
-            >
-              {v}
-              {v === target ? ' ✓' : ''}
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

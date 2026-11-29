@@ -279,7 +279,6 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
         <NumberInput
           value={value}
           onChange={setValue}
-          target={target}
           min={0}
           max={unit === 'meters' ? 200 : unit === 'seconds' ? 180 : 60}
           step={step}
