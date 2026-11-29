@@ -2,6 +2,7 @@ import type { AppSettings } from '../db/db';
 import { updateSettings } from '../db/settings';
 import { useI18n } from '../i18n/useI18n';
 import { LanguagePicker } from '../components/LanguagePicker';
+import { SettingsTraining } from './SettingsTraining';
 
 export function Settings({ settings }: { settings: AppSettings }) {
   const { t, lang } = useI18n();
@@ -51,6 +52,8 @@ export function Settings({ settings }: { settings: AppSettings }) {
           </label>
         ))}
       </section>
+
+      <SettingsTraining settings={settings} />
 
       <section className="card">
         <h2>{t('settings.mainDevice')}</h2>

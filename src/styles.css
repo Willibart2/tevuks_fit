@@ -1149,3 +1149,298 @@ button:disabled {
 .bottom-nav a.active {
   color: var(--accent-strong);
 }
+
+/* ---------------------------------------------------------------- stage 3: today */
+h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+.week-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.week-row .week-big {
+  white-space: nowrap;
+  font-size: clamp(2.4rem, 12vw, 3.4rem);
+}
+.test-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.test-dots {
+  display: flex;
+  gap: 4px;
+}
+.test-dot {
+  width: 18px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+}
+.test-dot.on {
+  background: var(--accent);
+}
+.test-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: right;
+}
+.week-sub-muted {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.suggestion-sub {
+  font-weight: 600;
+  color: var(--on-accent-soft);
+}
+:root[data-theme='dark'] .suggestion-sub {
+  color: var(--on-accent);
+}
+.suggestion-link {
+  align-self: center;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--on-accent);
+}
+.goals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.goals-head h2 {
+  margin: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.help-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  text-decoration: none;
+}
+.goal-row,
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+}
+.goal-name {
+  width: 128px;
+  flex: none;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.goal-name small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.goal-bar {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+.goal-seg {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--surface-2);
+}
+.goal-seg.opt {
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 4px, var(--border) 4px 6px);
+}
+.goal-seg.on {
+  background: var(--accent);
+}
+.goal-count {
+  width: 46px;
+  text-align: right;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.day-row {
+  border-top: 1px solid var(--surface-2);
+}
+.day-row .goal-name {
+  width: auto;
+  flex: 1;
+}
+.day-dots {
+  display: flex;
+  gap: 5px;
+}
+.day-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.day-dot.on {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.day-dot.today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.goal-status {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.goal-status.done {
+  color: var(--accent-strong);
+  font-weight: 800;
+}
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.quick-btn {
+  min-height: 88px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 8px;
+  text-align: center;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.quick-btn svg {
+  color: var(--accent);
+}
+.quick-btn.on {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+}
+
+/* ---------------------------------------------------------------- traffic light */
+.ampel-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+.ampel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+.ampel-dot {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.ampel-green .ampel-dot {
+  background: #2e8b57;
+}
+.ampel-yellow .ampel-dot {
+  background: #e0a800;
+}
+.ampel-red .ampel-dot {
+  background: #c8372d;
+}
+.ampel-text {
+  display: flex;
+  flex-direction: column;
+}
+.ampel-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.ampel-sub {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- phases, help, progress */
+.phase-done {
+  opacity: 0.7;
+}
+.phase-now {
+  margin-top: 10px;
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+.help-card p {
+  margin-bottom: 0.5rem;
+}
+.progress-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.progress-item:last-child {
+  border-bottom: none;
+}
+.progress-item .btn {
+  margin-bottom: 0;
+}
+.progress-decision {
+  font-weight: 800;
+  color: var(--accent-strong);
+}
+.inline-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.inline-form .field {
+  flex: 1;
+  margin-bottom: 10px;
+}
+.inline-form .btn {
+  width: auto;
+}
+.plate-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.plate-row .field {
+  flex: 1;
+  margin: 4px 0;
+}

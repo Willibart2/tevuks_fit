@@ -71,6 +71,15 @@ describe('suggested targets', () => {
     expect(suggestedTarget(goblet, 1, [set(0, { reps: 14 }), set(1, { reps: 13 })])).toBe(14);
     expect(suggestedTarget(goblet, 0, [set(0, { reps: 20 })])).toBe(20);
   });
+  test('heavier weight or a new variant: back to the lower end; lighter: same reps', () => {
+    const w = (setIndex: number, reps: number, weightKg: number) => ({ ...set(setIndex, { reps }), weightKg });
+    expect(suggestedTarget(goblet, 0, [w(0, 20, 12)], 14)).toBe(12);
+    expect(suggestedTarget(goblet, 0, [w(0, 11, 14)], 12)).toBe(12);
+    expect(suggestedTarget(goblet, 0, [w(0, 15, 12)], 12)).toBe(16);
+    const pu = getExercise('push_up')!;
+    expect(suggestedTarget(pu, 0, [{ ...set(0, { reps: 15 }), variantId: 'high_incline' }], undefined, 'low_incline')).toBe(8);
+  });
+
   test('side plank: +5 seconds', () => {
     expect(suggestedTarget(plank, 0, [set(0, { seconds: 25 })])).toBe(30);
   });

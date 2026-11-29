@@ -29,6 +29,10 @@ interface ActiveBase {
   location: Location;
   /** Paused by the user (whole workout). */
   paused: boolean;
+  /** Restart after ≥10 days off: lighter weights (SPEC). */
+  restart?: boolean;
+  ampel?: 'green' | 'yellow' | 'red';
+  ampelReason?: 'sleep' | 'back' | 'energy';
 }
 
 export type StrengthStage = 'warmup' | 'set' | 'hold' | 'rest';
@@ -84,6 +88,9 @@ interface StartBase {
   now: number;
   date: string;
   location: Location;
+  restart?: boolean;
+  ampel?: 'green' | 'yellow' | 'red';
+  ampelReason?: 'sleep' | 'back' | 'energy';
 }
 
 function base(s: StartBase): ActiveBase {
@@ -95,6 +102,9 @@ function base(s: StartBase): ActiveBase {
     date: s.date,
     location: s.location,
     paused: false,
+    restart: s.restart,
+    ampel: s.ampel,
+    ampelReason: s.ampelReason,
   };
 }
 
@@ -216,11 +226,17 @@ export function swapOptions(a: StrengthActive): { exerciseId: string; variantId?
  * (or +5 s for timed exercises), within the exercise's range. Stage 3 adds the
  * full progression rules (weight increase, deload).
  */
-export function suggestedTarget(ex: Exercise, setIdx: number, last: SetRecord[]): number {
+export function suggestedTarget(ex: Exercise, setIdx: number, last: SetRecord[], currentKg?: number, variantId?: string): number {
   const unit = ex.reps.unit ?? 'reps';
   const prev = last.find((s) => s.setIndex === setIdx) ?? last[last.length - 1];
   const prevValue = prev ? (unit === 'seconds' ? prev.seconds : unit === 'meters' ? prev.meters : prev.reps) : undefined;
   if (prevValue === undefined) return ex.reps.min;
+  // New variant (ladder step) or heavier weight: back to the lower end (SPEC).
+  if (variantId !== undefined && prev?.variantId !== undefined && variantId !== prev.variantId) return ex.reps.min;
+  if (currentKg !== undefined && prev?.weightKg !== undefined) {
+    if (currentKg > prev.weightKg + 1e-9) return ex.reps.min;
+    if (currentKg < prev.weightKg - 1e-9) return Math.min(ex.reps.max, Math.max(ex.reps.min, prevValue));
+  }
   const step = unit === 'seconds' ? (ex.progression.timeStepSec ?? 5) : unit === 'meters' ? 0 : 1;
   return Math.min(ex.reps.max, Math.max(ex.reps.min, prevValue + step));
 }

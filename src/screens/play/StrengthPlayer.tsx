@@ -3,6 +3,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { exerciseCues, exerciseName, getExercise, variantName } from '../../data';
 import type { AppSettings } from '../../db/db';
 import { lastSetsForExercise, saveActive, saveSet } from '../../db/sessions';
+import { db } from '../../db/db';
+import { plan } from '../../data';
+import { restartWeight } from '../../logic/progression';
 import { useI18n } from '../../i18n/useI18n';
 import { useTimer } from '../../lib/hooks';
 import { signalReminder } from '../../lib/feedback';
@@ -54,17 +57,36 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
     }),
     [block.exerciseId, active.sessionId, active.doneSets],
   );
+  const progQ = useLiveQuery(async () => ({ id: block.exerciseId, rec: await db.progress.get(`ex:${block.exerciseId}`) }), [block.exerciseId]);
   const last = lastQ?.id === block.exerciseId ? lastQ.sets : undefined;
   const thisSession = thisQ?.id === block.exerciseId ? thisQ.sets : undefined;
+  const accepted = progQ?.id === block.exerciseId ? progQ.rec : undefined;
 
-  const target = last ? suggestedTarget(ex, active.setIdx, last) : ex.reps.min;
-  const weightOpts = useMemo(() => weightOptionsFor(ex), [ex]);
+  const weightOpts = useMemo(() => weightOptionsFor(ex, settings.equipment), [ex, settings.equipment]);
+
+  /**
+   * Starting weight: used earlier in this session, else an accepted
+   * suggestion newer than the last session, else last time's weight
+   * (90 % after a break of 10+ days). First time: none until he picks one.
+   */
+  const initialKg = useMemo(() => {
+    if (!last || !thisSession || weightOpts.length === 0) return undefined;
+    const here = thisSession.find((x) => x.weightKg !== undefined)?.weightKg;
+    if (here !== undefined) return here;
+    const lastKg = suggestedWeight(last);
+    const lastDate = last[0]?.date ?? '';
+    let kg = accepted?.weightKg !== undefined && accepted.since >= lastDate ? accepted.weightKg : lastKg;
+    if (kg !== undefined && active.restart && kg === lastKg) kg = restartWeight(plan, weightOpts, kg);
+    return kg === undefined ? undefined : (nearestOption(weightOpts, kg)?.kg ?? kg);
+  }, [last, thisSession, accepted, weightOpts, active.restart]);
+
+  const target = last ? suggestedTarget(ex, active.setIdx, last, weightOpts.length ? initialKg : undefined, block.variantId) : ex.reps.min;
 
   // Draft values for the current set: reset when the set changes; the weight is
   // kept while the exercise stays the same.
   const setKey = `${active.blockIdx}-${active.setIdx}-${block.exerciseId}-${block.variantId ?? ''}`;
   const exKey = `${active.blockIdx}-${block.exerciseId}`;
-  const loaded = last !== undefined && thisSession !== undefined;
+  const loaded = last !== undefined && thisSession !== undefined && progQ?.id === block.exerciseId;
   const [value, setValue] = useState(target);
   const [weight, setWeight] = useState<number | undefined>(undefined);
   const [clean, setClean] = useState(true);
@@ -92,11 +114,7 @@ export function StrengthPlayer({ active, settings, now, onFinish, onEnd }: Props
 
   useEffect(() => {
     if (!loaded) return;
-    // Only this exercise's own history; first time: no weight until he picks one.
-    const w = weightOpts.length
-      ? (thisSession!.find((x) => x.weightKg !== undefined)?.weightKg ?? suggestedWeight(last!))
-      : undefined;
-    setWeight(w === undefined ? undefined : (nearestOption(weightOpts, w)?.kg ?? w));
+    setWeight(initialKg);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [exKey, loaded]);
 

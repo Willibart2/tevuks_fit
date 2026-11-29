@@ -61,6 +61,13 @@ describe('daily suggestion', () => {
     expect(suggestSession(base({ ...w3, location: 'hotel_gym' })).workoutId).toBe('strength_a');
   });
 
+  test('strength already today → cardio as the second session, with the right reason', () => {
+    expect(suggestSession(base({ todayWorkouts: ['strength_a'], lastStrength: 'strength_a' }))).toEqual({
+      workoutId: 'cardio_easy',
+      reason: 'strengthDoneToday',
+    });
+  });
+
   test('two sessions today → only walk or mobility', () => {
     expect(suggestSession(base({ todayWorkouts: ['circuit', 'strength_a'] }))).toEqual({ workoutId: 'mobility', reason: 'enoughToday' });
   });

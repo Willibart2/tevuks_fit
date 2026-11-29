@@ -25,6 +25,8 @@ export interface PlanContext {
   variant: SessionVariant;
   /** Current step per ladder id (default 0). */
   ladderSteps?: Record<string, number>;
+  /** Ladder uses the fallback exercise of its step (e.g. floor press). */
+  ladderFallback?: Record<string, boolean>;
   includeOptional?: boolean;
 }
 
@@ -77,6 +79,7 @@ export function resolveItem(
     const ladder = ctx.plan.ladders[item.ladder];
     const idx = Math.min(ctx.ladderSteps?.[item.ladder] ?? 0, ladder.steps.length - 1);
     const step = ladder.steps[idx];
+    if (step.fallback && ctx.ladderFallback?.[item.ladder]) return { exerciseId: step.fallback, ladderId: item.ladder };
     return { exerciseId: step.exercise, variantId: step.variant, ladderId: item.ladder };
   }
   return { exerciseId: item.exercise!, variantId: item.variant };
@@ -163,12 +166,19 @@ export function circuitSteps(p: CircuitPlan): TimerStep[] {
 
 export type CardioIntensity = 'easy' | 'long' | 'intervals';
 
+export interface LastCardio {
+  plannedMin: number;
+  effort?: number;
+  /** The last session was in the same calendar week (no new +5 then). */
+  sameWeek: boolean;
+}
+
 /**
  * Planned minutes for a cardio session. Within a phase +5 min per week up to
- * the upper value (the effort condition is added in stage 3), light weeks ×0.7,
- * short version from workouts.json, "more" adds 5 minutes.
+ * the upper value, if the last session was rated at most 6 (SPEC). Light
+ * weeks ×0.7, short version from workouts.json, "more" adds 5 minutes.
  */
-export function cardioMinutes(intensity: CardioIntensity, ctx: PlanContext, shortMin: number): number {
+export function cardioMinutes(intensity: CardioIntensity, ctx: PlanContext, shortMin: number, last?: LastCardio): number {
   if (ctx.variant === 'short') return shortMin;
   const c = ctx.phase.cardio;
   if (intensity === 'intervals') {
@@ -176,7 +186,11 @@ export function cardioMinutes(intensity: CardioIntensity, ctx: PlanContext, shor
     return iv ? intervalsTotalMin(iv) : c.easy[0];
   }
   const [lo, hi] = intensity === 'long' ? c.long : c.easy;
-  let min = Math.min(hi, lo + ctx.plan.cardioProgression.stepMin * (ctx.weekInPhase - 1));
+  let min = lo;
+  if (last && last.plannedMin >= lo) {
+    const easy = last.effort === undefined || last.effort <= ctx.plan.cardioProgression.maxEffort;
+    min = Math.min(hi, last.plannedMin + (easy && !last.sameWeek ? ctx.plan.cardioProgression.stepMin : 0));
+  }
   if (ctx.lightWeek) min = Math.round((min * ctx.plan.lightWeek.cardioFactor) / 5) * 5;
   if (ctx.variant === 'more') min += 5;
   return Math.max(5, min);

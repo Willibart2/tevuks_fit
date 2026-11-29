@@ -19,6 +19,12 @@ import { WorkoutStart } from './screens/WorkoutStart';
 import { Play } from './screens/play/Play';
 import { Summary } from './screens/Summary';
 import { Backfill } from './screens/Backfill';
+import { Choose } from './screens/Choose';
+import { Phases } from './screens/Phases';
+import { Help } from './screens/Help';
+import { updateDay } from './db/days';
+import { db } from './db/db';
+import { toISODate } from './logic/dates';
 import type { AppSettings } from './db/db';
 
 export function App() {
@@ -50,6 +56,15 @@ export function App() {
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
   }, [settings?.sound, settings?.vibration]);
+
+  // Remember where he is today (for travel weeks), once per day the app is opened.
+  useEffect(() => {
+    if (!settings?.onboarded) return;
+    const today = toISODate(new Date());
+    void db.dayLog.get(today).then((d) => {
+      if (!d?.location) void updateDay(today, { location: settings.location });
+    });
+  }, [settings?.onboarded, settings?.location]);
 
   // Re-check storage protection: some browsers grant it only after installing the app.
   useEffect(() => {
@@ -95,8 +110,11 @@ function Shell({ settings }: { settings: AppSettings }) {
       {route.name === 'settings' && <Settings settings={settings} />}
       {route.name === 'start' && <WorkoutStart workoutId={route.id} settings={settings} />}
       {route.name === 'play' && <Play settings={settings} />}
-      {route.name === 'summary' && <Summary id={route.id} />}
+      {route.name === 'summary' && <Summary id={route.id} settings={settings} />}
       {route.name === 'backfill' && <Backfill settings={settings} />}
+      {route.name === 'choose' && <Choose settings={settings} />}
+      {route.name === 'phases' && <Phases settings={settings} />}
+      {route.name === 'help' && <Help topic={route.topic} />}
       {!inWorkout && <BottomNav current={route} />}
     </div>
   );

@@ -30,6 +30,7 @@ export type SuggestReason =
   | 'circuitDue'
   | 'longDue'
   | 'noStrengthToday'
+  | 'strengthDoneToday'
   | 'extra'
   | 'mobilityDaily'
   | 'enoughToday'
@@ -99,7 +100,9 @@ export function suggestSession(i: SuggestInput): Suggestion {
   if (weekend && below('cardio_long') && possible('cardio_long')) return { workoutId: 'cardio_long', reason: 'weekendLong' };
   if (below('cardio_intervals') && possible('cardio_intervals')) return { workoutId: 'cardio_intervals', reason: 'intervalsDue' };
   if (below('cardio_easy') && possible('cardio_easy')) {
-    return { workoutId: 'cardio_easy', reason: goalStrength && goalStrength.done < goalStrength.target[0] ? 'noStrengthToday' : 'cardioDue' };
+    const strengthMissing = !!goalStrength && goalStrength.done < goalStrength.target[0];
+    const reason: SuggestReason = !strengthMissing ? 'cardioDue' : strengthToday ? 'strengthDoneToday' : 'noStrengthToday';
+    return { workoutId: 'cardio_easy', reason };
   }
   if (below('circuit') && possible('circuit')) return { workoutId: 'circuit', reason: 'circuitDue' };
   if (below('cardio_long') && possible('cardio_long')) return { workoutId: 'cardio_long', reason: 'longDue' };
