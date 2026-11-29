@@ -1,0 +1,498 @@
+{
+  "workouts": [
+    {
+      "id": "strength_a",
+      "type": "strength",
+      "name": {
+        "lt": "Jėga A",
+        "en": "Strength A",
+        "de": "Kraft A"
+      },
+      "description": {
+        "lt": "Viso kūno treniruotė: pritūpimai, spaudimas, mirties trauka ir trauka",
+        "en": "Full body with squat, press, deadlift and row",
+        "de": "Ganzkörper mit Kniebeuge, Drücken, Kreuzheben und Rudern"
+      },
+      "locations": [
+        "home",
+        "hotel_gym"
+      ],
+      "quiet": false,
+      "duration": {
+        "normal": [
+          40,
+          45
+        ],
+        "short": [
+          15,
+          20
+        ]
+      },
+      "warmup": {
+        "minutes": 8,
+        "equipment": [
+          "rower",
+          "bike"
+        ]
+      },
+      "items": [
+        {
+          "exercise": "goblet_squat",
+          "role": "main"
+        },
+        {
+          "ladder": "press",
+          "role": "main"
+        },
+        {
+          "ladder": "deadlift",
+          "role": "main"
+        },
+        {
+          "exercise": "one_arm_db_row",
+          "role": "main"
+        },
+        {
+          "exercise": "dead_bug",
+          "role": "core"
+        },
+        {
+          "exercise": "lateral_raise",
+          "role": "accessory"
+        },
+        {
+          "exercise": "biceps_curl",
+          "role": "accessory"
+        },
+        {
+          "exercise": "farmers_walk",
+          "role": "finisher",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "strength_b",
+      "type": "strength",
+      "name": {
+        "lt": "Jėga B",
+        "en": "Strength B",
+        "de": "Kraft B"
+      },
+      "description": {
+        "lt": "Viso kūno treniruotė: įtūpstai, pečių spaudimas ir laikysenos pratimai",
+        "en": "Full body with split squat, shoulder press and posture work",
+        "de": "Ganzkörper mit Split Squat, Schulterdrücken und Haltungsübungen"
+      },
+      "locations": [
+        "home",
+        "hotel_gym"
+      ],
+      "quiet": false,
+      "duration": {
+        "normal": [
+          40,
+          45
+        ],
+        "short": [
+          15,
+          20
+        ]
+      },
+      "warmup": {
+        "minutes": 8,
+        "equipment": [
+          "rower",
+          "bike"
+        ]
+      },
+      "items": [
+        {
+          "exercise": "split_squat",
+          "role": "main"
+        },
+        {
+          "exercise": "one_arm_db_row",
+          "role": "main"
+        },
+        {
+          "exercise": "standing_db_press",
+          "role": "main"
+        },
+        {
+          "exercise": "prone_y_t_raise",
+          "role": "standard"
+        },
+        {
+          "ladder": "rdl",
+          "role": "main"
+        },
+        {
+          "exercise": "side_plank",
+          "role": "core"
+        },
+        {
+          "exercise": "lateral_raise",
+          "role": "accessory",
+          "optional": true
+        },
+        {
+          "exercise": "biceps_curl",
+          "role": "accessory",
+          "optional": true
+        },
+        {
+          "exercise": "tibialis_raise",
+          "role": "accessory"
+        }
+      ]
+    },
+    {
+      "id": "circuit",
+      "type": "circuit",
+      "name": {
+        "lt": "Ratas",
+        "en": "Circuit",
+        "de": "Zirkel"
+      },
+      "description": {
+        "lt": "Tyli treniruotė ratu su gumomis – rytą namie arba viešbučio kambaryje",
+        "en": "Quiet bands circuit – at home in the morning or in the hotel room",
+        "de": "Leiser Zirkel mit Bändern – morgens zu Hause oder im Hotelzimmer"
+      },
+      "locations": [
+        "home",
+        "hotel_room",
+        "hotel_gym"
+      ],
+      "quiet": true,
+      "duration": {
+        "short": [
+          12,
+          12
+        ]
+      },
+      "availableFromWeek": 3,
+      "items": [
+        {
+          "exercise": "box_squat",
+          "role": "station"
+        },
+        {
+          "ladder": "pushup",
+          "role": "station"
+        },
+        {
+          "exercise": "band_row",
+          "role": "station"
+        },
+        {
+          "exercise": "glute_bridge",
+          "role": "station"
+        },
+        {
+          "exercise": "band_pull_apart",
+          "role": "station"
+        },
+        {
+          "exercise": "dead_bug",
+          "role": "station"
+        },
+        {
+          "exercise": "side_plank",
+          "role": "station",
+          "halfTimePerSide": true
+        },
+        {
+          "exercise": "band_curl",
+          "role": "station",
+          "optional": true
+        },
+        {
+          "exercise": "band_lateral_raise",
+          "role": "station",
+          "optional": true
+        },
+        {
+          "exercise": "tibialis_raise",
+          "role": "station",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "cardio_easy",
+      "type": "cardio",
+      "intensity": "easy",
+      "name": {
+        "lt": "Lengvas kardio",
+        "en": "Easy cardio",
+        "de": "Lockeres Cardio"
+      },
+      "description": {
+        "lt": "2 zona: dar gali kalbėti pilnais sakiniais",
+        "en": "Zone 2: talking in full sentences is still possible",
+        "de": "Zone 2: Sprechen in ganzen Sätzen geht noch"
+      },
+      "locations": [
+        "home",
+        "hotel_gym"
+      ],
+      "quiet": false,
+      "duration": {
+        "short": [
+          15,
+          15
+        ]
+      },
+      "preferredEquipment": "rower",
+      "items": []
+    },
+    {
+      "id": "cardio_long",
+      "type": "cardio",
+      "intensity": "long",
+      "name": {
+        "lt": "Ilga treniruotė",
+        "en": "Long cardio",
+        "de": "Lange Einheit"
+      },
+      "description": {
+        "lt": "Ilgai ir lengvai, geriausia savaitgalį",
+        "en": "Long and easy, best on the weekend",
+        "de": "Lang und locker, am besten am Wochenende"
+      },
+      "locations": [
+        "home",
+        "hotel_gym"
+      ],
+      "quiet": false,
+      "duration": {
+        "short": [
+          30,
+          30
+        ]
+      },
+      "preferredEquipment": "rower",
+      "items": []
+    },
+    {
+      "id": "cardio_intervals",
+      "type": "cardio",
+      "intensity": "intervals",
+      "name": {
+        "lt": "Intervalai",
+        "en": "Intervals",
+        "de": "Intervalle"
+      },
+      "description": {
+        "lt": "Greitesni etapai su lengvu poilsiu, geriausia ant dviračio",
+        "en": "Brisk sections with easy recovery, preferably on the bike",
+        "de": "Zügige Abschnitte mit lockerer Erholung, bevorzugt auf dem Rad"
+      },
+      "locations": [
+        "home",
+        "hotel_gym"
+      ],
+      "quiet": false,
+      "duration": {
+        "normal": [
+          30,
+          35
+        ]
+      },
+      "availableFromPhase": 3,
+      "preferredEquipment": "bike",
+      "items": []
+    },
+    {
+      "id": "mobility",
+      "type": "mobility",
+      "name": {
+        "lt": "Mobilumas",
+        "en": "Mobility",
+        "de": "Mobilität"
+      },
+      "description": {
+        "lt": "Švelnus mobilumo vaizdo įrašas arba 6 įtaisyti pratimai",
+        "en": "Gentle mobility video or the 6 built-in exercises",
+        "de": "Sanftes Mobilitätsvideo oder die 6 eingebauten Übungen"
+      },
+      "locations": [
+        "home",
+        "hotel_room",
+        "hotel_gym"
+      ],
+      "quiet": true,
+      "duration": {
+        "normal": [
+          10,
+          10
+        ],
+        "short": [
+          5,
+          5
+        ]
+      },
+      "items": [
+        {
+          "exercise": "cat_cow",
+          "role": "station"
+        },
+        {
+          "exercise": "open_book",
+          "role": "station"
+        },
+        {
+          "exercise": "half_kneeling_hip_flexor_stretch",
+          "role": "station"
+        },
+        {
+          "exercise": "doorway_chest_stretch",
+          "role": "station"
+        },
+        {
+          "exercise": "wall_slide",
+          "role": "station"
+        },
+        {
+          "exercise": "chin_tuck",
+          "role": "station"
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "type": "walk",
+      "name": {
+        "lt": "Žvalus pasivaikščiojimas",
+        "en": "Brisk walk",
+        "de": "Zügiger Spaziergang"
+      },
+      "description": {
+        "lt": "Tik pažymėk: minutės vienu paspaudimu",
+        "en": "Just log it: minutes with one tap",
+        "de": "Nur eintragen: Minuten mit einem Tipp"
+      },
+      "locations": [
+        "home",
+        "hotel_room",
+        "hotel_gym"
+      ],
+      "quiet": true,
+      "duration": {
+        "normal": [
+          10,
+          20
+        ]
+      },
+      "items": [
+        {
+          "exercise": "walk",
+          "role": "station"
+        }
+      ]
+    }
+  ],
+  "cardioSplits": [
+    {
+      "id": "row_only",
+      "name": {
+        "lt": "Tik irklavimas",
+        "en": "Rowing only",
+        "de": "Nur Rudern"
+      },
+      "segments": [
+        {
+          "equipment": "rower",
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": "row_bike",
+      "name": {
+        "lt": "Irklavimas + dviratis",
+        "en": "Rowing + bike",
+        "de": "Rudern + Rad"
+      },
+      "segments": [
+        {
+          "equipment": "rower",
+          "parts": 2
+        },
+        {
+          "equipment": "bike",
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": "half_half",
+      "name": {
+        "lt": "Pusiau",
+        "en": "Half and half",
+        "de": "Halb/halb"
+      },
+      "segments": [
+        {
+          "equipment": "rower",
+          "parts": 1
+        },
+        {
+          "equipment": "bike",
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": "alternate",
+      "name": {
+        "lt": "Kaitaliojant",
+        "en": "Alternating",
+        "de": "Wechsel"
+      },
+      "repeat": 3,
+      "segments": [
+        {
+          "equipment": "rower",
+          "parts": 1
+        },
+        {
+          "equipment": "bike",
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": "back_day",
+      "name": {
+        "lt": "Nugaros diena",
+        "en": "Back day",
+        "de": "Rücken-Tag"
+      },
+      "backFriendly": true,
+      "segments": [
+        {
+          "equipment": "bike",
+          "parts": 1
+        }
+      ]
+    },
+    {
+      "id": "hotel_gym",
+      "name": {
+        "lt": "Viešbučio sporto salė",
+        "en": "Hotel gym",
+        "de": "Hotelgym"
+      },
+      "segments": [],
+      "anyOf": [
+        "rower",
+        "bike",
+        "treadmill_walk",
+        "elliptical"
+      ]
+    }
+  ]
+}

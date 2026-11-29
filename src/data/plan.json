@@ -1,0 +1,1003 @@
+{
+  "startDate": "2026-11-30",
+  "equipmentDefaults": {
+    "dumbbell": {
+      "handleKg": 2,
+      "handles": 2,
+      "plates": [
+        {
+          "kg": 2,
+          "count": 4
+        },
+        {
+          "kg": 1,
+          "count": 8
+        }
+      ]
+    },
+    "barbell": {
+      "barKg": 15,
+      "plates": [
+        {
+          "kg": 10,
+          "count": 4
+        },
+        {
+          "kg": 4,
+          "count": 2
+        }
+      ]
+    }
+  },
+  "quietBeforeHour": 8,
+  "lightWeekEvery": 4,
+  "lightWeek": {
+    "setsMinus": 1,
+    "circuitRoundsMinus": 1,
+    "cardioFactor": 0.7
+  },
+  "weekCompletion": {
+    "minStrength": 2,
+    "minOther": 2,
+    "otherWorkouts": [
+      "cardio_easy",
+      "cardio_long",
+      "cardio_intervals",
+      "circuit"
+    ]
+  },
+  "travelWeekMinDays": 3,
+  "travelGoal": {
+    "sessions": [
+      2,
+      3
+    ],
+    "walkDaily": true
+  },
+  "restart": {
+    "afterDays": 10,
+    "weightFactor": 0.9,
+    "circuitLevelsDown": 1
+  },
+  "rules": {
+    "maxSessionsPerDay": 2,
+    "maxStrengthPerDay": 1,
+    "minDaysBetweenStrength": 1
+  },
+  "circuitLevels": [
+    {
+      "level": 1,
+      "workSec": 30,
+      "restSec": 15,
+      "rounds": [
+        2,
+        2
+      ],
+      "roundRestSec": 90
+    },
+    {
+      "level": 2,
+      "workSec": 30,
+      "restSec": 15,
+      "rounds": [
+        3,
+        3
+      ],
+      "roundRestSec": 90
+    },
+    {
+      "level": 3,
+      "workSec": 40,
+      "restSec": 15,
+      "rounds": [
+        3,
+        4
+      ],
+      "roundRestSec": 90
+    },
+    {
+      "level": 4,
+      "workSec": 45,
+      "restSec": 15,
+      "rounds": [
+        4,
+        5
+      ],
+      "roundRestSec": 120
+    }
+  ],
+  "circuitLevelUp": {
+    "lastCompleted": 2,
+    "maxEffort": 7
+  },
+  "cardioProgression": {
+    "stepMin": 5,
+    "maxEffort": 6,
+    "minRowerShare": 0.5
+  },
+  "ladders": {
+    "press": {
+      "name": {
+        "lt": "Spaudimo laipteliai",
+        "en": "Press ladder",
+        "de": "Drück-Leiter"
+      },
+      "steps": [
+        {
+          "exercise": "push_up",
+          "variant": "high_incline",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "push_up",
+          "variant": "low_incline",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "push_up",
+          "variant": "floor",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "db_bench_press",
+          "advanceWhen": {
+            "allSetsReps": 20,
+            "atMaxWeight": true
+          }
+        },
+        {
+          "exercise": "barbell_bench_press",
+          "safetyCheck": true,
+          "fallback": "barbell_floor_press"
+        }
+      ]
+    },
+    "pushup": {
+      "name": {
+        "lt": "Atsispaudimų laipteliai",
+        "en": "Push-up ladder",
+        "de": "Liegestütz-Leiter"
+      },
+      "steps": [
+        {
+          "exercise": "push_up",
+          "variant": "high_incline",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "push_up",
+          "variant": "low_incline",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "push_up",
+          "variant": "floor",
+          "advanceWhen": {
+            "allSetsReps": 15
+          }
+        },
+        {
+          "exercise": "push_up",
+          "variant": "feet_elevated"
+        }
+      ]
+    },
+    "deadlift": {
+      "name": {
+        "lt": "Mirties traukos laipteliai",
+        "en": "Deadlift ladder",
+        "de": "Kreuzheben-Leiter"
+      },
+      "steps": [
+        {
+          "exercise": "db_deadlift",
+          "advanceWhen": {
+            "allSetsReps": 15,
+            "atMaxWeight": true
+          }
+        },
+        {
+          "exercise": "barbell_deadlift",
+          "safetyCheck": true
+        }
+      ]
+    },
+    "rdl": {
+      "name": {
+        "lt": "Rumuniškos traukos laipteliai",
+        "en": "Romanian deadlift ladder",
+        "de": "Leiter rumänisches Kreuzheben"
+      },
+      "steps": [
+        {
+          "exercise": "db_romanian_deadlift",
+          "advanceWhen": {
+            "allSetsReps": 15,
+            "atMaxWeight": true
+          }
+        },
+        {
+          "exercise": "barbell_romanian_deadlift",
+          "safetyCheck": true
+        }
+      ]
+    },
+    "side_plank": {
+      "name": {
+        "lt": "Šoninės lentos laipteliai",
+        "en": "Side plank ladder",
+        "de": "Seitstütz-Leiter"
+      },
+      "steps": [
+        {
+          "exercise": "side_plank",
+          "variant": "knees",
+          "advanceWhen": {
+            "allSetsSeconds": 40
+          },
+          "restartAt": 20
+        },
+        {
+          "exercise": "side_plank",
+          "variant": "feet"
+        }
+      ]
+    }
+  },
+  "phases": [
+    {
+      "id": 1,
+      "name": {
+        "lt": "Pagrindas",
+        "en": "Foundation",
+        "de": "Fundament"
+      },
+      "weeks": [
+        1,
+        4
+      ],
+      "focus": {
+        "lt": "Įprotis, technika, sausgyslių ir nugaros pratinimas prie krūvio",
+        "en": "Habit, technique, getting tendons and back used to load",
+        "de": "Gewohnheit, Technik, Sehnen und Rücken an Belastung gewöhnen"
+      },
+      "goals": {
+        "lt": [
+          "Treniruokis reguliariai – trumpos treniruotės skaičiuojasi pilnai",
+          "Išmok tvarkingą techniką, po 2 serijas kiekvienam pratimui",
+          "Ramiai irkluok 20–30 minučių, vaikščiok 2–3 kartus per dieną"
+        ],
+        "en": [
+          "Train regularly – short sessions count fully",
+          "Learn clean technique with 2 sets per exercise",
+          "Row calmly 20–30 minutes, walk 2–3 times a day"
+        ],
+        "de": [
+          "Regelmäßig trainieren – kurze Einheiten zählen voll",
+          "Saubere Technik lernen, 2 Sätze pro Übung",
+          "Ruhig 20–30 Minuten rudern, 2–3 Mal am Tag gehen"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          3
+        ],
+        "weekOverrides": {
+          "1": 2,
+          "2": 2
+        }
+      },
+      "sets": {
+        "main": 2,
+        "standard": 2,
+        "core": 2,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          20,
+          25
+        ],
+        "easyPerWeek": 2,
+        "long": [
+          30,
+          30
+        ],
+        "longPerWeek": 1,
+        "intervals": null,
+        "intervalsPerWeek": 0
+      },
+      "circuit": {
+        "perWeek": [
+          2,
+          3
+        ],
+        "levels": [
+          1,
+          1
+        ],
+        "fromWeek": 3
+      },
+      "walksPerDay": [
+        2,
+        3
+      ],
+      "steps": null
+    },
+    {
+      "id": 2,
+      "name": {
+        "lt": "Didinimas",
+        "en": "Build-up",
+        "de": "Aufbau"
+      },
+      "weeks": [
+        5,
+        8
+      ],
+      "focus": {
+        "lt": "Didinti apimtį",
+        "en": "Increase volume",
+        "de": "Umfang steigern"
+      },
+      "goals": {
+        "lt": [
+          "3 serijos kiekvienam pratimui",
+          "Irklavimas 30–35 min., ilga treniruotė 40–45 min.",
+          "Ratas du kartus per savaitę 2 lygiu, 8 000+ žingsnių"
+        ],
+        "en": [
+          "3 sets per exercise",
+          "Rowing 30–35 minutes, long session 40–45",
+          "Circuit twice a week on level 2, 8,000+ steps"
+        ],
+        "de": [
+          "3 Sätze pro Übung",
+          "Rudern 30–35 Minuten, lange Einheit 40–45",
+          "Zirkel zweimal pro Woche auf Stufe 2, 8.000+ Schritte"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          3
+        ]
+      },
+      "sets": {
+        "main": 3,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          30,
+          35
+        ],
+        "easyPerWeek": 2,
+        "long": [
+          40,
+          45
+        ],
+        "longPerWeek": 1,
+        "intervals": null,
+        "intervalsPerWeek": 0
+      },
+      "circuit": {
+        "perWeek": [
+          2,
+          2
+        ],
+        "levels": [
+          2,
+          2
+        ]
+      },
+      "walksPerDay": [
+        3,
+        3
+      ],
+      "steps": 8000
+    },
+    {
+      "id": 3,
+      "name": {
+        "lt": "Krūvis",
+        "en": "Load",
+        "de": "Belastung"
+      },
+      "weeks": [
+        9,
+        12
+      ],
+      "focus": {
+        "lt": "Pirmieji greitesni etapai",
+        "en": "First brisk sections",
+        "de": "Erste zügige Abschnitte"
+      },
+      "goals": {
+        "lt": [
+          "Svoriai didėja pagal taisykles",
+          "Kartą per savaitę intervalai ant dviračio",
+          "Ilga treniruotė 50 min., 9 000+ žingsnių"
+        ],
+        "en": [
+          "Weights go up by the rules",
+          "Once a week intervals on the bike",
+          "Long session 50 minutes, 9,000+ steps"
+        ],
+        "de": [
+          "Gewichte steigen nach Regel",
+          "Einmal pro Woche Intervalle auf dem Rad",
+          "Lange Einheit 50 Minuten, 9.000+ Schritte"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          3
+        ]
+      },
+      "sets": {
+        "main": 3,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          35,
+          40
+        ],
+        "easyPerWeek": 1,
+        "long": [
+          50,
+          50
+        ],
+        "longPerWeek": 1,
+        "intervals": {
+          "reps": 6,
+          "workMin": 1,
+          "restMin": 2,
+          "warmupMin": 10,
+          "cooldownMin": 5
+        },
+        "intervalsPerWeek": 1
+      },
+      "circuit": {
+        "perWeek": [
+          2,
+          3
+        ],
+        "levels": [
+          3,
+          3
+        ]
+      },
+      "walksPerDay": [
+        3,
+        4
+      ],
+      "steps": 9000
+    },
+    {
+      "id": 4,
+      "name": {
+        "lt": "Įtvirtinimas",
+        "en": "Consolidate",
+        "de": "Festigen"
+      },
+      "weeks": [
+        13,
+        16
+      ],
+      "focus": {
+        "lt": "Išlaikyti stabiliai ir pasitikrinti",
+        "en": "Hold steady and test",
+        "de": "Stabil halten, testen"
+      },
+      "goals": {
+        "lt": [
+          "Pagrindiniai pratimai iki 4 serijų",
+          "Ilga treniruotė iki 60 minučių",
+          "Testas 16 savaitės pabaigoje, 10 000 žingsnių"
+        ],
+        "en": [
+          "Main exercises up to 4 sets",
+          "Long session up to 60 minutes",
+          "Test at the end of week 16, 10,000 steps"
+        ],
+        "de": [
+          "Hauptübungen bis 4 Sätze",
+          "Lange Einheit bis 60 Minuten",
+          "Test am Ende von Woche 16, 10.000 Schritte"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          3
+        ]
+      },
+      "sets": {
+        "main": 4,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          40,
+          40
+        ],
+        "easyPerWeek": 1,
+        "long": [
+          50,
+          60
+        ],
+        "longPerWeek": 1,
+        "intervals": {
+          "reps": 5,
+          "workMin": 2,
+          "restMin": 2,
+          "warmupMin": 10,
+          "cooldownMin": 5
+        },
+        "intervalsPerWeek": 1
+      },
+      "circuit": {
+        "perWeek": [
+          2,
+          3
+        ],
+        "levels": [
+          3,
+          4
+        ]
+      },
+      "walksPerDay": [
+        3,
+        4
+      ],
+      "steps": 10000
+    },
+    {
+      "id": 5,
+      "name": {
+        "lt": "Jėgos auginimas",
+        "en": "Build strength",
+        "de": "Kraft aufbauen"
+      },
+      "weeks": [
+        17,
+        24
+      ],
+      "focus": {
+        "lt": "Didinti svorius, per laiptelius atrakinti štangą",
+        "en": "Increase weights, unlock the barbell via the ladders",
+        "de": "Gewichte steigern, Langhantel nach den Leitern freischalten"
+      },
+      "goals": {
+        "lt": [
+          "Pagrindiniai pratimai 3–4 serijos, 10–15 pakartojimų",
+          "Kartą per savaitę intervalai 4 × 3 min.",
+          "Štanga, kai tai leidžia laipteliai"
+        ],
+        "en": [
+          "Main exercises 3–4 sets, 10–15 reps",
+          "Intervals 4 × 3 minutes once a week",
+          "Barbell when the ladder says so"
+        ],
+        "de": [
+          "Hauptübungen 3–4 Sätze, 10–15 Wdh.",
+          "Einmal pro Woche Intervalle 4 × 3 Minuten",
+          "Langhantel, sobald die Leiter es freigibt"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          3
+        ]
+      },
+      "sets": {
+        "main": 4,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          40,
+          40
+        ],
+        "easyPerWeek": 2,
+        "long": [
+          60,
+          60
+        ],
+        "longPerWeek": 1,
+        "intervals": {
+          "reps": 4,
+          "workMin": 3,
+          "restMin": 3,
+          "warmupMin": 10,
+          "cooldownMin": 5
+        },
+        "intervalsPerWeek": 1
+      },
+      "circuit": {
+        "perWeek": [
+          2,
+          2
+        ],
+        "levels": [
+          4,
+          4
+        ]
+      },
+      "walksPerDay": [
+        3,
+        4
+      ],
+      "steps": 10000,
+      "repsOverride": {
+        "compound": [
+          10,
+          15
+        ],
+        "isolation": [
+          12,
+          20
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": {
+        "lt": "Stabilizavimas",
+        "en": "Solidify",
+        "de": "Festigen"
+      },
+      "weeks": [
+        25,
+        36
+      ],
+      "focus": {
+        "lt": "Technika su didesniu krūviu, pasiruošimas bendroms treniruotėms",
+        "en": "Technique under higher load, prepare training together",
+        "de": "Technik unter höherer Last, gemeinsames Training vorbereiten"
+      },
+      "goals": {
+        "lt": [
+          "Pagrindiniai pratimai 8–12 pakartojimų",
+          "Pasirinktinai 4-a jėgos treniruotė (viršus/apačia)",
+          "Intervalai 4 × 4 min., jungiklis „su partneriu“"
+        ],
+        "en": [
+          "Basic exercises 8–12 reps",
+          "Optional 4th strength session (upper/lower)",
+          "Intervals 4 × 4 minutes, \"with partner\" switch"
+        ],
+        "de": [
+          "Grundübungen 8–12 Wdh.",
+          "Optional 4. Krafteinheit (Ober-/Unterkörper)",
+          "Intervalle 4 × 4 Minuten, Schalter „mit Partner“"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          4
+        ]
+      },
+      "sets": {
+        "main": 4,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          40,
+          40
+        ],
+        "easyPerWeek": 2,
+        "long": [
+          60,
+          60
+        ],
+        "longPerWeek": 1,
+        "intervals": {
+          "reps": 4,
+          "workMin": 4,
+          "restMin": 3,
+          "warmupMin": 10,
+          "cooldownMin": 5
+        },
+        "intervalsPerWeek": 1
+      },
+      "circuit": {
+        "perWeek": [
+          1,
+          2
+        ],
+        "levels": [
+          4,
+          4
+        ]
+      },
+      "walksPerDay": [
+        3,
+        4
+      ],
+      "steps": 10000,
+      "repsOverride": {
+        "compound": [
+          8,
+          12
+        ],
+        "isolation": [
+          12,
+          20
+        ]
+      },
+      "partnerSwitch": true
+    },
+    {
+      "id": 7,
+      "name": {
+        "lt": "Nuolatinis režimas",
+        "en": "Ongoing",
+        "de": "Dauerbetrieb"
+      },
+      "weeks": [
+        37,
+        null
+      ],
+      "focus": {
+        "lt": "Pasikartojantys 8 savaičių ciklai",
+        "en": "Recurring 8-week cycles",
+        "de": "Wiederkehrende Zyklen von 8 Trainingswochen"
+      },
+      "goals": {
+        "lt": [
+          "1–3 savaitės apimtis, 4–6 savaitės jėga",
+          "7 savaitė lengva, 8 savaitė testas",
+          "2–3 lengvos kardio treniruotės + 1 intensyvi"
+        ],
+        "en": [
+          "Weeks 1–3 volume, weeks 4–6 strength",
+          "Week 7 light, week 8 test",
+          "2–3 easy cardio sessions + 1 intense"
+        ],
+        "de": [
+          "Wochen 1–3 Volumen, Wochen 4–6 Kraft",
+          "Woche 7 leicht, Woche 8 Test",
+          "2–3× lockeres Cardio + 1× intensiv"
+        ]
+      },
+      "strength": {
+        "perWeek": [
+          3,
+          4
+        ]
+      },
+      "sets": {
+        "main": 4,
+        "standard": 3,
+        "core": 3,
+        "accessory": 2
+      },
+      "cardio": {
+        "easy": [
+          40,
+          40
+        ],
+        "easyPerWeek": 2,
+        "long": [
+          60,
+          60
+        ],
+        "longPerWeek": 1,
+        "intervals": {
+          "reps": 4,
+          "workMin": 4,
+          "restMin": 3,
+          "warmupMin": 10,
+          "cooldownMin": 5
+        },
+        "intervalsPerWeek": 1
+      },
+      "circuit": {
+        "perWeek": [
+          1,
+          2
+        ],
+        "levels": [
+          4,
+          4
+        ]
+      },
+      "walksPerDay": [
+        3,
+        4
+      ],
+      "steps": 10000,
+      "partnerSwitch": true,
+      "cycle": {
+        "lengthWeeks": 8,
+        "blocks": [
+          {
+            "weeks": [
+              1,
+              3
+            ],
+            "type": "volume",
+            "reps": [
+              12,
+              15
+            ]
+          },
+          {
+            "weeks": [
+              4,
+              6
+            ],
+            "type": "strength",
+            "reps": [
+              8,
+              10
+            ]
+          },
+          {
+            "weeks": [
+              7,
+              7
+            ],
+            "type": "light"
+          },
+          {
+            "weeks": [
+              8,
+              8
+            ],
+            "type": "test"
+          }
+        ],
+        "volumeBlockWeightFactor": 0.9
+      }
+    }
+  ],
+  "tests": [
+    {
+      "id": "waist",
+      "name": {
+        "lt": "Liemens apimtis",
+        "en": "Waist",
+        "de": "Taillenumfang"
+      },
+      "how": {
+        "lt": "Ryte, bambos aukštyje",
+        "en": "In the morning, at navel height",
+        "de": "Morgens, auf Nabelhöhe"
+      }
+    },
+    {
+      "id": "weight",
+      "name": {
+        "lt": "Kūno svoris",
+        "en": "Body weight",
+        "de": "Gewicht"
+      },
+      "how": {
+        "lt": "7 dienų vidurkis, ne vienas matavimas",
+        "en": "Average of 7 days, not a single measurement",
+        "de": "Durchschnitt aus 7 Tagen, nicht eine einzelne Messung"
+      }
+    },
+    {
+      "id": "hr_test",
+      "name": {
+        "lt": "Pulso testas",
+        "en": "Heart rate test",
+        "de": "Puls-Test Ergometer"
+      },
+      "how": {
+        "lt": "Irkluok 20 min. su tais pačiais nustatymais, užsirašyk paskutinių 10 min. vidutinį pulsą. Mažesnis = geresnė forma",
+        "en": "Row 20 min with the same settings, note the average heart rate of the last 10 min. Lower = fitter",
+        "de": "20 Min rudern mit gleicher Einstellung, Durchschnittspuls der letzten 10 Min notieren. Niedriger = fitter"
+      }
+    },
+    {
+      "id": "pushup_max",
+      "name": {
+        "lt": "Atsispaudimai",
+        "en": "Push-ups",
+        "de": "Liegestütz"
+      },
+      "how": {
+        "lt": "Daugiausia tvarkingų pakartojimų dabartiniu variantu",
+        "en": "Maximum clean reps in the current variant",
+        "de": "Maximale saubere Wiederholungen in der aktuellen Variante"
+      }
+    },
+    {
+      "id": "posture_photo",
+      "name": {
+        "lt": "Laikysenos nuotrauka",
+        "en": "Posture photo",
+        "de": "Haltungsfoto"
+      },
+      "how": {
+        "lt": "Iš šono, toje pačioje vietoje, tokiu pačiu apšvietimu",
+        "en": "From the side, same place, same light",
+        "de": "Seitlich, gleicher Ort, gleiches Licht"
+      }
+    },
+    {
+      "id": "morning_stiffness",
+      "name": {
+        "lt": "Rytinis sustingimas",
+        "en": "Morning stiffness",
+        "de": "Morgensteifigkeit"
+      },
+      "how": {
+        "lt": "Minutės, kol jautiesi atsipalaidavęs",
+        "en": "Minutes until you feel loose",
+        "de": "Minuten bis „locker“"
+      }
+    },
+    {
+      "id": "vo2max",
+      "name": {
+        "lt": "VO2max",
+        "en": "VO2max",
+        "de": "VO2max"
+      },
+      "how": {
+        "lt": "Reikšmė iš Garmin laikrodžio (Garmin Connect)",
+        "en": "Value from the Garmin watch (Garmin Connect)",
+        "de": "Wert von der Garmin-Uhr (Garmin Connect)"
+      }
+    },
+    {
+      "id": "resting_hr",
+      "name": {
+        "lt": "Ramybės pulsas",
+        "en": "Resting heart rate",
+        "de": "Ruhepuls"
+      },
+      "how": {
+        "lt": "Iš Garmin laikrodžio, paskutinių 7 dienų vidurkis",
+        "en": "From the Garmin watch, average of the last 7 days",
+        "de": "Von der Garmin-Uhr, Durchschnitt der letzten 7 Tage"
+      }
+    },
+    {
+      "id": "sleep",
+      "optional": true,
+      "name": {
+        "lt": "Miegas",
+        "en": "Sleep",
+        "de": "Schlaf"
+      },
+      "how": {
+        "lt": "Nebūtina: vidutinė paskutinių 7 dienų miego trukmė valandomis, iš Garmin laikrodžio",
+        "en": "Optional: average sleep of the last 7 days in hours, from the Garmin watch",
+        "de": "Optional: durchschnittliche Schlafdauer der letzten 7 Tage in Stunden, von der Garmin-Uhr"
+      }
+    }
+  ]
+}

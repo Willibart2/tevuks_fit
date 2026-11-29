@@ -1,0 +1,135 @@
+{
+  "app": {
+    "name": "Tevuks Fit"
+  },
+  "lang": {
+    "lt": "Lietuvių",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "today": "Today",
+    "exercises": "Exercises",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "common": {
+    "back": "Back",
+    "yes": "Yes",
+    "no": "No",
+    "continue": "Continue",
+    "loading": "Loading…"
+  },
+  "banner": {
+    "secondDevice": "Not the main device: entries here won't go into your history.",
+    "update": "Update available",
+    "reload": "Reload",
+    "offlineReady": "Ready – the app now also works offline.",
+    "close": "Close"
+  },
+  "onboarding": {
+    "welcomeTitle": "Welcome!",
+    "welcomeText": "This app guides you through your training plan. First, three short questions.",
+    "chooseLanguage": "Choose your language",
+    "mainDeviceTitle": "Is this your main device for training?",
+    "mainDeviceText": "Your data is stored only on this phone. Use one phone for training. You can move to another phone later with a backup.",
+    "mainDeviceYes": "Yes, I train with this phone",
+    "mainDeviceNo": "No, this is a second device",
+    "startDateTitle": "When does training week 1 start?",
+    "startDateText": "The plan counts training weeks from this day. You can change it later in the settings.",
+    "start": "Let's go"
+  },
+  "today": {
+    "greetingMorning": "Good morning!",
+    "greetingDay": "Hello!",
+    "greetingEvening": "Good evening!",
+    "startsIn_one": "Training week 1 starts in {count} day.",
+    "startsIn_other": "Training week 1 starts in {count} days.",
+    "startsTomorrow": "Training week 1 starts tomorrow.",
+    "startsToday": "Training week 1 starts today.",
+    "startsOn": "Start: {date}",
+    "started": "Training started on {date}.",
+    "comingSoon": "Your daily plan arrives with the next version. Until then, take a look at the exercises.",
+    "openLibrary": "Open exercises"
+  },
+  "exercises": {
+    "title": "Exercises",
+    "search": "Search exercise",
+    "noResults": "No exercise found.",
+    "later": "Later",
+    "lockedHint": "Unlocked later by the plan.",
+    "perSide": "per side",
+    "rest": "Rest {sec} s",
+    "tempo": "Tempo {tempo}",
+    "tempoHint": "seconds down – pause – up",
+    "technique": "Technique",
+    "videos": "Videos",
+    "video": "Video {n}",
+    "videoSingle": "Video",
+    "variants": "Variants",
+    "alternatives": "Alternatives",
+    "equipment": "Equipment",
+    "optional": "optional",
+    "noEquipment": "No equipment needed",
+    "performance": "Your performance",
+    "noEntries": "No entries yet. They appear here after your first workout.",
+    "mobilityVideos": "Mobility videos",
+    "minutes": "{n} min",
+    "opensYoutube": "Opens in YouTube"
+  },
+  "target": {
+    "reps": "{min}–{max} reps",
+    "repsFixed": "{n} reps",
+    "seconds": "{min}–{max} s",
+    "secondsFixed": "{n} s",
+    "meters": "{min}–{max} m",
+    "metersFixed": "{n} m",
+    "minutes": "{min}–{max} min",
+    "minutesFixed": "{n} min"
+  },
+  "group": {
+    "legs": "Legs",
+    "push": "Push",
+    "pull": "Pull",
+    "core": "Core",
+    "posture": "Posture",
+    "mobility": "Mobility",
+    "cardio": "Cardio"
+  },
+  "equipment": {
+    "dumbbell": "Dumbbells",
+    "bench": "Bench",
+    "mat": "Mat",
+    "band": "Band",
+    "barbell": "Barbell",
+    "chair": "Chair, bed or bench",
+    "dip_station": "Dip station",
+    "rower": "Rowing machine",
+    "bike": "Exercise bike",
+    "treadmill": "Treadmill",
+    "elliptical": "Elliptical"
+  },
+  "mobilityType": {
+    "short": "short",
+    "gentle": "gentle",
+    "back": "back",
+    "full": "full body"
+  },
+  "history": {
+    "title": "History",
+    "comingSoon": "Your progress curves and calendar will appear here in a later version."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "mainDevice": "Main device",
+    "mainDeviceHint": "Train with only one phone, so all entries end up in one place.",
+    "isMainDevice": "This is my main device",
+    "startDate": "Start of training week 1",
+    "storage": "Storage",
+    "storagePersisted": "Protected: the browser will not delete the data.",
+    "storageNotPersisted": "Not protected. Tip: install the app on the home screen.",
+    "privacy": "All data stays on this device. No account, no tracking.",
+    "version": "Version {v}"
+  }
+}
