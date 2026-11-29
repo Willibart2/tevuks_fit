@@ -155,7 +155,7 @@
   },
   "history": {
     "title": "Verlauf",
-    "comingSoon": "Kurven und Kalender kommen in einer späteren Version.",
+    "comingSoon": "Kalender und Kurven kommen mit der nächsten Version.",
     "empty": "Noch keine Einheiten.",
     "status": {
       "done": "Voll",
@@ -165,7 +165,30 @@
     "backfilled": "nachgetragen",
     "secondDevice": "Zweitgerät",
     "delete": "Einheit löschen",
-    "deleteConfirm": "Diese Einheit wirklich löschen?"
+    "deleteConfirm": "Diese Einheit wirklich löschen?",
+    "filterLabel": "Anzeigen",
+    "filter": {
+      "all": "Alle",
+      "strength": "Kraft",
+      "cardio": "Cardio",
+      "circuit": "Zirkel",
+      "mobility": "Mobilität",
+      "walk": "Spaziergänge"
+    },
+    "trainingWeek": "Woche {n}",
+    "result": {
+      "done": "geschafft ✓",
+      "missed": "nicht geschafft",
+      "travel": "Reisewoche",
+      "running": "diese Woche"
+    },
+    "sessions": "Einheiten: {n}",
+    "walks": "Spaziergänge: {n} ({min} Min)",
+    "walksRow": "Spaziergänge: {n} × · {min} Min",
+    "walksTitle": "Spaziergänge am {date}",
+    "more": "Ältere Wochen anzeigen",
+    "deleteShort": "Löschen",
+    "redDay": "roter Tag"
   },
   "settings": {
     "title": "Einstellungen",

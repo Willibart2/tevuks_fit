@@ -1,12 +1,12 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import type { Lang } from '../data/types';
-import { formatDate, formatNumber, translate, type Params } from './index';
+import { formatDate, formatNumber, translate, type DateStyle, type Params } from './index';
 
 interface I18n {
   lang: Lang;
   t: (key: string, params?: Params) => string;
   num: (value: number, maxFractionDigits?: number) => string;
-  date: (date: Date, style?: 'long' | 'short') => string;
+  date: (date: Date, style?: DateStyle) => string;
 }
 
 const I18nContext = createContext<I18n | null>(null);

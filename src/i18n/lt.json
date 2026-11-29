@@ -161,7 +161,7 @@
   },
   "history": {
     "title": "Istorija",
-    "comingSoon": "Kreivės ir kalendorius atsiras vėlesnėje versijoje.",
+    "comingSoon": "Kalendorius ir kreivės atsiras kitoje versijoje.",
     "empty": "Treniruočių dar nėra.",
     "status": {
       "done": "Pilna",
@@ -171,7 +171,30 @@
     "backfilled": "pažymėta vėliau",
     "secondDevice": "antras įrenginys",
     "delete": "Ištrinti treniruotę",
-    "deleteConfirm": "Tikrai ištrinti šią treniruotę?"
+    "deleteConfirm": "Tikrai ištrinti šią treniruotę?",
+    "filterLabel": "Rodyti",
+    "filter": {
+      "all": "Visi",
+      "strength": "Jėga",
+      "cardio": "Kardio",
+      "circuit": "Ratas",
+      "mobility": "Mobilumas",
+      "walk": "Pasivaikščiojimai"
+    },
+    "trainingWeek": "{n} sav.",
+    "result": {
+      "done": "įveikta ✓",
+      "missed": "neįveikta",
+      "travel": "kelionės savaitė",
+      "running": "ši savaitė"
+    },
+    "sessions": "Treniruotės: {n}",
+    "walks": "Pasivaikščiojimai: {n} ({min} min.)",
+    "walksRow": "Pasivaikščiojimai: {n} × · {min} min.",
+    "walksTitle": "Pasivaikščiojimai {date}",
+    "more": "Rodyti senesnes savaites",
+    "deleteShort": "Ištrinti",
+    "redDay": "raudona diena"
   },
   "settings": {
     "title": "Nustatymai",

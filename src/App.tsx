@@ -106,7 +106,7 @@ function Shell({ settings }: { settings: AppSettings }) {
       {route.name === 'today' && <Today settings={settings} />}
       {route.name === 'exercises' && <Exercises />}
       {route.name === 'exercise' && <ExerciseDetail id={route.id} />}
-      {route.name === 'history' && <History />}
+      {route.name === 'history' && <History settings={settings} />}
       {route.name === 'settings' && <Settings settings={settings} />}
       {route.name === 'start' && <WorkoutStart workoutId={route.id} settings={settings} />}
       {route.name === 'play' && <Play settings={settings} />}

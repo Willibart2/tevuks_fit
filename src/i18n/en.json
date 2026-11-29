@@ -155,7 +155,7 @@
   },
   "history": {
     "title": "History",
-    "comingSoon": "Curves and the calendar follow in a later version.",
+    "comingSoon": "The calendar and progress curves follow in the next version.",
     "empty": "No sessions yet.",
     "status": {
       "done": "Full",
@@ -165,7 +165,30 @@
     "backfilled": "logged later",
     "secondDevice": "second device",
     "delete": "Delete session",
-    "deleteConfirm": "Really delete this session?"
+    "deleteConfirm": "Really delete this session?",
+    "filterLabel": "Show",
+    "filter": {
+      "all": "All",
+      "strength": "Strength",
+      "cardio": "Cardio",
+      "circuit": "Circuit",
+      "mobility": "Mobility",
+      "walk": "Walks"
+    },
+    "trainingWeek": "Week {n}",
+    "result": {
+      "done": "done ✓",
+      "missed": "not completed",
+      "travel": "travel week",
+      "running": "this week"
+    },
+    "sessions": "Sessions: {n}",
+    "walks": "Walks: {n} ({min} min)",
+    "walksRow": "Walks: {n} × · {min} min",
+    "walksTitle": "Walks on {date}",
+    "more": "Show older weeks",
+    "deleteShort": "Delete",
+    "redDay": "red day"
   },
   "settings": {
     "title": "Settings",

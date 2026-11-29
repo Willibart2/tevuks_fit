@@ -16,16 +16,23 @@ export function WalkLog({ settings }: { settings: AppSettings }) {
   const [other, setOther] = useState('');
   const [nordic, setNordic] = useState(settings.nordicWalking);
   const [yesterday, setYesterday] = useState(false);
+  // Time shown in the history: when he logs it (changeable).
+  const [time, setTime] = useState(() => {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  });
 
   const save = async (min: number) => {
     const day = new Date();
     if (yesterday) day.setDate(day.getDate() - 1);
-    const now = Date.now();
+    const [hh, mm] = time.split(':').map(Number);
+    day.setHours(hh || 0, mm || 0, 0, 0);
+    const at = day.getTime();
     await saveSession({
       workoutId: 'walk',
       date: toISODate(day),
-      startedAt: now - min * 60_000,
-      endedAt: now,
+      startedAt: at,
+      endedAt: at + min * 60_000,
       variant: 'normal',
       status: 'done',
       countsForGoal: false,
@@ -69,6 +76,10 @@ export function WalkLog({ settings }: { settings: AppSettings }) {
       <label className="switch-row card">
         <span>{t('walk.nordic')}</span>
         <input type="checkbox" role="switch" className="switch" checked={nordic} onChange={(e) => setNordic(e.target.checked)} />
+      </label>
+      <label className="field">
+        <span>{t('backfill.time')}</span>
+        <input type="time" value={time} onChange={(e) => e.target.value && setTime(e.target.value)} />
       </label>
       <label className="switch-row card">
         <span>{t('walk.yesterday')}</span>
