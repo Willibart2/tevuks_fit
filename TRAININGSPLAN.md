@@ -303,7 +303,7 @@ Voraussetzung: Phase 3 erreicht, ärztliche Untersuchung ohne Einwände, 3× 40 
 | --- | --- |
 | Taillenumfang | morgens, auf Nabelhöhe |
 | Gewicht | Durchschnitt aus 7 Tagen, nicht eine einzelne Messung |
-| Puls-Test Ergometer | Rudern 20 Min mit gleicher Einstellung und Schlagzahl (oder gleichem 500-m-Tempo), 20 Min fahren, Durchschnittspuls der letzten 10 Min notieren. Sinkt er, ist er fitter |
+| 2.000-m-Rudertest | 2.000 m rudern, zügig, aber kontrolliert (Anstrengung 6–7 von 10, nicht voll ausgefahren), immer gleiche Klappe (3–5). Zeit und Durchschnittspuls notieren. Fitter heißt: schneller bei gleichem oder niedrigerem Puls, oder gleiche Zeit bei niedrigerem Puls. Schneller, aber mit deutlich höherem Puls heißt nur: härter gezogen. Die App bewertet deshalb immer beide Werte zusammen |
 | Liegestütz | maximale saubere Wiederholungen in der aktuellen Variante |
 | Haltungsfoto | seitlich, gleicher Ort, gleiches Licht |
 | Morgensteifigkeit | Minuten bis „locker“ |

@@ -1754,6 +1754,22 @@
     },
     "videos": [],
     "alternatives": [],
+    "variants": [
+      {
+        "id": "normal",
+        "name": {
+          "en": "Brisk walk",
+          "de": "Zügiges Gehen"
+        }
+      },
+      {
+        "id": "nordic",
+        "name": {
+          "en": "Nordic walking (with poles)",
+          "de": "Nordic Walking (mit Stöcken)"
+        }
+      }
+    ],
     "progression": {
       "type": "none"
     }

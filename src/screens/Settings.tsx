@@ -15,6 +15,44 @@ export function Settings({ settings }: { settings: AppSettings }) {
       </section>
 
       <section className="card">
+        <h2>{t('settings.appearance')}</h2>
+        <div className="segmented" role="radiogroup" aria-label={t('settings.appearance')}>
+          {(['light', 'dark', 'system'] as const).map((th) => (
+            <button
+              key={th}
+              type="button"
+              role="radio"
+              aria-checked={settings.theme === th}
+              className={settings.theme === th ? 'on' : ''}
+              onClick={() => updateSettings({ theme: th })}
+            >
+              {t(`settings.themes.${th}`)}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>{t('settings.training')}</h2>
+        <p className="muted small">{t('settings.trainingHint')}</p>
+        {(['showVideos', 'showCues', 'showLastTime', 'sound', 'vibration'] as const).map((k) => (
+          <label key={k} className="switch-row">
+            <span>
+              {t(`settings.${k}`)}
+              {k === 'vibration' && <span className="switch-sub">{t('settings.vibrationHint')}</span>}
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              className="switch"
+              checked={settings[k]}
+              onChange={(e) => updateSettings({ [k]: e.target.checked })}
+            />
+          </label>
+        ))}
+      </section>
+
+      <section className="card">
         <h2>{t('settings.mainDevice')}</h2>
         <p className="muted">{t('settings.mainDeviceHint')}</p>
         <label className="switch-row">

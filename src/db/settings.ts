@@ -9,11 +9,20 @@ export const DEFAULT_SETTINGS: Omit<AppSettings, 'updatedAt'> = {
   isMainDevice: true,
   startDate: plan.startDate,
   storagePersisted: false,
+  theme: 'light',
+  showVideos: true,
+  showCues: true,
+  showLastTime: true,
+  sound: true,
+  vibration: true,
+  location: 'home',
+  nordicWalking: false,
 };
 
 export async function getSettings(database: TevuksDb = db): Promise<AppSettings> {
   const row = await database.settings.get('app');
-  return row ?? { ...DEFAULT_SETTINGS, updatedAt: 0 };
+  // Older rows lack newer fields: fill them with defaults.
+  return { ...DEFAULT_SETTINGS, updatedAt: 0, ...row } as AppSettings;
 }
 
 export async function updateSettings(

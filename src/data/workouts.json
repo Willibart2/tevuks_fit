@@ -253,9 +253,9 @@
       "type": "cardio",
       "intensity": "long",
       "name": {
-        "lt": "Ilga treniruotė",
+        "lt": "Ilgas kardio",
         "en": "Long cardio",
-        "de": "Lange Einheit"
+        "de": "Langes Cardio"
       },
       "description": {
         "lt": "Ilgai ir lengvai, geriausia savaitgalį",

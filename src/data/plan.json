@@ -908,16 +908,16 @@
       }
     },
     {
-      "id": "hr_test",
+      "id": "row_2000",
       "name": {
-        "lt": "Pulso testas",
-        "en": "Heart rate test",
-        "de": "Puls-Test Ergometer"
+        "lt": "2 000 m irklavimo testas",
+        "en": "2,000 m rowing test",
+        "de": "2.000-m-Rudertest"
       },
       "how": {
-        "lt": "Irkluok 20 min. su tais pačiais nustatymais, užsirašyk paskutinių 10 min. vidutinį pulsą. Mažesnis = geresnė forma",
-        "en": "Row 20 min with the same settings, note the average heart rate of the last 10 min. Lower = fitter",
-        "de": "20 Min rudern mit gleicher Einstellung, Durchschnittspuls der letzten 10 Min notieren. Niedriger = fitter"
+        "lt": "Irkluok 2 000 m greitai, bet kontroliuojamai (6–7 iš 10), ta pačia sklende. Užsirašyk laiką ir vidutinį pulsą.",
+        "en": "Row 2,000 m briskly but controlled (6–7 out of 10), same damper. Note the time and average heart rate.",
+        "de": "2.000 m zügig, aber kontrolliert rudern (6–7 von 10), gleiche Klappe. Zeit und Durchschnittspuls notieren."
       }
     },
     {
