@@ -131,7 +131,7 @@ Sprache, Hantel-Ausstattung zu Hause: verstellbare Kurzhanteln (Griffgewicht und
 Daraus ergeben sich (Scheiben immer paarweise, je Seite gleich):
 
 - **Eine Kurzhantel** (Goblet Squat, einarmiges Rudern): 2–18 kg in 2-kg-Schritten. 18 kg = alle Scheiben auf einer Hantel.
-- **Zwei Kurzhanteln gleichzeitig** (Bankdrücken, Kreuzheben, Schulterdrücken, Seitheben, Curls, Farmer's Walk): 2–10 kg pro Hantel in 2-kg-Schritten. Rechnung: 16 kg Scheiben verteilt auf zwei Hanteln = 8 kg + 2 kg Griff = 10 kg pro Hantel. *(Vom Nutzer wurden 12 kg genannt – vor Etappe 3 klären, ob noch Scheiben fehlen.)*
+- **Zwei Kurzhanteln gleichzeitig** (Bankdrücken, Kreuzheben, Schulterdrücken, Seitheben, Curls, Farmer's Walk): 2–10 kg pro Hantel in 2-kg-Schritten. Rechnung: 16 kg Scheiben verteilt auf zwei Hanteln = 8 kg + 2 kg Griff = 10 kg pro Hantel.
 - **Langhantel:** 15, 23, 35, 43, 55 und 63 kg (Stange + je Seite 4 / 10 / 10 + 4 / 2 × 10 / 2 × 10 + 4 kg).
 - Die **Obergrenze** (Progressionsregel 5) und die **Freischaltung der Langhantel** richten sich nach diesen Werten, nicht nach festen 16 kg.
 
