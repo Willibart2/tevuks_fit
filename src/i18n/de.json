@@ -1,0 +1,135 @@
+{
+  "app": {
+    "name": "Tevuks Fit"
+  },
+  "lang": {
+    "lt": "Lietuvių",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "today": "Heute",
+    "exercises": "Übungen",
+    "history": "Verlauf",
+    "settings": "Einstellungen"
+  },
+  "common": {
+    "back": "Zurück",
+    "yes": "Ja",
+    "no": "Nein",
+    "continue": "Weiter",
+    "loading": "Lädt …"
+  },
+  "banner": {
+    "secondDevice": "Nicht das Hauptgerät: Einträge hier landen nicht im Verlauf.",
+    "update": "Update verfügbar",
+    "reload": "Neu laden",
+    "offlineReady": "Fertig – die App funktioniert jetzt auch offline.",
+    "close": "Schließen"
+  },
+  "onboarding": {
+    "welcomeTitle": "Willkommen!",
+    "welcomeText": "Diese App führt dich durch deinen Trainingsplan. Zuerst drei kurze Fragen.",
+    "chooseLanguage": "Sprache wählen",
+    "mainDeviceTitle": "Ist das dein Hauptgerät fürs Training?",
+    "mainDeviceText": "Deine Daten liegen nur auf diesem Handy. Trainiere mit einem Handy. Ein Wechsel geht später über ein Backup.",
+    "mainDeviceYes": "Ja, ich trainiere mit diesem Handy",
+    "mainDeviceNo": "Nein, das ist ein Zweitgerät",
+    "startDateTitle": "Wann beginnt Trainingswoche 1?",
+    "startDateText": "Ab diesem Tag zählt der Plan die Trainingswochen. Du kannst es später in den Einstellungen ändern.",
+    "start": "Los geht's"
+  },
+  "today": {
+    "greetingMorning": "Guten Morgen!",
+    "greetingDay": "Hallo!",
+    "greetingEvening": "Guten Abend!",
+    "startsIn_one": "Trainingswoche 1 beginnt in {count} Tag.",
+    "startsIn_other": "Trainingswoche 1 beginnt in {count} Tagen.",
+    "startsTomorrow": "Trainingswoche 1 beginnt morgen.",
+    "startsToday": "Trainingswoche 1 beginnt heute.",
+    "startsOn": "Start: {date}",
+    "started": "Training gestartet am {date}.",
+    "comingSoon": "Dein Tagesplan kommt mit der nächsten Version. Bis dahin: schau dir die Übungen an.",
+    "openLibrary": "Übungen öffnen"
+  },
+  "exercises": {
+    "title": "Übungen",
+    "search": "Übung suchen",
+    "noResults": "Keine Übung gefunden.",
+    "later": "Später",
+    "lockedHint": "Wird später vom Plan freigeschaltet.",
+    "perSide": "je Seite",
+    "rest": "Pause {sec} s",
+    "tempo": "Tempo {tempo}",
+    "tempoHint": "Sekunden runter – Pause – hoch",
+    "technique": "Technik",
+    "videos": "Videos",
+    "video": "Video {n}",
+    "videoSingle": "Video",
+    "variants": "Varianten",
+    "alternatives": "Alternativen",
+    "equipment": "Ausrüstung",
+    "optional": "optional",
+    "noEquipment": "Keine Ausrüstung nötig",
+    "performance": "Deine Leistung",
+    "noEntries": "Noch keine Einträge. Sie erscheinen hier nach dem ersten Training.",
+    "mobilityVideos": "Mobilitätsvideos",
+    "minutes": "{n} Min",
+    "opensYoutube": "Öffnet in YouTube"
+  },
+  "target": {
+    "reps": "{min}–{max} Wdh.",
+    "repsFixed": "{n} Wdh.",
+    "seconds": "{min}–{max} s",
+    "secondsFixed": "{n} s",
+    "meters": "{min}–{max} m",
+    "metersFixed": "{n} m",
+    "minutes": "{min}–{max} Min",
+    "minutesFixed": "{n} Min"
+  },
+  "group": {
+    "legs": "Beine",
+    "push": "Drücken",
+    "pull": "Ziehen",
+    "core": "Rumpf",
+    "posture": "Haltung",
+    "mobility": "Mobilität",
+    "cardio": "Cardio"
+  },
+  "equipment": {
+    "dumbbell": "Kurzhanteln",
+    "bench": "Bank",
+    "mat": "Matte",
+    "band": "Band",
+    "barbell": "Langhantel",
+    "chair": "Stuhl, Bett oder Bank",
+    "dip_station": "Dip-Station",
+    "rower": "Rudergerät",
+    "bike": "Fahrrad-Ergometer",
+    "treadmill": "Laufband",
+    "elliptical": "Crosstrainer"
+  },
+  "mobilityType": {
+    "short": "kurz",
+    "gentle": "sanft",
+    "back": "Rücken",
+    "full": "Ganzkörper"
+  },
+  "history": {
+    "title": "Verlauf",
+    "comingSoon": "Hier erscheinen in einer späteren Version deine Kurven und der Kalender."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "mainDevice": "Hauptgerät",
+    "mainDeviceHint": "Trainiere nur mit einem Handy, damit alle Einträge an einem Ort landen.",
+    "isMainDevice": "Das ist mein Hauptgerät",
+    "startDate": "Beginn von Trainingswoche 1",
+    "storage": "Speicher",
+    "storagePersisted": "Geschützt: Der Browser löscht die Daten nicht.",
+    "storageNotPersisted": "Nicht geschützt. Tipp: App auf dem Startbildschirm installieren.",
+    "privacy": "Alle Daten bleiben auf diesem Gerät. Kein Konto, kein Tracking.",
+    "version": "Version {v}"
+  }
+}

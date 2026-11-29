@@ -154,7 +154,7 @@ Die Videolinks trägt der Sohn selbst ein. Bis dahin Platzhalter, die Video-Scha
 | biceps\_curl | Biceps Curl | Bizepscurls | 15–25 | 45 s | Kurzhanteln |
 | dead\_bug | Dead Bug | Dead Bug | 6–8 je Seite | 45 s | Matte |
 | split\_squat | Split Squat | Split Squat | 10–15 je Bein | 60 s | optional Kurzhanteln |
-| half\_kneeling\_press | Half-Kneeling One-Arm Press | Einarmiges Schulterdrücken im Halbkniestand | 10–15 je Seite | 60 s | Kurzhantel, Matte |
+| standing\_db\_press | Standing Dumbbell Shoulder Press | Kurzhantel-Schulterdrücken im Stehen | 10–15 | 60 s | Kurzhanteln |
 | prone\_y\_t\_raise | Prone Y-T Raise | Y-T-Heben in Bauchlage | 8–12 | 45 s | Matte, später 1–2 kg |
 | db\_romanian\_deadlift | Dumbbell Romanian Deadlift | Rumänisches Kreuzheben mit Kurzhanteln | 12–15 (max. 15) | 90 s | Kurzhanteln |
 | side\_plank | Side Plank (knees to feet) | Seitstütz | 20–40 s je Seite | 45 s | Matte |
@@ -178,7 +178,7 @@ Die Videolinks trägt der Sohn selbst ein. Bis dahin Platzhalter, die Video-Scha
 | ID | Inhalt | Ort | Dauer normal / kurz |
 | --- | --- | --- | --- |
 | strength\_a | goblet\_squat, Drück-Leiter push\_up → db\_bench\_press → barbell\_bench\_press, db\_deadlift, one\_arm\_db\_row, lateral\_raise, biceps\_curl, dead\_bug, optional farmers\_walk | Zuhause, Hotelgym | 40–45 / 15–20 Min |
-| strength\_b | split\_squat, one\_arm\_db\_row oder band\_row, half\_kneeling\_press, prone\_y\_t\_raise, db\_romanian\_deadlift, side\_plank, optional lateral\_raise und biceps\_curl | Zuhause, Hotelgym | 40–45 / 15–20 Min |
+| strength\_b | split\_squat, one\_arm\_db\_row oder band\_row, standing\_db\_press, prone\_y\_t\_raise, db\_romanian\_deadlift, side\_plank, optional lateral\_raise und biceps\_curl | Zuhause, Hotelgym | 40–45 / 15–20 Min |
 | circuit | box\_squat oder split\_squat, push\_up (erhöht), band\_row, glute\_bridge, band\_pull\_apart, dead\_bug, side\_plank, optional band\_curl und band\_lateral\_raise | Zuhause morgens, Hotelzimmer | je nach Stufe 12–43 / 12 Min |
 | cardio\_easy | lockeres Cardio, Zone 2 | Zuhause, Hotelgym | 25–40 / 15 Min |
 | cardio\_long | lange lockere Einheit | Zuhause, Hotelgym | 45–60 / 30 Min |
@@ -286,7 +286,7 @@ Der Plan zählt **geschaffte Trainingswochen**, nicht Kalenderwochen. Verzögert
 6. **Wochenende zählt:** Die Bewertung läuft am Sonntagabend (bzw. beim ersten Öffnen danach). Bis dahin zeigt die App, was für „geschafft“ noch fehlt.
 7. **Von Hand korrigierbar:** In den Einstellungen kann er die aktuelle Trainingswoche setzen, eine Woche als geschafft markieren oder wiederholen.
 
-**Startdatum:** Beim ersten Start fragt die App nach dem Beginn von Trainingswoche 1 (Standard: heute).
+**Startdatum:** Beim ersten Start fragt die App nach dem Beginn von Trainingswoche 1 (Standard: Montag, 30.11.2026).
 
 **Einheiten nachtragen:** Im Verlauf kann er Einheiten mit Datum nachtragen, z. B. wenn er ohne App trainiert hat. Nachgetragene Einheiten zählen für Wochenziele und Progression wie normale.
 
@@ -305,6 +305,19 @@ Die App soll ruhig, warm und motivierend wirken, eher wie ein guter Trainer als 
 - **Kein schlechtes Gewissen:** keine roten Warnungen für verpasste Tage, keine gebrochenen Serien. Stattdessen „Diese Woche: 4 von 6“.
 - **Navigation:** untere Leiste mit vier Punkten: Heute, Übungen, Verlauf, Einstellungen.
 - **Zugänglichkeit:** Bedienelemente beschriftet, Fokus sichtbar, keine Information nur über Farbe.
+- **Easter Eggs und Meilenstein-Überraschungen (Etappe 5):** kleine Freuden, die er nach und nach entdeckt.
+  - Nachrichten vom Sohn bei Meilensteinen (z. B. 10. Einheit, erste Phase geschafft, erstes Mal 16 kg). Sie liegen als importierbare Datei vor, **nicht im Repository**, und werden in den Einstellungen eingespielt.
+  - Rudermeter als Reise auf der Karte: Vilnius → Kaunas → Klaipėda → … Jeder erreichte Ort wird gefeiert.
+  - Basketball-Animation bei erreichtem Wochenziel.
+  - Bierdeckel-Sammlung für alkoholfreie Tage.
+  - Geheimer Spruch bei 5× Tippen aufs Logo.
+  - Fanfare mit Konfetti bei neuem Bestwert.
+  - Überraschung zum Geburtstag und zum Jahrestag des Trainingsbeginns.
+  - Regeln: nur eigene Sounds, **nie während eines Workouts**, die Ton-Einstellung wird immer beachtet.
+- **Musik:** keine geschützten Songs im Repository. Stattdessen:
+  1. Bei großen Meilensteinen ein Knopf „Siegersong“, der einen hinterlegten YouTube- oder Spotify-Link öffnet.
+  2. In den Einstellungen lassen sich eigene Sounds vom Handy wählen. Sie werden nur lokal gespeichert.
+  - Eingebaute Jingles sind nur selbst erzeugte Töne (Web Audio) oder ausdrücklich gemeinfreie Aufnahmen (CC0).
 - Für die Gestaltung im Projekt den Design-Skill von Claude Code nutzen, falls verfügbar, und zuerst 2–3 Entwürfe für Heute-Bildschirm und Workout-Player zeigen lassen.
 
 ## Umsetzung in Etappen

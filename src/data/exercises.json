@@ -1,0 +1,1707 @@
+[
+  {
+    "id": "goblet_squat",
+    "name": {
+      "en": "Goblet Squat",
+      "de": "Goblet-Kniebeuge"
+    },
+    "group": "legs",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 90,
+    "tempo": "3-1-1",
+    "cues": {
+      "lt": [
+        "3 sek. žemyn, trumpai paliesk suolą",
+        "Nugara tiesi, krūtinė aukštyn"
+      ],
+      "en": [
+        "3 seconds down, tap the bench briefly",
+        "Long spine, chest up"
+      ],
+      "de": [
+        "3 Sek runter, Bank kurz antippen",
+        "Rücken lang, Brust raus"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/9MPeeeXIKLE?si=k6dZn11xV9voMnaQ"
+      },
+      {
+        "url": "https://youtube.com/shorts/lRYBbchqxtI?si=OlYVRPVb95xtRWPz"
+      },
+      {
+        "url": "https://youtu.be/uzjfcTvgpoc?si=7Ta0PBKwHbw9o5su"
+      }
+    ],
+    "alternatives": [
+      "box_squat",
+      "split_squat"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "box_squat",
+    "name": {
+      "en": "Box Squat (bodyweight)",
+      "de": "Kniebeuge zur Bank/Bettkante"
+    },
+    "group": "legs",
+    "equipment": [
+      "chair"
+    ],
+    "reps": {
+      "min": 10,
+      "max": 20
+    },
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Sėskis atgal iki krašto, tik lengvai paliesk",
+        "Keliai juda pėdų kryptimi"
+      ],
+      "en": [
+        "Sit back to the edge, touch only lightly",
+        "Knees follow the toes"
+      ],
+      "de": [
+        "Nach hinten zur Kante, nur kurz berühren",
+        "Knie folgen den Zehen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/9MPeeeXIKLE?si=k6dZn11xV9voMnaQ"
+      },
+      {
+        "url": "https://youtube.com/shorts/lRYBbchqxtI?si=OlYVRPVb95xtRWPz"
+      },
+      {
+        "url": "https://youtu.be/uzjfcTvgpoc?si=7Ta0PBKwHbw9o5su"
+      }
+    ],
+    "alternatives": [
+      "goblet_squat",
+      "split_squat"
+    ],
+    "progression": {
+      "type": "reps"
+    },
+    "note": {
+      "lt": "Dėžė – tik palengvinimas. Vėliau – be dėžės ar suolo.",
+      "en": "The box is only a help. Later he squats without a box or bench.",
+      "de": "Die Box ist nur eine Erleichterung. Später ohne Box oder Bank."
+    }
+  },
+  {
+    "id": "push_up",
+    "name": {
+      "en": "Push-up (incline to floor)",
+      "de": "Liegestütz (erhöht bis Boden)"
+    },
+    "group": "push",
+    "equipment": [],
+    "optionalEquipment": [
+      "bench"
+    ],
+    "reps": {
+      "min": 8,
+      "max": 15
+    },
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Kūnas – viena tiesi linija",
+        "Alkūnės apie 45° nuo kūno"
+      ],
+      "en": [
+        "Body in one straight line",
+        "Elbows about 45° from the body"
+      ],
+      "de": [
+        "Körper eine gerade Linie",
+        "Ellbogen ca. 45° vom Körper"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/rrVwNeIpy-k?si=atEkY0KuFntuzrhK"
+      },
+      {
+        "url": "https://youtube.com/shorts/Wa4zRfhDMRc?si=ji4oqt3-2w7l3NOU"
+      }
+    ],
+    "alternatives": [
+      "db_bench_press"
+    ],
+    "variants": [
+      {
+        "id": "high_incline",
+        "name": {
+          "en": "Hands on bench (high)",
+          "de": "Hände auf der Bank (hoch)"
+        }
+      },
+      {
+        "id": "low_incline",
+        "name": {
+          "en": "Hands low (step or box)",
+          "de": "Hände niedrig (Stufe oder Kiste)"
+        }
+      },
+      {
+        "id": "floor",
+        "name": {
+          "en": "Floor",
+          "de": "Boden"
+        }
+      },
+      {
+        "id": "feet_elevated",
+        "name": {
+          "en": "Feet elevated",
+          "de": "Füße erhöht"
+        }
+      }
+    ],
+    "progression": {
+      "type": "ladder"
+    }
+  },
+  {
+    "id": "db_bench_press",
+    "name": {
+      "en": "Dumbbell Bench Press",
+      "de": "Kurzhantel-Bankdrücken"
+    },
+    "group": "push",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 60,
+    "tempo": "3-0-1",
+    "cues": {
+      "lt": [
+        "Mentės atgal ir žemyn",
+        "3 sek. žemyn, kontroliuojant"
+      ],
+      "en": [
+        "Shoulder blades back and down",
+        "3 seconds down, controlled"
+      ],
+      "de": [
+        "Schulterblätter nach hinten-unten",
+        "3 Sek runter, kontrolliert"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/l965ehp-tFg?si=TWfqXEXUxNoc4Yba"
+      },
+      {
+        "url": "https://youtube.com/shorts/_G5xkrVfZ88?si=ZOagqlrm0nyO1Gf3"
+      },
+      {
+        "url": "https://youtube.com/shorts/TvPviMnKg6s?si=BlSj25cVolgPskRP"
+      },
+      {
+        "url": "https://youtube.com/shorts/k8fvMnz42-g?si=FRXwqxZdo_UZ5w17"
+      }
+    ],
+    "alternatives": [
+      "push_up"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "barbell_bench_press",
+    "name": {
+      "en": "Barbell Bench Press",
+      "de": "Langhantel-Bankdrücken"
+    },
+    "group": "push",
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 90,
+    "cues": {
+      "lt": [
+        "Vienas: visada 2–3 pakartojimai atsargoje",
+        "Pėdos tvirtai, mentės suspaustos"
+      ],
+      "en": [
+        "Alone: always 2–3 reps in reserve",
+        "Feet planted, shoulder blades tight"
+      ],
+      "de": [
+        "Allein: immer 2–3 Wdh. Reserve",
+        "Füße fest, Schulterblätter fest"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/XjrsqShr-Ic?si=vCErhodpK2Lec_Nd"
+      },
+      {
+        "url": "https://youtube.com/shorts/hWbUlkb5Ms4?si=y727_xJ_yN5Xx4Bf"
+      }
+    ],
+    "alternatives": [
+      "barbell_floor_press",
+      "db_bench_press"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 10
+    },
+    "locked": true
+  },
+  {
+    "id": "barbell_floor_press",
+    "name": {
+      "en": "Barbell Floor Press",
+      "de": "Langhantel-Bodendrücken"
+    },
+    "group": "push",
+    "equipment": [
+      "barbell",
+      "mat"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 90,
+    "cues": {
+      "lt": [
+        "Alkūnes švelniai nuleisk ant grindų",
+        "Neatšok nuo grindų"
+      ],
+      "en": [
+        "Lower the elbows gently to the floor",
+        "No bouncing"
+      ],
+      "de": [
+        "Ellbogen sanft am Boden ablegen",
+        "Nicht abfedern"
+      ]
+    },
+    "videos": [],
+    "alternatives": [
+      "barbell_bench_press",
+      "db_bench_press"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 10
+    },
+    "locked": true
+  },
+  {
+    "id": "db_deadlift",
+    "name": {
+      "en": "Dumbbell Deadlift",
+      "de": "Kreuzheben mit Kurzhanteln"
+    },
+    "group": "legs",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 15
+    },
+    "restSec": 90,
+    "tempo": "2-0-1",
+    "cues": {
+      "lt": [
+        "Klubai atgal, nugara neutrali",
+        "Baik seriją, kol nugara dar neapvalėjo"
+      ],
+      "en": [
+        "Hips back, back neutral",
+        "End the set before the back rounds"
+      ],
+      "de": [
+        "Hüfte nach hinten, Rücken neutral",
+        "Satz beenden, bevor der Rücken rund wird"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/hu3jRvTc_po?si=V_73ZM0gLLebPZBY"
+      },
+      {
+        "url": "https://youtube.com/shorts/oQwnGfZFfzw?si=Q58CUmoB2A5PJ5nb"
+      }
+    ],
+    "alternatives": [
+      "db_romanian_deadlift"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "barbell_deadlift",
+    "name": {
+      "en": "Barbell Deadlift",
+      "de": "Kreuzheben mit Langhantel"
+    },
+    "group": "legs",
+    "equipment": [
+      "barbell"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 15
+    },
+    "restSec": 90,
+    "cues": {
+      "lt": [
+        "Pirmiau technikos patikra su sūnumi ar kineziterapeutu",
+        "Grifas arti kojų, nugara neutrali"
+      ],
+      "en": [
+        "Check technique with your son or a physio first",
+        "Bar close to the legs, back neutral"
+      ],
+      "de": [
+        "Technik vorher mit dem Sohn oder in der Physiotherapie prüfen",
+        "Stange nah an den Beinen, Rücken neutral"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/rio3u2ZqLUk?si=cfTMv9ASjdjsDL5_"
+      },
+      {
+        "url": "https://youtube.com/shorts/g5u75sgpn04?si=JYOEO6rdr1l4U_Q0"
+      },
+      {
+        "url": "https://youtube.com/shorts/Wca3HbijZh0?si=YN_eq-IPMXeyOXfd"
+      }
+    ],
+    "alternatives": [
+      "db_deadlift"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 10
+    },
+    "locked": true
+  },
+  {
+    "id": "db_romanian_deadlift",
+    "name": {
+      "en": "Dumbbell Romanian Deadlift",
+      "de": "Rumänisches Kreuzheben mit Kurzhanteln"
+    },
+    "group": "legs",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 15
+    },
+    "restSec": 90,
+    "tempo": "3-0-1",
+    "cues": {
+      "lt": [
+        "Klubai atgal, keliai šiek tiek sulenkti",
+        "Nugara neutrali, hantelės arti kojų"
+      ],
+      "en": [
+        "Hips back, knees slightly bent",
+        "Back neutral, dumbbells close to the legs"
+      ],
+      "de": [
+        "Hüfte nach hinten, Knie leicht gebeugt",
+        "Rücken neutral, Hanteln nah an den Beinen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/hu3jRvTc_po?si=V_73ZM0gLLebPZBY"
+      },
+      {
+        "url": "https://youtube.com/shorts/oQwnGfZFfzw?si=Q58CUmoB2A5PJ5nb"
+      }
+    ],
+    "alternatives": [
+      "db_deadlift"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "barbell_romanian_deadlift",
+    "name": {
+      "en": "Barbell Romanian Deadlift",
+      "de": "Rumänisches Kreuzheben mit Langhantel"
+    },
+    "group": "legs",
+    "equipment": [
+      "barbell"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 15
+    },
+    "restSec": 90,
+    "cues": {
+      "lt": [
+        "Klubai atgal, keliai šiek tiek sulenkti",
+        "Grifas slysta šlaunimis"
+      ],
+      "en": [
+        "Hips back, knees slightly bent",
+        "Bar slides along the thighs"
+      ],
+      "de": [
+        "Hüfte nach hinten, Knie leicht gebeugt",
+        "Stange gleitet an den Oberschenkeln entlang"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/rio3u2ZqLUk?si=cfTMv9ASjdjsDL5_"
+      },
+      {
+        "url": "https://youtube.com/shorts/g5u75sgpn04?si=JYOEO6rdr1l4U_Q0"
+      },
+      {
+        "url": "https://youtube.com/shorts/Wca3HbijZh0?si=YN_eq-IPMXeyOXfd"
+      }
+    ],
+    "alternatives": [
+      "db_romanian_deadlift"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 10
+    },
+    "locked": true
+  },
+  {
+    "id": "one_arm_db_row",
+    "name": {
+      "en": "One-Arm Dumbbell Row",
+      "de": "Einarmiges Kurzhantelrudern"
+    },
+    "group": "pull",
+    "equipment": [
+      "dumbbell",
+      "bench"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "perSide": true,
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Mentė atgal ir žemyn",
+        "Viršuje palaikyk 1 sek."
+      ],
+      "en": [
+        "Shoulder blade back and down",
+        "Hold 1 second at the top"
+      ],
+      "de": [
+        "Schulterblatt nach hinten-unten",
+        "Oben 1 Sek halten"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/OvOE5xqsqwA?si=ASBEq1YuWCqbQvKx"
+      },
+      {
+        "url": "https://youtube.com/shorts/i7GzKCni_Fc?si=PhAcOTnG4cQa-Mcg"
+      }
+    ],
+    "alternatives": [
+      "band_row"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    },
+    "note": {
+      "lt": "Be suolo (viešbučio sporto salėje): atremk ranką į lentyną ar stovą.",
+      "en": "No bench (hotel gym): support one hand on a shelf or rack.",
+      "de": "Ohne Bank (Hotelgym): eine Hand auf einer Ablage abstützen."
+    }
+  },
+  {
+    "id": "band_row",
+    "name": {
+      "en": "Band Row",
+      "de": "Band-Rudern"
+    },
+    "group": "pull",
+    "equipment": [
+      "band"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Suspausk mentes",
+        "Palaikyk 1 sek."
+      ],
+      "en": [
+        "Squeeze the shoulder blades together",
+        "Hold 1 second"
+      ],
+      "de": [
+        "Schulterblätter zusammenziehen",
+        "1 Sek halten"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/hqFwwv6dFGY?si=KTMpfAO1W1VJ_l0b"
+      },
+      {
+        "url": "https://youtube.com/shorts/DWl-WW3ScEM?si=B153uBIecrGhEECk"
+      }
+    ],
+    "alternatives": [
+      "one_arm_db_row"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "lateral_raise",
+    "name": {
+      "en": "Lateral Raise",
+      "de": "Seitheben"
+    },
+    "group": "push",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 25
+    },
+    "restSec": 45,
+    "tempo": "2-0-3",
+    "cues": {
+      "lt": [
+        "2 sek. aukštyn, 3 sek. žemyn",
+        "Tik iki pečių aukščio, be siūbavimo"
+      ],
+      "en": [
+        "2 seconds up, 3 seconds down",
+        "Only to shoulder height, no swinging"
+      ],
+      "de": [
+        "2 Sek hoch, 3 Sek runter",
+        "Nur bis Schulterhöhe, kein Schwung"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/7CdObUykIrc?si=H4gbTuTRIR5vzl_0"
+      }
+    ],
+    "alternatives": [
+      "band_lateral_raise"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 1
+    }
+  },
+  {
+    "id": "biceps_curl",
+    "name": {
+      "en": "Biceps Curl",
+      "de": "Bizepscurls"
+    },
+    "group": "pull",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 25
+    },
+    "restSec": 45,
+    "tempo": "2-0-3",
+    "cues": {
+      "lt": [
+        "Alkūnės lieka prie šonų",
+        "3 sek. žemyn"
+      ],
+      "en": [
+        "Elbows stay at your sides",
+        "3 seconds down"
+      ],
+      "de": [
+        "Ellbogen bleiben am Körper",
+        "3 Sek runter"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/oLyP6sORFOc?si=6OTXLv53pGDhW3zE"
+      }
+    ],
+    "alternatives": [
+      "band_curl"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 1
+    }
+  },
+  {
+    "id": "dead_bug",
+    "name": {
+      "en": "Dead Bug",
+      "de": "Dead Bug"
+    },
+    "group": "core",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 6,
+      "max": 8
+    },
+    "perSide": true,
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Juosmuo lieka prispaustas prie grindų",
+        "Judėk lėtai, iškvėpk"
+      ],
+      "en": [
+        "Lower back stays on the floor",
+        "Move slowly, breathe out"
+      ],
+      "de": [
+        "Unterer Rücken bleibt am Boden",
+        "Langsam bewegen, ausatmen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/o4GKiEoYClI?si=TMAIbw-4QEYcAt_n"
+      }
+    ],
+    "alternatives": [
+      "bird_dog"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "bird_dog",
+    "name": {
+      "en": "Bird Dog",
+      "de": "Bird Dog"
+    },
+    "group": "core",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 6,
+      "max": 8
+    },
+    "perSide": true,
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Priešinga ranka ir koja, nugara lieka plokščia",
+        "Palaikyk 2 sek., lėtai grįžk"
+      ],
+      "en": [
+        "Opposite arm and leg, back stays flat",
+        "Hold 2 seconds, slowly back"
+      ],
+      "de": [
+        "Gegenüberliegender Arm und Bein, Rücken bleibt flach",
+        "2 Sek halten, langsam zurück"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/qh48UejslYQ?si=JEKKFiwtlTMv6iyq"
+      }
+    ],
+    "alternatives": [
+      "dead_bug"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "split_squat",
+    "name": {
+      "en": "Split Squat",
+      "de": "Split Squat"
+    },
+    "group": "legs",
+    "equipment": [],
+    "optionalEquipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 10,
+      "max": 15
+    },
+    "perSide": true,
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Trumpai ir kontroliuojant, iš pradžių prisilaikyk",
+        "Priekinis kelias lieka virš pėdos"
+      ],
+      "en": [
+        "Short and controlled, hold on at first",
+        "Front knee stays over the foot"
+      ],
+      "de": [
+        "Kurz und kontrolliert, anfangs mit Halt",
+        "Vorderes Knie bleibt über dem Fuß"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/YuLqw3kHPaw?si=_Z5m4v_2jaorcBjp"
+      },
+      {
+        "url": "https://youtube.com/shorts/sw4MzpC8l58?si=ZzSmRZHZkd7qvUTW"
+      },
+      {
+        "url": "https://youtube.com/shorts/l3o0hpDzjX4?si=Yf9v0mChUdO7780Z"
+      }
+    ],
+    "alternatives": [
+      "box_squat",
+      "goblet_squat"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "standing_db_press",
+    "name": {
+      "en": "Standing Dumbbell Shoulder Press",
+      "de": "Kurzhantel-Schulterdrücken im Stehen"
+    },
+    "group": "push",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 10,
+      "max": 15
+    },
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Įtempk sėdmenis ir pilvą, neišriesk nugaros",
+        "Tik jei pečiai ir kaklas neskauda"
+      ],
+      "en": [
+        "Squeeze glutes and abs, no arched back",
+        "Only if shoulders and neck are pain-free"
+      ],
+      "de": [
+        "Gesäß und Bauch anspannen, kein Hohlkreuz",
+        "Nur wenn Schultern und Nacken schmerzfrei sind"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/Did01dFR3Lk?si=T2lHz6MFU6ki7WOA"
+      },
+      {
+        "url": "https://youtube.com/shorts/wO0l5jW2NtQ?si=hrrGMUunI49iiFw0"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "prone_y_t_raise",
+    "name": {
+      "en": "Prone Y-T Raise",
+      "de": "Y-T-Heben in Bauchlage"
+    },
+    "group": "posture",
+    "equipment": [
+      "mat"
+    ],
+    "optionalEquipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 8,
+      "max": 12
+    },
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Kakta ant sulankstyto rankšluosčio, kaklas ištiestas",
+        "Lėtai ir tvarkingai – svarbiausias laikysenos pratimas"
+      ],
+      "en": [
+        "Forehead on a folded towel, long neck",
+        "Slow and clean – the key posture exercise"
+      ],
+      "de": [
+        "Stirn auf ein gefaltetes Handtuch, Nacken lang",
+        "Langsam und sauber – die wichtigste Haltungsübung"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/HvdLRWBprws?si=KOyVWsm_-ht0qmpG"
+      },
+      {
+        "url": "https://youtube.com/shorts/tlcuHSz1TQE?si=WR-i8YxM7gEL1hrt"
+      },
+      {
+        "url": "https://youtube.com/shorts/_uvCj0C1NA0?si=XjxzTcu-bHrvDhrY"
+      }
+    ],
+    "alternatives": [
+      "band_pull_apart"
+    ],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 1
+    },
+    "note": {
+      "lt": "Pradžioje be svorio, vėliau 1–2 kg.",
+      "en": "Start without weight, later 1–2 kg.",
+      "de": "Erst ohne Gewicht, später 1–2 kg."
+    }
+  },
+  {
+    "id": "side_plank",
+    "name": {
+      "en": "Side Plank (knees to feet)",
+      "de": "Seitstütz"
+    },
+    "group": "core",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 20,
+      "max": 40,
+      "unit": "seconds"
+    },
+    "perSide": true,
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Kūnas vienoje linijoje",
+        "Klubai aukštyn, kvėpuok ramiai"
+      ],
+      "en": [
+        "Body in one line",
+        "Hips up, breathe calmly"
+      ],
+      "de": [
+        "Körper in einer Linie",
+        "Hüfte hoch, ruhig atmen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/OxUqMcC944g?si=xXEuweB5tQG6Re7D",
+        "label": {
+          "lt": "Ant kelių",
+          "en": "On knees",
+          "de": "Auf Knien"
+        }
+      },
+      {
+        "url": "https://youtu.be/YrcNsxTwLBA?si=VIjTy4D2eMoGI7by",
+        "label": {
+          "lt": "Ant pėdų",
+          "en": "On feet",
+          "de": "Auf Füßen"
+        }
+      }
+    ],
+    "alternatives": [
+      "dead_bug"
+    ],
+    "variants": [
+      {
+        "id": "knees",
+        "name": {
+          "en": "On knees",
+          "de": "Auf Knien"
+        }
+      },
+      {
+        "id": "feet",
+        "name": {
+          "en": "On feet",
+          "de": "Auf Füßen"
+        }
+      }
+    ],
+    "progression": {
+      "type": "time",
+      "timeStepSec": 5
+    }
+  },
+  {
+    "id": "farmers_walk",
+    "name": {
+      "en": "Farmer's Walk",
+      "de": "Farmer's Walk"
+    },
+    "group": "posture",
+    "equipment": [
+      "dumbbell"
+    ],
+    "reps": {
+      "min": 30,
+      "max": 40,
+      "unit": "meters"
+    },
+    "restSec": 60,
+    "cues": {
+      "lt": [
+        "Stovėk tiesiai, pečiai žemyn",
+        "Trumpi, ramūs žingsniai"
+      ],
+      "en": [
+        "Stand tall, shoulders down",
+        "Short, steady steps"
+      ],
+      "de": [
+        "Aufrecht, Schultern unten",
+        "Kurze, ruhige Schritte"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/NH7Xv-7NQNQ?si=n_L8F9_T0XfEKOnU"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "double",
+      "weightStepKg": 2
+    }
+  },
+  {
+    "id": "glute_bridge",
+    "name": {
+      "en": "Glute Bridge",
+      "de": "Hüftheben"
+    },
+    "group": "legs",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 12,
+      "max": 20
+    },
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Viršuje 1 sek. įtempk sėdmenis",
+        "Šonkauliai žemyn, neišriesk nugaros"
+      ],
+      "en": [
+        "Squeeze the glutes at the top for 1 second",
+        "Ribs down, no arched back"
+      ],
+      "de": [
+        "Oben 1 Sek das Gesäß anspannen",
+        "Rippen unten, kein Hohlkreuz"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/ioeCf8FwP1k?si=-NeVq_UCku_XfPfP"
+      }
+    ],
+    "alternatives": [],
+    "variants": [
+      {
+        "id": "both_legs",
+        "name": {
+          "en": "Both legs",
+          "de": "Beidbeinig"
+        }
+      },
+      {
+        "id": "single_leg",
+        "name": {
+          "en": "Single leg",
+          "de": "Einbeinig"
+        }
+      }
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "band_pull_apart",
+    "name": {
+      "en": "Band Pull-Apart",
+      "de": "Band Pull-Apart"
+    },
+    "group": "posture",
+    "equipment": [
+      "band"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 20
+    },
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Rankos tiesios, tempk gumą iki krūtinės",
+        "Pečiai toliau nuo ausų"
+      ],
+      "en": [
+        "Arms long, pull the band to the chest",
+        "Shoulders away from the ears"
+      ],
+      "de": [
+        "Arme lang, Band bis zur Brust ziehen",
+        "Schultern weg von den Ohren"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/SuvO4TBwSu4?si=S3fSTDQcQuEeGWoP"
+      },
+      {
+        "url": "https://youtube.com/shorts/pChpCfpLxgI?si=pg58wFQfGU4gMeUo"
+      }
+    ],
+    "alternatives": [
+      "prone_y_t_raise"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "band_curl",
+    "name": {
+      "en": "Band Curl",
+      "de": "Band-Curl"
+    },
+    "group": "pull",
+    "equipment": [
+      "band"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 25
+    },
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Alkūnės lieka prie šonų",
+        "3 sek. žemyn"
+      ],
+      "en": [
+        "Elbows stay at your sides",
+        "3 seconds down"
+      ],
+      "de": [
+        "Ellbogen bleiben am Körper",
+        "3 Sek runter"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/20xtfGZ37nw?si=xu8jMWB51sY5JbVM"
+      }
+    ],
+    "alternatives": [
+      "biceps_curl"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "band_lateral_raise",
+    "name": {
+      "en": "Band Lateral Raise",
+      "de": "Band-Seitheben"
+    },
+    "group": "push",
+    "equipment": [
+      "band"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 25
+    },
+    "restSec": 45,
+    "cues": {
+      "lt": [
+        "Tik iki pečių aukščio",
+        "Lėtai nuleisk"
+      ],
+      "en": [
+        "Only to shoulder height",
+        "Slow on the way down"
+      ],
+      "de": [
+        "Nur bis Schulterhöhe",
+        "Langsam ablassen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/yfNg5sFndbw?si=lLxOGnhTm9--VMAS"
+      },
+      {
+        "url": "https://youtu.be/ITUza1x81c0?si=Q31-kN0A_TY0qg5u"
+      }
+    ],
+    "alternatives": [
+      "lateral_raise"
+    ],
+    "progression": {
+      "type": "reps"
+    }
+  },
+  {
+    "id": "dips",
+    "name": {
+      "en": "Dips (dip station)",
+      "de": "Dips (Dip-Station)"
+    },
+    "group": "push",
+    "equipment": [
+      "dip_station"
+    ],
+    "reps": {
+      "min": 6,
+      "max": 12
+    },
+    "restSec": 90,
+    "cues": {
+      "lt": [
+        "Tik jei pečiai neskauda",
+        "Leiskis tik tiek, kiek patogu"
+      ],
+      "en": [
+        "Only with pain-free shoulders",
+        "Go down only as far as comfortable"
+      ],
+      "de": [
+        "Nur mit schmerzfreien Schultern",
+        "Nur so tief wie angenehm"
+      ]
+    },
+    "videos": [],
+    "alternatives": [
+      "push_up"
+    ],
+    "progression": {
+      "type": "reps"
+    },
+    "locked": true,
+    "note": {
+      "lt": "Numatyta vėliau: ne anksčiau kaip po 6–12 mėnesių.",
+      "en": "Planned for later: at the earliest after 6–12 months.",
+      "de": "Für später vorgesehen: frühestens nach 6–12 Monaten."
+    }
+  },
+  {
+    "id": "cat_cow",
+    "name": {
+      "en": "Cat-Cow",
+      "de": "Katze-Kuh"
+    },
+    "group": "mobility",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 6,
+      "max": 8
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Maža amplitudė, lėtai",
+        "Kvėpuok kartu su judesiu"
+      ],
+      "en": [
+        "Small range of motion, slowly",
+        "Breathe with the movement"
+      ],
+      "de": [
+        "Kleiner Bewegungsumfang, langsam",
+        "Mit der Bewegung atmen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/QA8_d7Lalso?si=BOvuAt14jF7NkG4E"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "open_book",
+    "name": {
+      "en": "Open Book",
+      "de": "Offenes Buch"
+    },
+    "group": "mobility",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 6,
+      "max": 8
+    },
+    "perSide": true,
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Gulėdamas ant šono atsuk viršutinę ranką",
+        "Akimis sek ranką"
+      ],
+      "en": [
+        "Lie on your side, open the top arm",
+        "Follow the hand with your eyes"
+      ],
+      "de": [
+        "In Seitlage den oberen Arm aufdrehen",
+        "Mit den Augen der Hand folgen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/iToY215RGAQ?si=JjXoiMv083sivF0N"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "half_kneeling_hip_flexor_stretch",
+    "name": {
+      "en": "Hip Flexor Stretch",
+      "de": "Hüftbeuger-Dehnung"
+    },
+    "group": "mobility",
+    "equipment": [
+      "mat"
+    ],
+    "reps": {
+      "min": 30,
+      "max": 30,
+      "unit": "seconds"
+    },
+    "perSide": true,
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Klūpant ant vieno kelio įtempk užpakalinį sėdmenį",
+        "Švelniai stumk klubus į priekį"
+      ],
+      "en": [
+        "Half-kneeling, squeeze the back glute",
+        "Push the hips gently forward"
+      ],
+      "de": [
+        "Im Halbkniestand das hintere Gesäß anspannen",
+        "Hüfte sanft nach vorn schieben"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/MSiggA_klyA?si=a2w1-UoVqm8AdIfK"
+      },
+      {
+        "url": "https://youtube.com/shorts/FoiLKTWVeRU?si=TwBgyL5UJ93EpkLj"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "doorway_chest_stretch",
+    "name": {
+      "en": "Doorway Chest Stretch",
+      "de": "Brustdehnung im Türrahmen"
+    },
+    "group": "mobility",
+    "equipment": [],
+    "reps": {
+      "min": 30,
+      "max": 30,
+      "unit": "seconds"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Dilbiai ant durų staktos, žingsnis į priekį",
+        "Tempk švelniai, be skausmo"
+      ],
+      "en": [
+        "Forearms on the door frame, step forward",
+        "Gentle stretch, no pain"
+      ],
+      "de": [
+        "Unterarme an den Türrahmen, Schritt nach vorn",
+        "Sanft dehnen, ohne Schmerz"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtube.com/shorts/PWGuI3rTRx0?si=l6EEXv4UsOBznQGf"
+      },
+      {
+        "url": "https://youtu.be/xLg4stqpHRw?si=N7etSLJxEPeiUYqZ"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "wall_slide",
+    "name": {
+      "en": "Wall Slide",
+      "de": "Wall Slides"
+    },
+    "group": "mobility",
+    "equipment": [],
+    "reps": {
+      "min": 6,
+      "max": 8
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Nugara ir galva prie sienos",
+        "Lėtai slink rankas aukštyn"
+      ],
+      "en": [
+        "Back and head against the wall",
+        "Slide the arms up slowly"
+      ],
+      "de": [
+        "Rücken und Kopf an der Wand",
+        "Arme langsam nach oben gleiten lassen"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/HXZQzLVyn5Q?si=oj7WNiR0x0INqpqZ"
+      },
+      {
+        "url": "https://youtube.com/shorts/i_0zLUcE-zk?si=wzJl4-CMG2wyPvux"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "chin_tuck",
+    "name": {
+      "en": "Chin Tuck",
+      "de": "Kinn zurück"
+    },
+    "group": "mobility",
+    "equipment": [],
+    "reps": {
+      "min": 5,
+      "max": 5
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "5 × 3 sek., švelnus „dvigubas smakras“",
+        "Tik jei neskauda"
+      ],
+      "en": [
+        "5 × 3 seconds, gentle double chin",
+        "Only if pain-free"
+      ],
+      "de": [
+        "5 × 3 Sek, sanftes Doppelkinn",
+        "Nur wenn schmerzfrei"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/u8C5LgpK3r4?si=m1cmZTOQWvRWHcDA"
+      }
+    ],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "rower",
+    "name": {
+      "en": "Rowing Machine",
+      "de": "Ruderergometer"
+    },
+    "group": "cardio",
+    "equipment": [
+      "rower"
+    ],
+    "reps": {
+      "min": 20,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Pirma kojos, tada liemuo, tada rankos – atgal atvirkščiai",
+        "Sklendė 3–5, nugara tiesi",
+        "Ramiai: 20–24 yriai per minutę, gali kalbėti"
+      ],
+      "en": [
+        "Legs, then body, then arms – back in reverse",
+        "Damper 3–5, long back",
+        "Easy: 20–24 strokes per minute, talking possible"
+      ],
+      "de": [
+        "Erst Beine, dann Oberkörper, dann Arme – zurück umgekehrt",
+        "Klappe 3–5, Rücken lang",
+        "Locker: 20–24 Schläge pro Minute, Sprechen möglich"
+      ]
+    },
+    "videos": [
+      {
+        "url": "https://youtu.be/ZN0J6qKCIrI?si=WWEeUtJ9acwpjzbV"
+      },
+      {
+        "url": "https://youtu.be/QPvYrfyGHi8?si=DrQyZJbd0fR76c1f"
+      },
+      {
+        "url": "https://youtube.com/shorts/cGy29PC4oPk?si=Kf6mynklhDojXvgt"
+      }
+    ],
+    "alternatives": [
+      "bike"
+    ],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "bike",
+    "name": {
+      "en": "Exercise Bike",
+      "de": "Fahrrad-Ergometer"
+    },
+    "group": "cardio",
+    "equipment": [
+      "bike"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Apie 80 apsukų per minutę, gali kalbėti",
+        "Geriausias pasirinkimas, kai skauda nugarą"
+      ],
+      "en": [
+        "About 80 rpm, talking possible",
+        "Best choice on back-pain days"
+      ],
+      "de": [
+        "Ca. 80 Umdrehungen pro Minute, Sprechen möglich",
+        "Bei Rückenbeschwerden die beste Wahl"
+      ]
+    },
+    "videos": [],
+    "alternatives": [
+      "rower"
+    ],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "treadmill_walk",
+    "name": {
+      "en": "Treadmill Incline Walk",
+      "de": "Laufband gehen mit Steigung"
+    },
+    "group": "cardio",
+    "equipment": [
+      "treadmill"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Nuolydis 5–10 %, žvalus tempas",
+        "Nesilaikyk už turėklų"
+      ],
+      "en": [
+        "Incline 5–10 %, brisk pace",
+        "Don't hold on to the handrails"
+      ],
+      "de": [
+        "Steigung 5–10 %, zügiges Tempo",
+        "Nicht an den Griffen festhalten"
+      ]
+    },
+    "videos": [],
+    "alternatives": [
+      "bike"
+    ],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "elliptical",
+    "name": {
+      "en": "Elliptical",
+      "de": "Crosstrainer"
+    },
+    "group": "cardio",
+    "equipment": [
+      "elliptical"
+    ],
+    "reps": {
+      "min": 15,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Tiesi laikysena, tolygus judesys"
+      ],
+      "en": [
+        "Upright posture, smooth movement"
+      ],
+      "de": [
+        "Aufrecht, gleichmäßige Bewegung"
+      ]
+    },
+    "videos": [],
+    "alternatives": [
+      "bike"
+    ],
+    "progression": {
+      "type": "none"
+    }
+  },
+  {
+    "id": "walk",
+    "name": {
+      "en": "Brisk Walk",
+      "de": "Zügiges Gehen"
+    },
+    "group": "cardio",
+    "equipment": [],
+    "reps": {
+      "min": 10,
+      "max": 20,
+      "unit": "minutes"
+    },
+    "restSec": null,
+    "cues": {
+      "lt": [
+        "Šiek tiek uždūsti, bet dar gali kalbėti",
+        "Apie 100 žingsnių per minutę, patogūs batai"
+      ],
+      "en": [
+        "Slightly out of breath, talking still possible",
+        "About 100 steps per minute, supportive shoes"
+      ],
+      "de": [
+        "Leicht außer Atem, Sprechen geht noch",
+        "Etwa 100 Schritte pro Minute, stützende Schuhe"
+      ]
+    },
+    "videos": [],
+    "alternatives": [],
+    "progression": {
+      "type": "none"
+    }
+  }
+]

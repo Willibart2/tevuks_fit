@@ -185,7 +185,7 @@ Am einfachsten folgt er einem **YouTube-Mobilitätsvideo** von 10–15 Minuten. 
 | --- | --- | --- |
 | Split Squat (Ausfallschritt am Platz), anfangs mit Halt | 2–3 × 10–15 je Bein | Kurz, kontrolliert, gut für Knie und Füße |
 | Einarmiges Kurzhantelrudern auf der Bank (oder Band-Rudern) | 2–3 × 12–20 je Seite | Schulterblätter zusammen, oben 1 Sek halten |
-| Einarmiges Kurzhantel-Schulterdrücken im Halbkniestand (Knie auf der Matte) | 2–3 × 10–15 je Seite | Gesäß anspannen, kein Hohlkreuz. Nur wenn schulter- und nackenschmerzfrei |
+| Kurzhantel-Schulterdrücken im Stehen | 2–3 × 10–15 | Gesäß und Bauch anspannen, kein Hohlkreuz. Nur wenn schulter- und nackenschmerzfrei |
 | Y-T-Heben in Bauchlage auf der Matte, erst ohne Gewicht, später 1–2 kg | 2–3 × 8–12 | Wichtigste Haltungsübung. Stirn auf ein gefaltetes Handtuch, Nacken lang |
 | Rumänisches Kreuzheben mit Kurzhanteln, später Langhantel | 2–3 × 12–15 | Hüfte nach hinten, Knie leicht gebeugt, Rücken neutral |
 | Seitstütz auf Knien, später auf Füßen | 2 × 20–40 Sek je Seite |  |

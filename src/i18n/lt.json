@@ -1,0 +1,137 @@
+{
+  "app": {
+    "name": "Tevuks Fit"
+  },
+  "lang": {
+    "lt": "Lietuvių",
+    "en": "English",
+    "de": "Deutsch"
+  },
+  "nav": {
+    "today": "Šiandien",
+    "exercises": "Pratimai",
+    "history": "Istorija",
+    "settings": "Nustatymai"
+  },
+  "common": {
+    "back": "Atgal",
+    "yes": "Taip",
+    "no": "Ne",
+    "continue": "Toliau",
+    "loading": "Įkeliama…"
+  },
+  "banner": {
+    "secondDevice": "Tai ne pagrindinis įrenginys: įrašai čia nepateks į istoriją.",
+    "update": "Yra atnaujinimas",
+    "reload": "Įkelti iš naujo",
+    "offlineReady": "Paruošta – programėlė dabar veikia ir be interneto.",
+    "close": "Uždaryti"
+  },
+  "onboarding": {
+    "welcomeTitle": "Sveikas!",
+    "welcomeText": "Ši programėlė ves tave per treniruočių planą. Pirmiausia – trys trumpi klausimai.",
+    "chooseLanguage": "Pasirink kalbą",
+    "mainDeviceTitle": "Ar tai tavo pagrindinis telefonas treniruotėms?",
+    "mainDeviceText": "Tavo duomenys saugomi tik šiame telefone. Treniruokis su vienu telefonu. Vėliau pereiti į kitą telefoną galima per atsarginę kopiją.",
+    "mainDeviceYes": "Taip, treniruojuosi su šiuo telefonu",
+    "mainDeviceNo": "Ne, tai antras įrenginys",
+    "startDateTitle": "Kada prasideda 1-oji treniruočių savaitė?",
+    "startDateText": "Nuo šios dienos planas skaičiuoja treniruočių savaites. Vėliau tai galėsi pakeisti nustatymuose.",
+    "start": "Pradedam"
+  },
+  "today": {
+    "greetingMorning": "Labas rytas!",
+    "greetingDay": "Labas!",
+    "greetingEvening": "Labas vakaras!",
+    "startsIn_one": "1-oji treniruočių savaitė prasidės po {count} dienos.",
+    "startsIn_few": "1-oji treniruočių savaitė prasidės po {count} dienų.",
+    "startsIn_many": "1-oji treniruočių savaitė prasidės po {count} dienos.",
+    "startsIn_other": "1-oji treniruočių savaitė prasidės po {count} dienų.",
+    "startsTomorrow": "1-oji treniruočių savaitė prasideda rytoj.",
+    "startsToday": "1-oji treniruočių savaitė prasideda šiandien.",
+    "startsOn": "Pradžia: {date}",
+    "started": "Treniruotės prasidėjo {date}.",
+    "comingSoon": "Dienos planas atsiras kitoje versijoje. Kol kas pažiūrėk pratimus.",
+    "openLibrary": "Atidaryti pratimus"
+  },
+  "exercises": {
+    "title": "Pratimai",
+    "search": "Ieškoti pratimo",
+    "noResults": "Pratimas nerastas.",
+    "later": "Vėliau",
+    "lockedHint": "Planas jį atrakins vėliau.",
+    "perSide": "kiekvienai pusei",
+    "rest": "Poilsis {sec} s",
+    "tempo": "Tempas {tempo}",
+    "tempoHint": "sekundės žemyn – pauzė – aukštyn",
+    "technique": "Technika",
+    "videos": "Vaizdo įrašai",
+    "video": "Vaizdo įrašas {n}",
+    "videoSingle": "Vaizdo įrašas",
+    "variants": "Variantai",
+    "alternatives": "Alternatyvos",
+    "equipment": "Įranga",
+    "optional": "nebūtina",
+    "noEquipment": "Įrangos nereikia",
+    "performance": "Tavo rezultatai",
+    "noEntries": "Įrašų dar nėra. Jie atsiras po pirmosios treniruotės.",
+    "mobilityVideos": "Mobilumo vaizdo įrašai",
+    "minutes": "{n} min.",
+    "opensYoutube": "Atsidaro YouTube"
+  },
+  "target": {
+    "reps": "{min}–{max} kartų",
+    "repsFixed": "{n} kartai",
+    "seconds": "{min}–{max} s",
+    "secondsFixed": "{n} s",
+    "meters": "{min}–{max} m",
+    "metersFixed": "{n} m",
+    "minutes": "{min}–{max} min.",
+    "minutesFixed": "{n} min."
+  },
+  "group": {
+    "legs": "Kojos",
+    "push": "Stūmimas",
+    "pull": "Traukimas",
+    "core": "Liemuo",
+    "posture": "Laikysena",
+    "mobility": "Mobilumas",
+    "cardio": "Kardio"
+  },
+  "equipment": {
+    "dumbbell": "Hantelės",
+    "bench": "Suolas",
+    "mat": "Kilimėlis",
+    "band": "Pasipriešinimo guma",
+    "barbell": "Štanga",
+    "chair": "Kėdė, lova ar suolas",
+    "dip_station": "Lygiagretės",
+    "rower": "Irklavimo treniruoklis",
+    "bike": "Dviračio treniruoklis",
+    "treadmill": "Bėgimo takelis",
+    "elliptical": "Elipsinis treniruoklis"
+  },
+  "mobilityType": {
+    "short": "trumpas",
+    "gentle": "švelnus",
+    "back": "nugarai",
+    "full": "visam kūnui"
+  },
+  "history": {
+    "title": "Istorija",
+    "comingSoon": "Vėlesnėje versijoje čia matysi savo pažangos kreives ir kalendorių."
+  },
+  "settings": {
+    "title": "Nustatymai",
+    "language": "Kalba",
+    "mainDevice": "Pagrindinis įrenginys",
+    "mainDeviceHint": "Treniruokis tik su vienu telefonu, kad visi įrašai būtų vienoje vietoje.",
+    "isMainDevice": "Tai mano pagrindinis įrenginys",
+    "startDate": "1-osios treniruočių savaitės pradžia",
+    "storage": "Saugykla",
+    "storagePersisted": "Apsaugota: naršyklė duomenų neištrins.",
+    "storageNotPersisted": "Neapsaugota. Patarimas: įdiek programėlę pagrindiniame ekrane.",
+    "privacy": "Visi duomenys lieka šiame įrenginyje. Jokios paskyros, jokio sekimo.",
+    "version": "Versija {v}"
+  }
+}
