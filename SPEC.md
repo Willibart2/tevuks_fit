@@ -67,6 +67,7 @@ Die App gibt es auf Litauisch, Englisch und Deutsch. Standard ist Litauisch, ums
 - Oben die **Wochenziele** als Fortschrittsringe oder Balken: Kraft 0/3, Zirkel 0/2–3, Rudern 0/2, langes Cardio 0/1 (jeweils mit aktueller Dauer, z. B. „je 20–25 Min“), Mobilität und Gehen als Tageshäkchen. Welche Ziele erscheinen, richtet sich nach der Trainingswoche aus `plan.json`: z. B. Zirkel erst ab Woche 3, Intervalle ab Phase 3.
 - Darunter **ein großer Vorschlag für die nächste Einheit**, abhängig von Tageszeit, Wochenfortschritt und den Regeln (z. B. morgens nur leise Einheiten, keine Kraft an zwei Tagen hintereinander). Daneben „Andere Einheit wählen“.
 - Schnell-Knöpfe: „Spaziergang eintragen“ (Minuten, ein Tipp), „Mobilität erledigt“, „Alkoholfreier Tag“.
+  - **Spaziergang eintragen:** kein Zähler, nur Eintragen. Antippen öffnet die Auswahl 10 / 15 / 20 / 30 / 45 / 60 Min oder „Andere“ (eigene Zahl, z. B. 50 Min Mittagspause), dazu ein Schalter **„mit Stöcken (Nordic Walking)“**, der sich die letzte Wahl merkt. Jeder Gang wird einzeln gespeichert und pro Tag zusammengezählt („Heute: 3 Gänge · 80 Min“), Nachtragen für gestern ist möglich. Gehen und Nordic Walking zählen **nie** als Cardio-Einheit für das Wochenziel, nur als Tagesgewohnheit.
 - Umschalter **Zuhause / Hotelzimmer / Hotelgym**. Er bestimmt, welche Varianten vorgeschlagen werden.
 
 ### 2. Ampel vor jeder Einheit
