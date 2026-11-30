@@ -3,6 +3,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { exerciseName, getExercise, text } from '../data';
 import type { AppSettings, SetRecord } from '../db/db';
 import { ProgressSuggestions } from './ProgressSuggestions';
+import { PhotoAttach } from '../components/PhotoAttach';
+import { useSessionPhotos } from '../db/measurements';
 import { lastSetsForExercise, updateSession, useSession } from '../db/sessions';
 import { useI18n } from '../i18n/useI18n';
 import { improvements, pacePer500 } from '../logic/compare';
@@ -13,6 +15,7 @@ import { href } from '../router';
 export function Summary({ id, settings }: { id: string; settings: AppSettings }) {
   const { t, lang, num } = useI18n();
   const data = useSession(id);
+  const photos = useSessionPhotos(id);
   const session = data?.session;
   const sets = data?.sets ?? [];
 
@@ -123,7 +126,8 @@ export function Summary({ id, settings }: { id: string; settings: AppSettings })
       {isCardio && (
         <section className="card">
           <h2>{t('summary.cardioValues')}</h2>
-          <p className="muted small">{t('summary.photoLater')}</p>
+          <p className="muted small">{t('summary.photoHint')}</p>
+          <PhotoAttach photos={photos} kind="display" date={session.date} sessionId={session.id} />
           <div className="field-grid">
             <label className="field">
               <span>{t('summary.minutes')}</span>

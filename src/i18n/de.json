@@ -88,7 +88,10 @@
     "missingOther_other": "{count} weitere Einheiten (Rudern, Zirkel oder lang)",
     "quickWalk": "Spaziergang",
     "quickMobility": "Mobilität erledigt",
-    "quickAlcoholFree": "Alkoholfreier Tag"
+    "quickAlcoholFree": "Alkoholfreier Tag",
+    "quickSteps": "Schritte",
+    "testCardTitle": "4-Wochen-Test diese Woche",
+    "testCardText": "Ca. 30 Minuten. Tippe hier, wir gehen Schritt für Schritt durch."
   },
   "exercises": {
     "title": "Übungen",
@@ -188,7 +191,12 @@
     "walksTitle": "Spaziergänge am {date}",
     "more": "Ältere Wochen anzeigen",
     "deleteShort": "Löschen",
-    "redDay": "roter Tag"
+    "redDay": "roter Tag",
+    "tab": {
+      "list": "Liste",
+      "calendar": "Kalender",
+      "curves": "Kurven"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -245,7 +253,9 @@
     "removePlate": "Entfernen",
     "dumbbellRange": "Eine Hantel: {one} · zwei gleichzeitig: je {two}",
     "barbellRange": "Möglich: {list} kg",
-    "resetEquipment": "Auf die ursprüngliche Ausstattung zurücksetzen"
+    "resetEquipment": "Auf die ursprüngliche Ausstattung zurücksetzen",
+    "askAlcohol": "Morgens fragen: alkoholfreier Tag?",
+    "stepsEnabled": "Schritte erfassen"
   },
   "location": {
     "home": "Zuhause",
@@ -385,7 +395,8 @@
     "effort": "Wie anstrengend? (optional)",
     "effortScale": "1 = sehr leicht · 10 = maximal",
     "note": "Notiz (optional)",
-    "save": "Speichern"
+    "save": "Speichern",
+    "photoHint": "Foto vom Ruderdisplay – dann musst du nichts abtippen. Die Meter unten trotzdem eintragen, damit sie in der Kurve erscheinen."
   },
   "walk": {
     "title": "Spaziergang eintragen",
@@ -477,7 +488,8 @@
     "done": "geschafft",
     "youAreHere": "Du bist hier: Trainingswoche {n}.",
     "estimatedEnd": "Phasenende ca. {date}.",
-    "note": "Die Phasen 5–7 sind ein Startvorschlag und werden vor Woche 17 gemeinsam geprüft."
+    "note": "Die Phasen 5–7 sind ein Startvorschlag und werden vor Woche 17 gemeinsam geprüft.",
+    "testNow": "4-Wochen-Test öffnen"
   },
   "help": {
     "title": "So funktioniert's",
@@ -509,5 +521,128 @@
     "safetyQuestion": "Hast du eine Ablage oder einen Partner zur Sicherung?",
     "safetyYes": "Ja – Langhantel-Bankdrücken",
     "safetyNo": "Nein – Bodendrücken stattdessen"
+  },
+  "alcohol": {
+    "question": "Heute alkoholfrei?",
+    "yes": "Ja",
+    "no": "Heute nicht",
+    "later": "Später"
+  },
+  "calendar": {
+    "prev": "Vorheriger Monat",
+    "next": "Nächster Monat",
+    "legend": "K = Kraft · Z = Zirkel · R/L/I = Cardio · ● Spaziergang · ○ Mobilität · ◇ alkoholfrei · blass = zählt noch nicht",
+    "nothing": "An diesem Tag nichts eingetragen.",
+    "alcoholTitle": "Alkoholfreie Tage",
+    "alcoholStats": "Diese Woche: {week} · Dieser Monat: {month}",
+    "streak": "{n} Tage am Stück – stark!"
+  },
+  "chart": {
+    "tapHint": "Tippe auf die Kurve für die Werte.",
+    "showTable": "Als Tabelle zeigen",
+    "hideTable": "Tabelle ausblenden"
+  },
+  "curves": {
+    "weight": "Körpergewicht",
+    "weightAvg": "7-Tage-Schnitt",
+    "weightDay": "Tageswert",
+    "waist": "Bauchumfang",
+    "rowMeters": "Rudern: Meter",
+    "rowPace": "Rudern: Zeit pro 500 m",
+    "lowerIsBetter": "Niedriger ist besser.",
+    "cardioHr": "Cardio: Durchschnittspuls",
+    "bpm": "Schläge/Min",
+    "row2000": "2000-m-Test: Zeit",
+    "row2000Hr": "2000-m-Test: Puls",
+    "pushupMax": "Liegestütze am Stück",
+    "circuit": "Zirkel: Wiederholungen",
+    "exercises": "Hauptübungen",
+    "exWeight": "Schwerstes Gewicht",
+    "exReps": "Wiederholungen gesamt",
+    "empty": "Noch keine Werte. Nach den ersten Einheiten und Messungen erscheinen hier Kurven."
+  },
+  "measure": {
+    "title": "Messwerte eintragen",
+    "save": "Speichern",
+    "saved": "Gespeichert ✓",
+    "recent": "Letzte Einträge",
+    "addPosture": "Haltungsfoto aufnehmen",
+    "kind": {
+      "weight": "Gewicht",
+      "waist": "Bauchumfang",
+      "restingHr": "Ruhepuls",
+      "stiffness": "Morgensteifigkeit",
+      "vo2max": "VO2max",
+      "sleep": "Schlaf",
+      "steps": "Schritte",
+      "pushupMax": "Liegestütze",
+      "row2000Sec": "2000 m Zeit",
+      "row2000Hr": "2000 m Puls",
+      "posture": "Haltungsfoto"
+    },
+    "unit": {
+      "weight": "kg",
+      "waist": "cm",
+      "restingHr": "Schläge/Min",
+      "stiffness": "Min",
+      "vo2max": "ml/kg/min",
+      "sleep": "Std",
+      "steps": "Schritte",
+      "pushupMax": "Wdh.",
+      "row2000Sec": "m:ss",
+      "row2000Hr": "Schläge/Min"
+    },
+    "hint": {
+      "weight": "Morgens nach dem Aufstehen, vor dem Frühstück. Die Kurve zeigt den 7-Tage-Schnitt – einzelne Tage schwanken.",
+      "waist": "Alle 2 Wochen, morgens, auf Nabelhöhe, entspannt ausatmen.",
+      "restingHr": "Von der Garmin-Uhr (Wochenwert).",
+      "stiffness": "Wie viele Minuten bist du morgens steif? 0 = gar nicht.",
+      "vo2max": "Von der Garmin-Uhr.",
+      "sleep": "Durchschnittliche Stunden pro Nacht (optional, von der Uhr).",
+      "steps": "Nur ein Hinweis, kein Ziel.",
+      "pushupMax": "Saubere Liegestütze am Stück.",
+      "row2000Sec": "Zeit für 2000 m.",
+      "row2000Hr": "Durchschnittspuls beim 2000-m-Test.",
+      "posture": "Von der Seite, gleiche Stelle, gleiches Licht. Bleibt nur auf diesem Handy."
+    }
+  },
+  "photo": {
+    "title": "Foto",
+    "add": "Foto aufnehmen",
+    "saving": "Speichere …",
+    "error": "Das Foto konnte nicht gespeichert werden.",
+    "open": "Foto groß anzeigen",
+    "delete": "Foto löschen"
+  },
+  "test": {
+    "stepOf": "Test · Schritt {i} von {n}",
+    "rowTime": "Zeit (Minuten:Sekunden)",
+    "rowNote": "Zügig, aber kontrolliert (Anstrengung 6–7 von 10). Kein Maximaltest.",
+    "weightAvg": "Dein 7-Tage-Schnitt: {kg} kg",
+    "already": "Schon eingetragen: {value}",
+    "invalid": "Bitte eine gültige Zahl eingeben (Zeit z. B. 9:45).",
+    "next": "Weiter",
+    "saveNext": "Speichern und weiter",
+    "skip": "Überspringen",
+    "doneTitle": "Test geschafft!",
+    "praise": "{n} Werte besser als beim letzten Test. Sehr gut!",
+    "praiseFirst": "Danke! Das ist dein Vergleichswert für die nächsten Tests.",
+    "change": "{name}: {from} → {to}",
+    "sincePrev": "Seit dem letzten Test",
+    "sincePhaseStart": "Seit Beginn der Phase",
+    "phaseDone": "Phase {n} „{name}“ ist zu Ende",
+    "whatsNew": "Phase {n} „{name}“ bringt:",
+    "nextPhase": "Weiter zu Phase {n}",
+    "repeatPhase": "Phase wiederholen",
+    "decidedNext": "Ab nächster Woche: Phase {n}.",
+    "decidedRepeat": "Wir machen Phase {n} noch einmal. Gewichte bleiben.",
+    "toToday": "Zurück zu Heute",
+    "row": {
+      "fitter": "Rudern: Du bist fitter geworden – schneller oder mit weniger Puls.",
+      "harder": "Rudern: schneller, aber mit höherem Puls – gute Arbeit, nächstes Mal etwas ruhiger.",
+      "same": "Rudern: ungefähr wie beim letzten Mal.",
+      "slower": "Rudern: etwas langsamer als letztes Mal. Das passiert – Schlaf und Tagesform zählen mit."
+    },
+    "yourValues": "Deine Werte"
   }
 }

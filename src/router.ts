@@ -5,7 +5,7 @@ export type Route =
   | { name: 'today' }
   | { name: 'exercises' }
   | { name: 'exercise'; id: string }
-  | { name: 'history' }
+  | { name: 'history'; tab?: string }
   | { name: 'settings' }
   | { name: 'start'; id: string }
   | { name: 'play' }
@@ -13,7 +13,9 @@ export type Route =
   | { name: 'backfill' }
   | { name: 'choose' }
   | { name: 'phases' }
-  | { name: 'help'; topic?: string };
+  | { name: 'help'; topic?: string }
+  | { name: 'measure'; kind?: string }
+  | { name: 'test' };
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').split('?')[0];
@@ -22,7 +24,11 @@ export function parseHash(hash: string): Route {
     case 'exercises':
       return parts[1] ? { name: 'exercise', id: parts[1] } : { name: 'exercises' };
     case 'history':
-      return { name: 'history' };
+      return { name: 'history', tab: parts[1] };
+    case 'measure':
+      return { name: 'measure', kind: parts[1] };
+    case 'test':
+      return { name: 'test' };
     case 'settings':
       return { name: 'settings' };
     case 'start':
@@ -54,6 +60,10 @@ export function href(route: Route): string {
       return `#/summary/${encodeURIComponent(route.id)}`;
     case 'help':
       return route.topic ? `#/help/${route.topic}` : '#/help';
+    case 'history':
+      return route.tab ? `#/history/${route.tab}` : '#/history';
+    case 'measure':
+      return route.kind ? `#/measure/${route.kind}` : '#/measure';
     default:
       return `#/${route.name}`;
   }

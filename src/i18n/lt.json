@@ -94,7 +94,10 @@
     "quickWalk": "Pasivaikščiojimas",
     "quickMobility": "Mobilumas atliktas",
     "quickAlcoholFree": "Diena be alkoholio",
-    "missingStrength_few": "{count} × jėga"
+    "missingStrength_few": "{count} × jėga",
+    "quickSteps": "Žingsniai",
+    "testCardTitle": "4 savaičių testas šią savaitę",
+    "testCardText": "Apie 30 minučių. Palieskite čia – eisime žingsnis po žingsnio."
   },
   "exercises": {
     "title": "Pratimai",
@@ -194,7 +197,12 @@
     "walksTitle": "Pasivaikščiojimai {date}",
     "more": "Rodyti senesnes savaites",
     "deleteShort": "Ištrinti",
-    "redDay": "raudona diena"
+    "redDay": "raudona diena",
+    "tab": {
+      "list": "Sąrašas",
+      "calendar": "Kalendorius",
+      "curves": "Kreivės"
+    }
   },
   "settings": {
     "title": "Nustatymai",
@@ -251,7 +259,9 @@
     "removePlate": "Pašalinti",
     "dumbbellRange": "Viena hantelė: {one} · dvi kartu: po {two}",
     "barbellRange": "Galima: {list} kg",
-    "resetEquipment": "Grąžinti pradinę įrangą"
+    "resetEquipment": "Grąžinti pradinę įrangą",
+    "askAlcohol": "Ryte klausti: diena be alkoholio?",
+    "stepsEnabled": "Fiksuoti žingsnius"
   },
   "location": {
     "home": "Namie",
@@ -391,7 +401,8 @@
     "effort": "Kiek sunku buvo? (nebūtina)",
     "effortScale": "1 = labai lengva · 10 = maksimaliai",
     "note": "Pastaba (nebūtina)",
-    "save": "Išsaugoti"
+    "save": "Išsaugoti",
+    "photoHint": "Irklavimo ekrano nuotrauka – nereikia perrašinėti. Metrus žemiau vis tiek įrašykite, kad jie atsirastų kreivėje."
   },
   "walk": {
     "title": "Pažymėti pasivaikščiojimą",
@@ -483,7 +494,8 @@
     "done": "įveikta",
     "youAreHere": "Tu esi čia: {n} treniruočių savaitė.",
     "estimatedEnd": "Etapo pabaiga apie {date}.",
-    "note": "5–7 etapai yra pradinis pasiūlymas – prieš 17 savaitę juos peržiūrėsime kartu."
+    "note": "5–7 etapai yra pradinis pasiūlymas – prieš 17 savaitę juos peržiūrėsime kartu.",
+    "testNow": "Atidaryti 4 savaičių testą"
   },
   "help": {
     "title": "Kaip tai veikia",
@@ -515,5 +527,128 @@
     "safetyQuestion": "Ar turi stovą ar partnerį, kuris apdraustų?",
     "safetyYes": "Taip – štangos spaudimas gulint",
     "safetyNo": "Ne – spaudimas nuo grindų"
+  },
+  "alcohol": {
+    "question": "Šiandien be alkoholio?",
+    "yes": "Taip",
+    "no": "Šiandien ne",
+    "later": "Vėliau"
+  },
+  "calendar": {
+    "prev": "Ankstesnis mėnuo",
+    "next": "Kitas mėnuo",
+    "legend": "K = jėga · Z = ratas · R/L/I = kardio · ● pasivaikščiojimas · ○ mobilumas · ◇ be alkoholio · blyškus = dar neskaičiuojama",
+    "nothing": "Šią dieną nieko neįrašyta.",
+    "alcoholTitle": "Dienos be alkoholio",
+    "alcoholStats": "Šią savaitę: {week} · Šį mėnesį: {month}",
+    "streak": "{n} dienos iš eilės – puiku!"
+  },
+  "chart": {
+    "tapHint": "Palieskite kreivę, kad pamatytumėte reikšmes.",
+    "showTable": "Rodyti lentelę",
+    "hideTable": "Slėpti lentelę"
+  },
+  "curves": {
+    "weight": "Kūno svoris",
+    "weightAvg": "7 dienų vidurkis",
+    "weightDay": "Dienos reikšmė",
+    "waist": "Liemens apimtis",
+    "rowMeters": "Irklavimas: metrai",
+    "rowPace": "Irklavimas: laikas 500 m",
+    "lowerIsBetter": "Mažiau yra geriau.",
+    "cardioHr": "Kardio: vidutinis pulsas",
+    "bpm": "k./min",
+    "row2000": "2000 m testas: laikas",
+    "row2000Hr": "2000 m testas: pulsas",
+    "pushupMax": "Atsispaudimai iš eilės",
+    "circuit": "Ratas: pakartojimai",
+    "exercises": "Pagrindiniai pratimai",
+    "exWeight": "Didžiausias svoris",
+    "exReps": "Pakartojimų iš viso",
+    "empty": "Dar nėra reikšmių. Kreivės atsiras po pirmųjų treniruočių ir matavimų."
+  },
+  "measure": {
+    "title": "Įrašyti matavimus",
+    "save": "Išsaugoti",
+    "saved": "Išsaugota ✓",
+    "recent": "Paskutiniai įrašai",
+    "addPosture": "Fotografuoti laikyseną",
+    "kind": {
+      "weight": "Svoris",
+      "waist": "Liemens apimtis",
+      "restingHr": "Ramybės pulsas",
+      "stiffness": "Rytinis sustingimas",
+      "vo2max": "VO2max",
+      "sleep": "Miegas",
+      "steps": "Žingsniai",
+      "pushupMax": "Atsispaudimai",
+      "row2000Sec": "2000 m laikas",
+      "row2000Hr": "2000 m pulsas",
+      "posture": "Laikysenos nuotrauka"
+    },
+    "unit": {
+      "weight": "kg",
+      "waist": "cm",
+      "restingHr": "k./min",
+      "stiffness": "min",
+      "vo2max": "ml/kg/min",
+      "sleep": "val.",
+      "steps": "žingsn.",
+      "pushupMax": "kart.",
+      "row2000Sec": "m:ss",
+      "row2000Hr": "k./min"
+    },
+    "hint": {
+      "weight": "Rytą atsikėlus, prieš pusryčius. Kreivė rodo 7 dienų vidurkį – atskiros dienos svyruoja.",
+      "waist": "Kas 2 savaites, rytą, bambos aukštyje, atsipalaidavus iškvėpus.",
+      "restingHr": "Iš Garmin laikrodžio (savaitės reikšmė).",
+      "stiffness": "Kiek minučių ryte jaučiatės sustingęs? 0 = visai ne.",
+      "vo2max": "Iš Garmin laikrodžio.",
+      "sleep": "Vidutiniškai valandų per naktį (neprivaloma, iš laikrodžio).",
+      "steps": "Tik užuomina, ne tikslas.",
+      "pushupMax": "Taisyklingi atsispaudimai iš eilės.",
+      "row2000Sec": "2000 m laikas.",
+      "row2000Hr": "Vidutinis pulsas 2000 m teste.",
+      "posture": "Iš šono, toje pačioje vietoje, prie tos pačios šviesos. Lieka tik šiame telefone."
+    }
+  },
+  "photo": {
+    "title": "Nuotrauka",
+    "add": "Fotografuoti",
+    "saving": "Saugoma …",
+    "error": "Nuotraukos išsaugoti nepavyko.",
+    "open": "Rodyti nuotrauką didelę",
+    "delete": "Ištrinti nuotrauką"
+  },
+  "test": {
+    "stepOf": "Testas · {i} žingsnis iš {n}",
+    "rowTime": "Laikas (minutės:sekundės)",
+    "rowNote": "Greitai, bet kontroliuojamai (pastangos 6–7 iš 10). Ne maksimalus testas.",
+    "weightAvg": "Jūsų 7 dienų vidurkis: {kg} kg",
+    "already": "Jau įrašyta: {value}",
+    "invalid": "Įveskite tinkamą skaičių (laikas, pvz., 9:45).",
+    "next": "Toliau",
+    "saveNext": "Išsaugoti ir toliau",
+    "skip": "Praleisti",
+    "doneTitle": "Testas atliktas!",
+    "praise": "Geresnių reikšmių nei praėjusiame teste: {n}. Labai gerai!",
+    "praiseFirst": "Ačiū! Tai jūsų palyginimo taškas kitiems testams.",
+    "change": "{name}: {from} → {to}",
+    "sincePrev": "Nuo paskutinio testo",
+    "sincePhaseStart": "Nuo fazės pradžios",
+    "phaseDone": "{n} fazė „{name}“ baigta",
+    "whatsNew": "{n} fazė „{name}“ atneš:",
+    "nextPhase": "Pereiti į {n} fazę",
+    "repeatPhase": "Kartoti fazę",
+    "decidedNext": "Nuo kitos savaitės: {n} fazė.",
+    "decidedRepeat": "{n} fazę darome dar kartą. Svoriai lieka.",
+    "toToday": "Atgal į Šiandien",
+    "row": {
+      "fitter": "Irklavimas: tapote stipresnis – greičiau arba su mažesniu pulsu.",
+      "harder": "Irklavimas: greičiau, bet su didesniu pulsu – geras darbas, kitą kartą šiek tiek ramiau.",
+      "same": "Irklavimas: maždaug kaip praėjusį kartą.",
+      "slower": "Irklavimas: šiek tiek lėčiau nei praėjusį kartą. Taip būna – miegas ir dienos forma irgi svarbu."
+    },
+    "yourValues": "Jūsų reikšmės"
   }
 }

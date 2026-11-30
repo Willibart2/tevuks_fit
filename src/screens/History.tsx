@@ -11,6 +11,8 @@ import { useTraining } from '../player/training';
 import { href } from '../router';
 import { IconChevron } from '../components/Icons';
 import { Sheet } from '../components/Sheet';
+import { Calendar } from './Calendar';
+import { Curves } from './Curves';
 
 const WEEKS_PER_PAGE = 8;
 
@@ -18,7 +20,7 @@ const WEEKS_PER_PAGE = 8;
  * History grouped by week (collapsible) and day; walks of one day are one
  * line. Only the latest weeks are shown at first.
  */
-export function History({ settings }: { settings: AppSettings }) {
+export function History({ settings, tab }: { settings: AppSettings; tab?: string }) {
   const { t } = useI18n();
   const training = useTraining(settings);
   const [filter, setFilter] = useState<HistoryFilter>('all');
@@ -28,6 +30,35 @@ export function History({ settings }: { settings: AppSettings }) {
   const [walkDay, setWalkDay] = useState<SessionRecord[] | null>(null);
 
   if (!training) return null;
+  const view = tab === 'calendar' || tab === 'curves' ? tab : 'list';
+  const tabs = (
+    <div className="segmented" role="tablist" aria-label={t('history.title')}>
+      {(['list', 'calendar', 'curves'] as const).map((v) => (
+        <a
+          key={v}
+          role="tab"
+          aria-selected={view === v}
+          className={`seg-link ${view === v ? 'on' : ''}`}
+          href={href({ name: 'history', tab: v === 'list' ? undefined : v })}
+        >
+          {t(`history.tab.${v}`)}
+        </a>
+      ))}
+    </div>
+  );
+  if (view !== 'list') {
+    return (
+      <main className="screen">
+        <h1>{t('history.title')}</h1>
+        {tabs}
+        {view === 'calendar' ? (
+          <Calendar sessions={training.sessions} days={training.days} weekStart={training.state.weekStart} />
+        ) : (
+          <Curves settings={settings} sessions={training.sessions} />
+        )}
+      </main>
+    );
+  }
   const weeks = groupHistory(training.sessions, filter);
   const results = Object.fromEntries(training.state.history.map((h) => [h.weekStart, h]));
   const isOpen = (w: string) => openWeeks[w] ?? w === training.state.weekStart;
@@ -35,6 +66,7 @@ export function History({ settings }: { settings: AppSettings }) {
   return (
     <main className="screen">
       <h1>{t('history.title')}</h1>
+      {tabs}
       <a className="btn btn-secondary" href={href({ name: 'backfill' })}>
         {t('backfill.title')}
       </a>
@@ -71,7 +103,6 @@ export function History({ settings }: { settings: AppSettings }) {
           {t('history.more')}
         </button>
       )}
-      <p className="muted small history-note">{t('history.comingSoon')}</p>
       {detail && <SessionDetail id={detail} onClose={() => setDetail(null)} />}
       {walkDay && <WalkDay walks={walkDay} onClose={() => setWalkDay(null)} />}
     </main>
