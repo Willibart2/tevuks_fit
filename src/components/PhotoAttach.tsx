@@ -29,9 +29,9 @@ export function PhotoThumb({ photo, onOpen }: { photo: PhotoRecord; onOpen: () =
 
 function PhotoView({ photo, onClose, onDelete }: { photo: PhotoRecord; onClose: () => void; onDelete: () => void }) {
   const url = usePhotoUrl(photo.blob);
-  const { t } = useI18n();
+  const { t, date } = useI18n();
   return (
-    <Sheet title={t('photo.title')} onClose={onClose}>
+    <Sheet title={`${t('photo.title')} · ${date(new Date(`${photo.date}T12:00:00`), 'long')}`} onClose={onClose}>
       {url && <img className="photo-full" src={url} alt={t('photo.title')} />}
       <button type="button" className="link-btn danger" onClick={onDelete}>
         {t('photo.delete')}
@@ -48,6 +48,7 @@ export function PhotoAttach({
   sessionId,
   testId,
   label,
+  readOnly,
 }: {
   photos: PhotoRecord[] | undefined;
   kind: PhotoRecord['kind'];
@@ -55,6 +56,8 @@ export function PhotoAttach({
   sessionId?: string;
   testId?: string;
   label?: string;
+  /** Only show the photos (no "add" button). */
+  readOnly?: boolean;
 }) {
   const { t } = useI18n();
   const [busy, setBusy] = useState(false);
@@ -66,6 +69,7 @@ export function PhotoAttach({
         {(photos ?? []).map((p) => (
           <PhotoThumb key={p.id} photo={p} onOpen={() => setOpen(p)} />
         ))}
+        {!readOnly && (
         <label className={`photo-add ${busy ? 'busy' : ''}`}>
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
@@ -94,6 +98,7 @@ export function PhotoAttach({
             }}
           />
         </label>
+        )}
       </div>
       {error && <p className="muted small">{t('photo.error')}</p>}
       {open && (

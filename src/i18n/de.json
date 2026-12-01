@@ -571,7 +571,7 @@
       "weight": "Gewicht",
       "waist": "Bauchumfang",
       "restingHr": "Ruhepuls",
-      "stiffness": "Morgensteifigkeit",
+      "stiffness": "Rückenschmerz am Morgen",
       "vo2max": "VO2max",
       "sleep": "Schlaf",
       "steps": "Schritte",
@@ -596,7 +596,7 @@
       "weight": "Morgens nach dem Aufstehen, vor dem Frühstück. Die Kurve zeigt den 7-Tage-Schnitt – einzelne Tage schwanken.",
       "waist": "Alle 2 Wochen, morgens, auf Nabelhöhe, entspannt ausatmen.",
       "restingHr": "Von der Garmin-Uhr (Wochenwert).",
-      "stiffness": "Wie viele Minuten bist du morgens steif? 0 = gar nicht.",
+      "stiffness": "Wie viele Minuten schmerzt der Rücken morgens? 0 = gar nicht.",
       "vo2max": "Von der Garmin-Uhr.",
       "sleep": "Durchschnittliche Stunden pro Nacht (optional, von der Uhr).",
       "steps": "Nur ein Hinweis, kein Ziel.",
@@ -643,6 +643,19 @@
       "same": "Rudern: ungefähr wie beim letzten Mal.",
       "slower": "Rudern: etwas langsamer als letztes Mal. Das passiert – Schlaf und Tagesform zählen mit."
     },
-    "yourValues": "Deine Werte"
+    "yourValues": "Deine Werte",
+    "back": "Zurück zum vorigen Schritt",
+    "resumeHint": "Du kannst jederzeit aufhören – beim nächsten Öffnen geht es hier weiter, Eingetragenes bleibt.",
+    "edit": "Werte ändern"
+  },
+  "tests": {
+    "title": "Tests & Fotos",
+    "tests": "Bisherige Tests",
+    "noTests": "Noch kein Test gemacht.",
+    "unfinished": "nicht fertig",
+    "noValues": "Keine Werte eingetragen.",
+    "posture": "Haltungsfotos",
+    "display": "Fotos vom Ruderdisplay",
+    "noPhotos": "Noch keine Fotos."
   }
 }

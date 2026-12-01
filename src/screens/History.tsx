@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { exerciseName, getExercise, text } from '../data';
 import type { AppSettings, SessionRecord } from '../db/db';
 import { deleteSession, useSession } from '../db/sessions';
+import { useSessionPhotos } from '../db/measurements';
+import { PhotoAttach } from '../components/PhotoAttach';
 import { useI18n } from '../i18n/useI18n';
 import { formatTime } from '../i18n';
 import { parseISODate } from '../logic/dates';
@@ -236,6 +238,7 @@ function WalkDay({ walks, onClose }: { walks: SessionRecord[]; onClose: () => vo
 function SessionDetail({ id, onClose }: { id: string; onClose: () => void }) {
   const { t, lang, num } = useI18n();
   const data = useSession(id);
+  const photos = useSessionPhotos(id);
   const [confirm, setConfirm] = useState(false);
   if (!data?.session) return null;
   const s = data.session;
@@ -280,6 +283,7 @@ function SessionDetail({ id, onClose }: { id: string; onClose: () => void }) {
           </li>
         )}
       </ul>
+      {photos && photos.length > 0 && <PhotoAttach photos={photos} kind="display" date={s.date} sessionId={s.id} readOnly />}
       {confirm ? (
         <div className="choice-list">
           <p>{t('history.deleteConfirm')}</p>

@@ -571,7 +571,7 @@
       "weight": "Weight",
       "waist": "Waist",
       "restingHr": "Resting heart rate",
-      "stiffness": "Morning stiffness",
+      "stiffness": "Morning back pain",
       "vo2max": "VO2max",
       "sleep": "Sleep",
       "steps": "Steps",
@@ -596,7 +596,7 @@
       "weight": "In the morning after getting up, before breakfast. The curve shows the 7-day average – single days vary.",
       "waist": "Every 2 weeks, in the morning, at navel height, breathe out relaxed.",
       "restingHr": "From the Garmin watch (weekly value).",
-      "stiffness": "How many minutes are you stiff in the morning? 0 = not at all.",
+      "stiffness": "How many minutes does your back hurt in the morning? 0 = not at all.",
       "vo2max": "From the Garmin watch.",
       "sleep": "Average hours per night (optional, from the watch).",
       "steps": "Just a hint, not a goal.",
@@ -643,6 +643,19 @@
       "same": "Rowing: about the same as last time.",
       "slower": "Rowing: a bit slower than last time. It happens – sleep and daily form count too."
     },
-    "yourValues": "Your values"
+    "yourValues": "Your values",
+    "back": "Back to previous step",
+    "resumeHint": "You can stop any time – next time it continues here, entered values stay.",
+    "edit": "Change values"
+  },
+  "tests": {
+    "title": "Tests & photos",
+    "tests": "Previous tests",
+    "noTests": "No test done yet.",
+    "unfinished": "not finished",
+    "noValues": "No values entered.",
+    "posture": "Posture photos",
+    "display": "Rower display photos",
+    "noPhotos": "No photos yet."
   }
 }
