@@ -16,6 +16,9 @@ import { useTraining, type Training } from '../player/training';
 import { href } from '../router';
 import { useNow } from '../lib/hooks';
 import { IconCheck, IconPlay } from '../components/Icons';
+import { MilestoneWatcher } from '../components/MilestoneWatcher';
+import { saveBackupFile, canShareFiles } from '../components/BackupSection';
+import { backupDue } from '../logic/milestones';
 
 export function Today({ settings }: { settings: AppSettings }) {
   // Re-render every minute and when the app comes back, so "today" stays today.
@@ -288,6 +291,28 @@ function TodayView({ settings, training }: { settings: AppSettings; training: Tr
           </a>
         )}
       </div>
+
+      {backupDue({
+        now: today.getTime(),
+        lastBackupAt: settings.lastBackupAt,
+        snoozedAt: settings.backupSnoozedAt,
+        sessions: training.sessions.filter((x) => x.workoutId !== 'walk').map((x) => x.startedAt),
+      }) && (
+        <section className="card backup-card">
+          <p className="big">{t('backup.reminderTitle')}</p>
+          <p className="muted">{t('backup.reminderText')}</p>
+          <div className="btn-row">
+            <button type="button" className="btn btn-primary" onClick={() => void saveBackupFile(canShareFiles())}>
+              {t('backup.reminderNow')}
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => void updateSettings({ backupSnoozedAt: Date.now() })}>
+              {t('backup.reminderLater')}
+            </button>
+          </div>
+        </section>
+      )}
+
+      <MilestoneWatcher settings={settings} training={training} />
     </main>
   );
 }

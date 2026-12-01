@@ -8,6 +8,8 @@ import { useSessionPhotos } from '../db/measurements';
 import { lastSetsForExercise, updateSession, useSession } from '../db/sessions';
 import { useI18n } from '../i18n/useI18n';
 import { improvements, pacePer500 } from '../logic/compare';
+import { Confetti } from '../components/Celebration';
+import { BestFanfare } from '../components/BestFanfare';
 import { formatClock } from '../logic/timer';
 import { workoutById } from '../player/engine';
 import { href } from '../router';
@@ -90,6 +92,8 @@ export function Summary({ id, settings }: { id: string; settings: AppSettings })
         </p>
       </div>
 
+      {better.length > 0 && <Confetti />}
+      {better.length > 0 && <BestFanfare settings={settings} sessionId={session.id} />}
       {better.length > 0 && (
         <section className="card card-accent">
           <h2>{t('summary.betterTitle')}</h2>

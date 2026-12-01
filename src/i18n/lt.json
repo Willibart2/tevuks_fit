@@ -97,7 +97,7 @@
     "missingStrength_few": "{count} × jėga",
     "quickSteps": "Žingsniai",
     "testCardTitle": "4 savaičių testas šią savaitę",
-    "testCardText": "Apie 30 minučių. Palieskite čia – eisime žingsnis po žingsnio."
+    "testCardText": "Apie 30 minučių. Paliesk čia – eisime žingsnis po žingsnio."
   },
   "exercises": {
     "title": "Pratimai",
@@ -402,7 +402,7 @@
     "effortScale": "1 = labai lengva · 10 = maksimaliai",
     "note": "Pastaba (nebūtina)",
     "save": "Išsaugoti",
-    "photoHint": "Irklavimo ekrano nuotrauka – nereikia perrašinėti. Metrus žemiau vis tiek įrašykite, kad jie atsirastų kreivėje."
+    "photoHint": "Irklavimo ekrano nuotrauka – nereikia perrašinėti. Metrus žemiau vis tiek įrašyk, kad jie atsirastų kreivėje."
   },
   "walk": {
     "title": "Pažymėti pasivaikščiojimą",
@@ -541,10 +541,16 @@
     "nothing": "Šią dieną nieko neįrašyta.",
     "alcoholTitle": "Dienos be alkoholio",
     "alcoholStats": "Šią savaitę: {week} · Šį mėnesį: {month}",
-    "streak": "{n} dienos iš eilės – puiku!"
+    "streak": "Be alkoholio iš eilės: {n} d. – puiku!",
+    "coastersTitle": "Padėkliukų kolekcija",
+    "coastersText_one": "Dienų be alkoholio: {count} – surinktas {count} padėkliukas.",
+    "coastersText_few": "Dienų be alkoholio: {count} – surinkti {count} padėkliukai.",
+    "coastersText_many": "Dienų be alkoholio: {count} – surinkta {count} padėkliuko.",
+    "coastersText_other": "Dienų be alkoholio: {count} – surinkta {count} padėkliukų.",
+    "coastersEmpty": "Už kiekvieną dieną be alkoholio – vienas alaus padėkliukas."
   },
   "chart": {
-    "tapHint": "Palieskite kreivę, kad pamatytumėte reikšmes.",
+    "tapHint": "Paliesk kreivę ir pamatysi reikšmes.",
     "showTable": "Rodyti lentelę",
     "hideTable": "Slėpti lentelę"
   },
@@ -617,22 +623,22 @@
     "add": "Fotografuoti",
     "saving": "Saugoma …",
     "error": "Nuotraukos išsaugoti nepavyko.",
-    "open": "Rodyti nuotrauką didelę",
+    "open": "Padidinti nuotrauką",
     "delete": "Ištrinti nuotrauką"
   },
   "test": {
     "stepOf": "Testas · {i} žingsnis iš {n}",
     "rowTime": "Laikas (minutės:sekundės)",
     "rowNote": "Greitai, bet kontroliuojamai (pastangos 6–7 iš 10). Ne maksimalus testas.",
-    "weightAvg": "Jūsų 7 dienų vidurkis: {kg} kg",
+    "weightAvg": "Tavo 7 dienų vidurkis: {kg} kg",
     "already": "Jau įrašyta: {value}",
-    "invalid": "Įveskite tinkamą skaičių (laikas, pvz., 9:45).",
+    "invalid": "Įvesk tinkamą skaičių (laikas, pvz., 9:45).",
     "next": "Toliau",
     "saveNext": "Išsaugoti ir toliau",
     "skip": "Praleisti",
     "doneTitle": "Testas atliktas!",
     "praise": "Geresnių reikšmių nei praėjusiame teste: {n}. Labai gerai!",
-    "praiseFirst": "Ačiū! Tai jūsų palyginimo taškas kitiems testams.",
+    "praiseFirst": "Ačiū! Tai tavo palyginimo taškas kitiems testams.",
     "change": "{name}: {from} → {to}",
     "sincePrev": "Nuo paskutinio testo",
     "sincePhaseStart": "Nuo fazės pradžios",
@@ -649,9 +655,9 @@
       "same": "Irklavimas: maždaug kaip praėjusį kartą.",
       "slower": "Irklavimas: šiek tiek lėčiau nei praėjusį kartą. Taip būna – miegas ir dienos forma irgi svarbu."
     },
-    "yourValues": "Jūsų reikšmės",
+    "yourValues": "Tavo reikšmės",
     "back": "Atgal į ankstesnį žingsnį",
-    "resumeHint": "Galite bet kada sustoti – kitą kartą tęsite čia, įrašytos reikšmės lieka.",
+    "resumeHint": "Gali bet kada sustoti – kitą kartą tęsi čia, įrašytos reikšmės lieka.",
     "edit": "Keisti reikšmes"
   },
   "tests": {
@@ -663,5 +669,94 @@
     "posture": "Laikysenos nuotraukos",
     "display": "Irklavimo ekrano nuotraukos",
     "noPhotos": "Dar nėra nuotraukų."
+  },
+  "backup": {
+    "title": "Atsarginė kopija",
+    "lead": "Visi įrašai ir nuotraukos išsaugomi viename faile. Su juo duomenis gali perkelti į naują telefoną.",
+    "last": "Paskutinė kopija: {date}",
+    "never": "Kopija dar nedaryta.",
+    "share": "Išsaugoti arba nusiųsti kopiją",
+    "save": "Atsisiųsti failą",
+    "import": "Atkurti iš kopijos",
+    "shared": "Kopija išsaugota ✓",
+    "downloaded": "Kopija atsisiųsta ✓ (aplankas „Atsisiuntimai“)",
+    "error": "Nepavyko. Bandyk dar kartą.",
+    "confirmTitle": "Atkurti šią kopiją?",
+    "contains": "{date} · Treniruotės: {sessions} · Nuotraukos: {photos} · Matavimai: {measurements}",
+    "replaceWarning": "Visi šio telefono duomenys bus pakeisti kopijos duomenimis.",
+    "importConfirm": "Taip, atkurti",
+    "cancel": "Atšaukti",
+    "err": {
+      "notJson": "Šis failas nėra atsarginė kopija.",
+      "notBackup": "Šis failas nėra „Tėvukas Fit“ kopija.",
+      "newerFormat": "Ši kopija padaryta naujesne programėlės versija. Pirmiausia atnaujink programėlę."
+    },
+    "reminderTitle": "Laikas atsarginei kopijai",
+    "reminderText": "Duomenų kopija apsaugo, jei telefonui kas nors nutiktų.",
+    "reminderNow": "Daryti kopiją",
+    "reminderLater": "Vėliau"
+  },
+  "celebrate": {
+    "firstSession": "Pirmoji treniruotė!",
+    "sessions": "Treniruočių: {n}!",
+    "phase": "{n} fazė įveikta!",
+    "weight10": "Pirmą kartą po 10 kg kiekvienoje rankoje!",
+    "city": "Atvykai: {city}!",
+    "lap": "Ratas per Lietuvą įveiktas (iš viso: {n}) – vėl Vilniuje!",
+    "coasters": "Surinkta padėkliukų: {n}!",
+    "week": "Savaitės tikslas pasiektas!",
+    "birthday": "Su gimtadieniu!",
+    "anniversary_one": "{count} treniruočių metai!",
+    "anniversary_few": "{count} treniruočių metai!",
+    "anniversary_many": "{count} treniruočių metų!",
+    "anniversary_other": "{count} treniruočių metų!",
+    "sub": {
+      "sessions": "Kiekviena svarbi. Taip ir toliau!",
+      "phase": "Didelis žingsnis. Tavo kūnas pasikeitė.",
+      "weight10": "Naudojami visi svoriai. Stipru!",
+      "coasters": "Kiekviena diena be alkoholio – laimėjimas.",
+      "week": "Taiklu! Savaitė įmesta į krepšį.",
+      "birthday": "Šiandien tavo šventė.",
+      "anniversary": "Ačiū, kad nepasidavei."
+    },
+    "messageFrom": "Žinutė nuo sūnaus",
+    "victorySong": "▶ Pergalės daina",
+    "toMap": "Į žemėlapį",
+    "next": "Toliau",
+    "close": "Uždaryti"
+  },
+  "extras": {
+    "title": "Staigmenos",
+    "lead": "Mažos džiaugsmo akimirkos pasiekus etapus. Niekada treniruotės metu.",
+    "birthday": "Gimtadienis",
+    "victoryLink": "Pergalės daina (YouTube arba Spotify nuoroda)",
+    "victoryHint": "Rodoma kaip mygtukas pasiekus didelius etapus.",
+    "linkInvalid": "Įklijuok nuorodą, prasidedančią https://",
+    "sound": "Šventės garsas",
+    "soundDefault": "Įtaisyta fanfara",
+    "soundOwn": "Savas garsas iš telefono",
+    "play": "Klausyti",
+    "choose": "Pasirinkti savą",
+    "soundRemove": "Pašalinti savą garsą",
+    "soundSaved": "Garsas išsaugotas ✓",
+    "soundTooBig": "Failas per didelis (daugiausia 3 MB).",
+    "messages": "Sūnaus žinutės",
+    "messagesNone": "Neįkeltos",
+    "messagesLoaded": "Įkelta žinučių: {n}",
+    "messagesImport": "Įkelti failą",
+    "messagesSaved": "Žinutės išsaugotos ✓",
+    "messagesInvalid": "Šiame faile nėra žinučių programėlei."
+  },
+  "journey": {
+    "title": "Irklavimo kelionė",
+    "lead": "Kiekvienas nuirkluotas metras nuveda toliau per Lietuvą.",
+    "laps_one": "Įveiktas {count} ratas",
+    "laps_few": "Įveikti {count} ratai",
+    "laps_many": "Įveikta {count} rato",
+    "laps_other": "Įveikta {count} ratų",
+    "mapLabel": "Žemėlapis: paskutinis {city}, kitas {next}",
+    "next": "Kitas sustojimas – {city}, liko {km} km.",
+    "home": "Vėl namie – ratas įveiktas.",
+    "note": "Atstumai apytiksliai, pagal kelių kilometrus. Skaičiuojami irklavimo treniruoklio metrai."
   }
 }

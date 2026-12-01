@@ -8,6 +8,8 @@ import { useI18n } from '../i18n/useI18n';
 import { pacePer500 } from '../logic/compare';
 import { formatClock } from '../logic/timer';
 import { lastPerDay, rollingAverage, type Point } from '../logic/series';
+import { journeyPosition, totalRowMeters } from '../logic/milestones';
+import { journey } from '../data';
 import { href } from '../router';
 import { LineChart } from '../components/LineChart';
 
@@ -129,6 +131,15 @@ export function Curves({ settings, sessions }: { settings: AppSettings; sessions
           {t('tests.title')}
         </a>
       </div>
+      {meters.length > 0 && (() => {
+        const pos = journeyPosition(journey, totalRowMeters(sessions));
+        return (
+          <a className="card card-accent journey-teaser" href={href({ name: 'journey' })}>
+            <span className="big">{t('journey.title')}: {num(Math.floor(pos.km))} km</span>
+            <span className="muted">{t('journey.next', { km: num(Math.max(0, Math.ceil(pos.toNextKm))), city: pos.next.name })}</span>
+          </a>
+        );
+      })()}
       {withData.length > 0 && (
         <section className="group">
           <h2>{t('curves.exercises')}</h2>

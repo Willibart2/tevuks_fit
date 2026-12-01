@@ -1749,3 +1749,252 @@ h3 {
 .cal-mark-partial {
   opacity: 0.45;
 }
+
+/* ---------------------------------------------------------------- stage 5 */
+.file-btn {
+  cursor: pointer;
+  text-align: center;
+}
+.backup-card .btn-row,
+.extras-row .btn-row {
+  flex-wrap: wrap;
+}
+.extras-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.secret-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.logo-btn {
+  background: none;
+  border: 0;
+  padding: 6px;
+  border-radius: 18px;
+  cursor: pointer;
+}
+.logo-btn img {
+  border-radius: 14px;
+  display: block;
+}
+.secret-phrase {
+  text-align: center;
+  padding: 8px 0 16px;
+}
+
+/* celebration overlay */
+.celebration-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(20 12 6 / 55%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+.celebration {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: pop-in 0.35s ease-out;
+}
+.celebration-title {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  margin: 0;
+}
+.celebration-art {
+  display: flex;
+  justify-content: center;
+  min-height: 96px;
+  align-items: center;
+}
+.celebration-trophy {
+  font-size: 72px;
+  line-height: 1;
+  animation: bounce 0.9s ease-out;
+}
+.son-message {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 1.15rem;
+  text-align: left;
+  white-space: pre-line;
+}
+.son-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 4px;
+}
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 70;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 2;
+}
+.confetti-piece.round {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0.9;
+  }
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes bounce {
+  0% {
+    transform: translateY(-40px) scale(0.6);
+  }
+  60% {
+    transform: translateY(6px) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+.anim-basket .ball {
+  animation: ball-drop 1.4s ease-in 0.2s 1 both;
+}
+@keyframes ball-drop {
+  0% {
+    transform: translate(-40px, -70px);
+  }
+  50% {
+    transform: translate(0, -16px);
+  }
+  80% {
+    transform: translate(0, 26px);
+  }
+  90% {
+    transform: translate(0, 20px);
+  }
+  100% {
+    transform: translate(0, 24px);
+  }
+}
+.anim-pin {
+  animation: bounce 0.9s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .celebration,
+  .celebration-trophy,
+  .anim-pin,
+  .anim-basket .ball {
+    animation: none;
+  }
+}
+
+/* coasters */
+.coaster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.coaster-more {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* journey */
+.journey-teaser {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text);
+}
+.journey-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.journey-route {
+  fill: none;
+  stroke: var(--faint);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.journey-done {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.journey-stop {
+  fill: var(--surface);
+  stroke: var(--faint);
+  stroke-width: 2;
+}
+.journey-stop.on {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.journey-me {
+  fill: var(--chart-2);
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+.journey-label {
+  font-size: 11px;
+  fill: var(--text-2);
+  font-weight: 600;
+}
+.journey-total {
+  margin: 0;
+}
+.journey-list li.reached .result-name {
+  color: var(--accent-strong);
+}

@@ -3,6 +3,8 @@ import { updateSettings } from '../db/settings';
 import { useI18n } from '../i18n/useI18n';
 import { LanguagePicker } from '../components/LanguagePicker';
 import { SettingsTraining } from './SettingsTraining';
+import { SettingsExtras, SecretLogo } from './SettingsExtras';
+import { BackupSection } from '../components/BackupSection';
 
 export function Settings({ settings }: { settings: AppSettings }) {
   const { t, lang } = useI18n();
@@ -53,7 +55,11 @@ export function Settings({ settings }: { settings: AppSettings }) {
         ))}
       </section>
 
+      <BackupSection settings={settings} />
+
       <SettingsTraining settings={settings} />
+
+      <SettingsExtras settings={settings} />
 
       <section className="card">
         <h2>{t('settings.mainDevice')}</h2>
@@ -89,7 +95,7 @@ export function Settings({ settings }: { settings: AppSettings }) {
         <p className="muted">{t('settings.privacy')}</p>
       </section>
 
-      <p className="muted center">{t('settings.version', { v: __APP_VERSION__ })}</p>
+      <SecretLogo />
     </main>
   );
 }
