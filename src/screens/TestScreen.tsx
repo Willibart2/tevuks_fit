@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { plan, text } from '../data';
 import type { AppSettings, MeasureKind, TestRecord } from '../db/db';
@@ -16,7 +16,7 @@ import { IconBack } from '../components/Icons';
 import { PhotoAttach } from '../components/PhotoAttach';
 
 /** Test steps in the order of plan.json, with the measure kinds they store. */
-const STEP_KINDS: Record<string, MeasureKind[]> = {
+export const STEP_KINDS: Record<string, MeasureKind[]> = {
   waist: ['waist'],
   weight: ['weight'],
   row_2000: ['row2000Sec', 'row2000Hr'],
@@ -41,7 +41,8 @@ function TestFlow({ settings, training, existing, allTests }: { settings: AppSet
   const measurements = useMeasurements();
   const steps = plan.tests.filter((x) => x.id in STEP_KINDS);
   const [testId] = useState(() => existing?.id ?? newTestId());
-  const [step, setStep] = useState(existing?.completedAt ? steps.length : 0);
+  // Resume where the last visit stopped; entered values stay.
+  const [step, setStep] = useState(existing?.completedAt ? steps.length : Math.min(existing?.step ?? 0, steps.length - 1));
   const [a, setA] = useState('');
   const [b, setB] = useState('');
   const [error, setError] = useState(false);
@@ -60,11 +61,27 @@ function TestFlow({ settings, training, existing, allTests }: { settings: AppSet
     return own;
   }, [measurements, testId]);
 
+  // Prefill the fields with what was already entered for this step.
+  const loaded = measurements !== undefined;
+  useEffect(() => {
+    const id = steps[step]?.id;
+    if (!loaded || !id) return;
+    if (id === 'row_2000') {
+      setA(values.row2000Sec !== undefined ? formatClock(values.row2000Sec * 1000) : '');
+      setB(values.row2000Hr !== undefined ? String(values.row2000Hr) : '');
+    } else {
+      const k = STEP_KINDS[id][0];
+      setA(k && values[k] !== undefined ? String(values[k]).replace('.', lang === 'en' ? '.' : ',') : '');
+      setB('');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, loaded]);
+
   if (!measurements) return null;
 
   // ------------------------------------------------------------ summary
   if (step >= steps.length) {
-    return <TestSummary settings={settings} training={training} testId={testId} values={values} allTests={allTests} />;
+    return <TestSummary settings={settings} training={training} testId={testId} values={values} allTests={allTests} onEdit={() => setStep(0)} />;
   }
 
   const s = steps[step];
@@ -96,9 +113,8 @@ function TestFlow({ settings, training, existing, allTests }: { settings: AppSet
         await setTestMeasurement(testId, today, kinds[0], v);
       }
     }
-    setA('');
-    setB('');
-    if (step + 1 >= steps.length) await saveTest({ id: testId, date: today, trainingWeek: training.state.trainingWeek, phaseId: phase.id, completedAt: Date.now() });
+    const rec = await db.tests.get(testId);
+    if (rec) await saveTest({ ...rec, step: step + 1, ...(step + 1 >= steps.length ? { completedAt: rec.completedAt ?? Date.now() } : {}) });
     setStep(step + 1);
   };
 
@@ -155,6 +171,12 @@ function TestFlow({ settings, training, existing, allTests }: { settings: AppSet
       <button type="button" className="btn btn-secondary" onClick={() => void next(false)}>
         {t('test.skip')}
       </button>
+      {step > 0 && (
+        <button type="button" className="link-btn" onClick={() => setStep(step - 1)}>
+          {t('test.back')}
+        </button>
+      )}
+      <p className="muted small">{t('test.resumeHint')}</p>
     </main>
   );
 }
@@ -171,12 +193,14 @@ function TestSummary({
   testId,
   values,
   allTests,
+  onEdit,
 }: {
   settings: AppSettings;
   training: Training;
   testId: string;
   values: Record<string, number>;
   allTests: TestRecord[];
+  onEdit: () => void;
 }) {
   const { t, lang, num } = useI18n();
   const measurements = useMeasurements() ?? [];
@@ -289,6 +313,12 @@ function TestSummary({
           )}
         </section>
       )}
+      <button type="button" className="btn btn-secondary" onClick={onEdit}>
+        {t('test.edit')}
+      </button>
+      <a className="btn btn-secondary" href={href({ name: 'tests' })}>
+        {t('tests.title')}
+      </a>
       <a className="btn btn-primary btn-xl" href={href({ name: 'today' })}>
         {t('test.toToday')}
       </a>

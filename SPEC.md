@@ -115,7 +115,7 @@ Liste aller Übungen mit Suche, gruppiert nach Bereich (Beine, Drücken, Ziehen,
 ### 7. Verlauf und Körpermaße
 
 - Einfache Kurven: Körpergewicht (7-Tage-Durchschnitt), Taillenumfang, Rudern (Meter pro Einheit, Tempo pro 500 m), Durchschnittspuls pro Cardio-Einheit, VO2max, Ruhepuls, Schlaf, Gewicht und Wiederholungen pro Hauptübung, Zirkel-Wiederholungen in Runde 1.
-- Einträge für Körpergewicht (täglich möglich), Taille (alle 2 Wochen), Haltungsfoto (alle 4 Wochen), Ruhepuls und Morgensteifigkeit in Minuten.
+- Einträge für Körpergewicht (täglich möglich), Taille (alle 2 Wochen), Haltungsfoto (alle 4 Wochen), Ruhepuls und Rückenschmerz am Morgen in Minuten (früher „Morgensteifigkeit“; lt „Nugaros skausmas ryte“).
 - Kalenderansicht der Woche und des Monats mit allen Einheiten. Serie der alkoholfreien Tage.
 - **Erinnerung „alkoholfreier Tag“:** Echte Push-Benachrichtigungen brauchen einen Server und sind in Version 1 bewusst nicht enthalten. Stattdessen fragt die App beim **ersten Öffnen des Tages** mit einer kleinen Karte oben auf dem Heute-Bildschirm: „War gestern alkoholfrei?“ mit den Knöpfen **Ja** / **Nein** / später. Ein Tipp genügt, die Antwort lässt sich im Kalender nachträglich ändern. Abschaltbar in den Einstellungen („Nach alkoholfreien Tagen fragen“, Standard: an). Keine Vorwürfe bei „Nein“, nur ein neutrales „Danke, notiert“. Echte Benachrichtigungen sind für eine spätere Version mit Synchronisation vorgemerkt.
 - Alle 4 Wochen (in der leichten Woche) ein geführter **Test** mit den Messungen aus dem Trainingsplan, ergänzt um VO2max, Ruhepuls und optional Schlaf (Werte von der Garmin-Uhr).

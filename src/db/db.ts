@@ -79,6 +79,8 @@ export interface TestRecord extends BaseRecord {
   trainingWeek: number;
   phaseId: number;
   completedAt?: number;
+  /** Next step to show when the test is opened again. */
+  step?: number;
   /** Decision at the end of a phase. */
   phaseDecision?: 'next' | 'repeat';
 }

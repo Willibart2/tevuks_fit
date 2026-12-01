@@ -949,14 +949,14 @@
     {
       "id": "morning_stiffness",
       "name": {
-        "lt": "Rytinis sustingimas",
-        "en": "Morning stiffness",
-        "de": "Morgensteifigkeit"
+        "lt": "Nugaros skausmas ryte",
+        "en": "Morning back pain",
+        "de": "Rückenschmerz am Morgen"
       },
       "how": {
-        "lt": "Minutės, kol jautiesi atsipalaidavęs",
-        "en": "Minutes until you feel loose",
-        "de": "Minuten bis „locker“"
+        "lt": "Kiek minučių ryte skauda nugarą (0 = neskauda)",
+        "en": "Minutes of back pain in the morning (0 = none)",
+        "de": "Minuten Rückenschmerz am Morgen (0 = keiner)"
       }
     },
     {

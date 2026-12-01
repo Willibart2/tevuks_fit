@@ -577,7 +577,7 @@
       "weight": "Svoris",
       "waist": "Liemens apimtis",
       "restingHr": "Ramybės pulsas",
-      "stiffness": "Rytinis sustingimas",
+      "stiffness": "Nugaros skausmas ryte",
       "vo2max": "VO2max",
       "sleep": "Miegas",
       "steps": "Žingsniai",
@@ -602,7 +602,7 @@
       "weight": "Rytą atsikėlus, prieš pusryčius. Kreivė rodo 7 dienų vidurkį – atskiros dienos svyruoja.",
       "waist": "Kas 2 savaites, rytą, bambos aukštyje, atsipalaidavus iškvėpus.",
       "restingHr": "Iš Garmin laikrodžio (savaitės reikšmė).",
-      "stiffness": "Kiek minučių ryte jaučiatės sustingęs? 0 = visai ne.",
+      "stiffness": "Kiek minučių ryte skauda nugarą? 0 = visai neskauda.",
       "vo2max": "Iš Garmin laikrodžio.",
       "sleep": "Vidutiniškai valandų per naktį (neprivaloma, iš laikrodžio).",
       "steps": "Tik užuomina, ne tikslas.",
@@ -649,6 +649,19 @@
       "same": "Irklavimas: maždaug kaip praėjusį kartą.",
       "slower": "Irklavimas: šiek tiek lėčiau nei praėjusį kartą. Taip būna – miegas ir dienos forma irgi svarbu."
     },
-    "yourValues": "Jūsų reikšmės"
+    "yourValues": "Jūsų reikšmės",
+    "back": "Atgal į ankstesnį žingsnį",
+    "resumeHint": "Galite bet kada sustoti – kitą kartą tęsite čia, įrašytos reikšmės lieka.",
+    "edit": "Keisti reikšmes"
+  },
+  "tests": {
+    "title": "Testai ir nuotraukos",
+    "tests": "Ankstesni testai",
+    "noTests": "Dar nė vieno testo.",
+    "unfinished": "nebaigtas",
+    "noValues": "Reikšmių neįrašyta.",
+    "posture": "Laikysenos nuotraukos",
+    "display": "Irklavimo ekrano nuotraukos",
+    "noPhotos": "Dar nėra nuotraukų."
   }
 }

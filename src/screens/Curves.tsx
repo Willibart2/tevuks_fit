@@ -121,9 +121,14 @@ export function Curves({ settings, sessions }: { settings: AppSettings; sessions
 
   return (
     <>
-      <a className="btn btn-primary" href={href({ name: 'measure' })}>
-        {t('measure.title')}
-      </a>
+      <div className="quick-grid">
+        <a className="btn btn-primary" href={href({ name: 'measure' })}>
+          {t('measure.title')}
+        </a>
+        <a className="btn btn-secondary" href={href({ name: 'tests' })}>
+          {t('tests.title')}
+        </a>
+      </div>
       {withData.length > 0 && (
         <section className="group">
           <h2>{t('curves.exercises')}</h2>

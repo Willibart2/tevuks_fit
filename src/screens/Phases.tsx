@@ -51,6 +51,9 @@ export function Phases({ settings }: { settings: AppSettings }) {
       <a className="btn btn-secondary" href={href({ name: 'test' })}>
         {t('phases.testNow')}
       </a>
+      <a className="btn btn-secondary" href={href({ name: 'tests' })}>
+        {t('tests.title')}
+      </a>
       <p className="muted small">{t('phases.note')}</p>
     </main>
   );
