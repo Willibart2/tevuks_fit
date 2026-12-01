@@ -535,7 +535,11 @@
     "nothing": "Nothing logged on this day.",
     "alcoholTitle": "Alcohol-free days",
     "alcoholStats": "This week: {week} · This month: {month}",
-    "streak": "{n} days in a row – great!"
+    "streak": "{n} days in a row – great!",
+    "coastersTitle": "Coaster collection",
+    "coastersText_one": "{count} alcohol-free day – {count} coaster collected.",
+    "coastersText_other": "{count} alcohol-free days – {count} coasters collected.",
+    "coastersEmpty": "Every alcohol-free day earns a beer coaster."
   },
   "chart": {
     "tapHint": "Tap the curve to see the values.",
@@ -657,5 +661,90 @@
     "posture": "Posture photos",
     "display": "Rower display photos",
     "noPhotos": "No photos yet."
+  },
+  "backup": {
+    "title": "Backup",
+    "lead": "Saves all entries and photos in one file. Use it to move your data to a new phone.",
+    "last": "Last backup: {date}",
+    "never": "No backup yet.",
+    "share": "Save or send backup",
+    "save": "Download as file",
+    "import": "Restore backup",
+    "shared": "Backup saved ✓",
+    "downloaded": "Backup downloaded ✓ (\"Downloads\" folder)",
+    "error": "That did not work. Please try again.",
+    "confirmTitle": "Restore this backup?",
+    "contains": "From {date} · Sessions: {sessions} · Photos: {photos} · Measurements: {measurements}",
+    "replaceWarning": "All data on this phone will be replaced by the backup.",
+    "importConfirm": "Yes, restore",
+    "cancel": "Cancel",
+    "err": {
+      "notJson": "This file is not a backup.",
+      "notBackup": "This file is not a Tėvukas Fit backup.",
+      "newerFormat": "This backup comes from a newer app version. Please update the app first."
+    },
+    "reminderTitle": "Time for a backup",
+    "reminderText": "A copy of your data protects it in case something happens to the phone.",
+    "reminderNow": "Back up now",
+    "reminderLater": "Later"
+  },
+  "celebrate": {
+    "firstSession": "The first session!",
+    "sessions": "{n} sessions done!",
+    "phase": "Phase {n} complete!",
+    "weight10": "First time 10 kg per dumbbell!",
+    "city": "Arrived in {city}!",
+    "lap": "Lap {n} through Lithuania – back in Vilnius!",
+    "coasters": "{n} coasters collected!",
+    "week": "Weekly goal reached!",
+    "birthday": "Happy birthday!",
+    "anniversary_one": "{count} year of training!",
+    "anniversary_other": "{count} years of training!",
+    "sub": {
+      "sessions": "Every single one counts. Keep going!",
+      "phase": "A big step. Your body has changed.",
+      "weight10": "All the plates are in use. Strong!",
+      "coasters": "Every alcohol-free day is a win.",
+      "week": "Swish! The week is in the bag.",
+      "birthday": "Today you get to be celebrated.",
+      "anniversary": "Thank you for sticking with it."
+    },
+    "messageFrom": "Message from your son",
+    "victorySong": "▶ Victory song",
+    "toMap": "To the map",
+    "next": "Next",
+    "close": "Close"
+  },
+  "extras": {
+    "title": "Surprises",
+    "lead": "Small joys at milestones. Never during a workout.",
+    "birthday": "Birthday",
+    "victoryLink": "Victory song (YouTube or Spotify link)",
+    "victoryHint": "Shown as a button at big milestones.",
+    "linkInvalid": "Please paste a link starting with https://",
+    "sound": "Celebration sound",
+    "soundDefault": "Built-in fanfare",
+    "soundOwn": "Own sound from the phone",
+    "play": "Listen",
+    "choose": "Choose own",
+    "soundRemove": "Remove own sound",
+    "soundSaved": "Sound saved ✓",
+    "soundTooBig": "The file is too large (max 3 MB).",
+    "messages": "Messages from your son",
+    "messagesNone": "None loaded",
+    "messagesLoaded": "{n} messages loaded",
+    "messagesImport": "Load file",
+    "messagesSaved": "Messages saved ✓",
+    "messagesInvalid": "This file has no messages for the app."
+  },
+  "journey": {
+    "title": "Rowing journey",
+    "lead": "Every metre rowed takes you further through Lithuania.",
+    "laps_one": "{count} lap done",
+    "laps_other": "{count} laps done",
+    "mapLabel": "Map: last {city}, next {next}",
+    "next": "{km} km to {city}.",
+    "home": "Home again – one lap done.",
+    "note": "Distances are approximate road kilometres. Rower metres count."
   }
 }

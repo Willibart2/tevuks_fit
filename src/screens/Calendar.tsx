@@ -8,6 +8,7 @@ import { parseISODate, toISODate } from '../logic/dates';
 import { alcoholStats } from '../logic/series';
 import { mondayOf } from '../logic/trainingWeeks';
 import { workoutById } from '../player/engine';
+import { Coaster } from '../components/Celebration';
 
 /** Short marker per session type (letter + shape, never colour alone). */
 export const MARK: Record<string, string> = {
@@ -138,6 +139,19 @@ export function Calendar({ sessions, days, weekStart }: { sessions: SessionRecor
         <h2>{t('calendar.alcoholTitle')}</h2>
         <p>{t('calendar.alcoholStats', { week: stats.thisWeek, month: stats.thisMonth })}</p>
         {stats.streak >= 2 && <p className="big">{t('calendar.streak', { n: stats.streak })}</p>}
+      </section>
+
+      <section className="card">
+        <h2>{t('calendar.coastersTitle')}</h2>
+        <p className="muted">{free.size > 0 ? t('calendar.coastersText', { count: free.size }) : t('calendar.coastersEmpty')}</p>
+        {free.size > 0 && (
+          <div className="coaster-grid">
+            {Array.from({ length: Math.min(free.size, 40) }, (_, i) => (
+              <Coaster key={i} n={free.size - i} size={48} />
+            ))}
+            {free.size > 40 && <span className="coaster-more">+{free.size - 40}</span>}
+          </div>
+        )}
       </section>
     </>
   );

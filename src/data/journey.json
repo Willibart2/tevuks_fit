@@ -1,0 +1,24 @@
+{
+  "note": "Rowing journey through Lithuania. km = approximate road distance from the start, lat/lon for the little map. The loop ends in Vilnius and starts again.",
+  "loopKm": 772,
+  "stops": [
+    { "id": "vilnius", "name": "Vilnius", "km": 0, "lat": 54.687, "lon": 25.28, "big": true,
+      "fact": { "lt": "Namai. Čia viskas prasideda.", "en": "Home. This is where it all starts.", "de": "Zuhause. Hier fängt alles an." } },
+    { "id": "trakai", "name": "Trakai", "km": 28, "lat": 54.637, "lon": 24.934,
+      "fact": { "lt": "Salos pilis Galvės ežere.", "en": "The island castle on Lake Galvė.", "de": "Die Inselburg im Galvė-See." } },
+    { "id": "kaunas", "name": "Kaunas", "km": 103, "lat": 54.898, "lon": 23.904, "big": true,
+      "fact": { "lt": "Laikinoji sostinė ir „Žalgirio“ namai.", "en": "The interwar capital and home of Žalgiris.", "de": "Die Hauptstadt der Zwischenkriegszeit und Heimat von Žalgiris." } },
+    { "id": "raseiniai", "name": "Raseiniai", "km": 188, "lat": 55.373, "lon": 23.12,
+      "fact": { "lt": "Pusiaukelė iki jūros.", "en": "Halfway to the sea.", "de": "Halbzeit bis zum Meer." } },
+    { "id": "klaipeda", "name": "Klaipėda", "km": 313, "lat": 55.703, "lon": 21.144, "big": true,
+      "fact": { "lt": "Vienintelis Lietuvos jūrų uostas. Jūra!", "en": "Lithuania's only seaport. The sea!", "de": "Litauens einziger Seehafen. Das Meer!" } },
+    { "id": "palanga", "name": "Palanga", "km": 340, "lat": 55.918, "lon": 21.068,
+      "fact": { "lt": "Ilgasis tiltas ir saulėlydis prie jūros.", "en": "The long pier and a sunset over the sea.", "de": "Die lange Seebrücke und Sonnenuntergang am Meer." } },
+    { "id": "siauliai", "name": "Šiauliai", "km": 487, "lat": 55.934, "lon": 23.315,
+      "fact": { "lt": "Netoliese – Kryžių kalnas.", "en": "The Hill of Crosses is close by.", "de": "Ganz in der Nähe: der Berg der Kreuze." } },
+    { "id": "panevezys", "name": "Panevėžys", "km": 567, "lat": 55.734, "lon": 24.357,
+      "fact": { "lt": "Penktas pagal dydį Lietuvos miestas.", "en": "Lithuania's fifth-largest city.", "de": "Litauens fünftgrößte Stadt." } },
+    { "id": "utena", "name": "Utena", "km": 677, "lat": 55.498, "lon": 25.6,
+      "fact": { "lt": "Aukštaitijos širdyje, tarp ežerų.", "en": "In the heart of Aukštaitija, among the lakes.", "de": "Im Herzen von Aukštaitija, zwischen Seen." } }
+  ]
+}

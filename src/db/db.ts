@@ -42,6 +42,14 @@ export interface AppSettings extends BaseRecord {
   askAlcohol: boolean;
   /** Optional daily steps entry. */
   stepsEnabled: boolean;
+  /** Last backup export (ms). */
+  lastBackupAt?: number;
+  /** "Later" on the backup reminder (ms). */
+  backupSnoozedAt?: number;
+  /** Birthday as MM-DD (for a small surprise). */
+  birthday?: string;
+  /** Link to a victory song (YouTube/Spotify), opened at big milestones. */
+  victoryLink?: string;
 }
 
 export type MeasureKind =
@@ -160,6 +168,13 @@ export interface SetRecord extends BaseRecord {
   clean: boolean;
 }
 
+/** Small key-value records: own sound, milestone messages, seen milestones. */
+export interface ExtraRecord extends BaseRecord {
+  id: 'sound' | 'messages' | 'seen';
+  blob?: Blob;
+  data?: unknown;
+}
+
 export interface ActiveRecord {
   id: 'current';
   updatedAt: number;
@@ -177,6 +192,7 @@ export class TevuksDb extends Dexie {
   measurements!: EntityTable<Measurement, 'id'>;
   photos!: EntityTable<PhotoRecord, 'id'>;
   tests!: EntityTable<TestRecord, 'id'>;
+  extras!: EntityTable<ExtraRecord, 'id'>;
 
   constructor(name = 'tevuks_fit') {
     super(name);
@@ -207,6 +223,18 @@ export class TevuksDb extends Dexie {
       measurements: 'id, date, kind, testId, updatedAt',
       photos: 'id, date, kind, sessionId, testId, updatedAt',
       tests: 'id, date, updatedAt',
+    });
+    this.version(5).stores({
+      settings: 'id',
+      sessions: 'id, date, workoutId, updatedAt',
+      sets: 'id, sessionId, exerciseId, date, updatedAt',
+      active: 'id',
+      dayLog: 'id, updatedAt',
+      progress: 'id, updatedAt',
+      measurements: 'id, date, kind, testId, updatedAt',
+      photos: 'id, date, kind, sessionId, testId, updatedAt',
+      tests: 'id, date, updatedAt',
+      extras: 'id, updatedAt',
     });
   }
 }

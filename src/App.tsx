@@ -25,6 +25,7 @@ import { Help } from './screens/Help';
 import { Measure } from './screens/Measure';
 import { TestScreen } from './screens/TestScreen';
 import { Tests } from './screens/Tests';
+import { Journey } from './screens/Journey';
 import { updateDay } from './db/days';
 import { db } from './db/db';
 import { toISODate } from './logic/dates';
@@ -121,6 +122,7 @@ function Shell({ settings }: { settings: AppSettings }) {
       {route.name === 'measure' && <Measure settings={settings} kind={route.kind} />}
       {route.name === 'test' && <TestScreen settings={settings} />}
       {route.name === 'tests' && <Tests />}
+      {route.name === 'journey' && <Journey />}
       {!inWorkout && <BottomNav current={route} />}
     </div>
   );

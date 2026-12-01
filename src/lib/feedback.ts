@@ -87,3 +87,37 @@ export function signalDone(p: FeedbackPrefs) {
   }
   if (p.vibration) vibrate([120, 60, 120, 60, 300]);
 }
+
+/** Celebration fanfare (own Web Audio tones, never during a workout). */
+export function signalFanfare(p: FeedbackPrefs) {
+  if (p.sound) {
+    unlockAudio();
+    const notes: [number, number, number][] = [
+      [523, 0.12, 0],
+      [659, 0.12, 0.13],
+      [784, 0.12, 0.26],
+      [1046, 0.3, 0.39],
+      [784, 0.12, 0.72],
+      [1046, 0.6, 0.86],
+    ];
+    for (const [f, d, at] of notes) tone(f, d, 0.55, at);
+  }
+  if (p.vibration) vibrate([80, 60, 80, 60, 80, 60, 300]);
+}
+
+/** Plays the user's own sound (stored on the device); falls back to the fanfare. */
+export async function playCelebration(p: FeedbackPrefs, own?: Blob) {
+  if (own && p.sound) {
+    const url = URL.createObjectURL(own);
+    const audio = new Audio(url);
+    audio.onended = () => URL.revokeObjectURL(url);
+    try {
+      await audio.play();
+      if (p.vibration) vibrate([80, 60, 300]);
+      return;
+    } catch {
+      URL.revokeObjectURL(url);
+    }
+  }
+  signalFanfare(p);
+}

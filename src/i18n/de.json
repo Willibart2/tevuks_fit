@@ -535,7 +535,11 @@
     "nothing": "An diesem Tag nichts eingetragen.",
     "alcoholTitle": "Alkoholfreie Tage",
     "alcoholStats": "Diese Woche: {week} · Dieser Monat: {month}",
-    "streak": "{n} Tage am Stück – stark!"
+    "streak": "{n} Tage am Stück – stark!",
+    "coastersTitle": "Bierdeckel-Sammlung",
+    "coastersText_one": "{count} alkoholfreier Tag – {count} Bierdeckel gesammelt.",
+    "coastersText_other": "{count} alkoholfreie Tage – {count} Bierdeckel gesammelt.",
+    "coastersEmpty": "Für jeden alkoholfreien Tag gibt es einen Bierdeckel."
   },
   "chart": {
     "tapHint": "Tippe auf die Kurve für die Werte.",
@@ -657,5 +661,90 @@
     "posture": "Haltungsfotos",
     "display": "Fotos vom Ruderdisplay",
     "noPhotos": "Noch keine Fotos."
+  },
+  "backup": {
+    "title": "Backup",
+    "lead": "Sichert alle Einträge und Fotos in einer Datei. Damit kannst du die Daten auf ein neues Handy übertragen.",
+    "last": "Letztes Backup: {date}",
+    "never": "Noch kein Backup gemacht.",
+    "share": "Backup speichern oder senden",
+    "save": "Als Datei herunterladen",
+    "import": "Backup einspielen",
+    "shared": "Backup gespeichert ✓",
+    "downloaded": "Backup heruntergeladen ✓ (Ordner „Downloads“)",
+    "error": "Das hat nicht geklappt. Bitte noch einmal versuchen.",
+    "confirmTitle": "Dieses Backup einspielen?",
+    "contains": "Vom {date} · Einheiten: {sessions} · Fotos: {photos} · Messwerte: {measurements}",
+    "replaceWarning": "Alle Daten auf diesem Handy werden durch das Backup ersetzt.",
+    "importConfirm": "Ja, einspielen",
+    "cancel": "Abbrechen",
+    "err": {
+      "notJson": "Diese Datei ist kein Backup.",
+      "notBackup": "Diese Datei ist kein Backup von Tėvukas Fit.",
+      "newerFormat": "Dieses Backup stammt aus einer neueren App-Version. Bitte zuerst die App aktualisieren."
+    },
+    "reminderTitle": "Zeit für ein Backup",
+    "reminderText": "Eine Kopie deiner Daten schützt vor Verlust, falls dem Handy etwas passiert.",
+    "reminderNow": "Backup jetzt",
+    "reminderLater": "Später"
+  },
+  "celebrate": {
+    "firstSession": "Die erste Einheit!",
+    "sessions": "{n} Einheiten geschafft!",
+    "phase": "Phase {n} geschafft!",
+    "weight10": "Zum ersten Mal 10 kg pro Hantel!",
+    "city": "Angekommen in {city}!",
+    "lap": "Runde {n} durch Litauen geschafft – zurück in Vilnius!",
+    "coasters": "{n} Bierdeckel gesammelt!",
+    "week": "Wochenziel geschafft!",
+    "birthday": "Alles Gute zum Geburtstag!",
+    "anniversary_one": "{count} Jahr Training!",
+    "anniversary_other": "{count} Jahre Training!",
+    "sub": {
+      "sessions": "Jede einzelne zählt. Weiter so!",
+      "phase": "Ein großer Schritt. Dein Körper hat sich verändert.",
+      "weight10": "Das ganze Scheiben-Set ist in Gebrauch. Stark!",
+      "coasters": "Jeder alkoholfreie Tag ist ein Gewinn.",
+      "week": "Korb! Die Woche ist im Kasten.",
+      "birthday": "Heute darfst du dich feiern lassen.",
+      "anniversary": "Danke, dass du drangeblieben bist."
+    },
+    "messageFrom": "Nachricht von deinem Sohn",
+    "victorySong": "▶ Siegersong",
+    "toMap": "Zur Karte",
+    "next": "Weiter",
+    "close": "Schließen"
+  },
+  "extras": {
+    "title": "Überraschungen",
+    "lead": "Kleine Freuden bei Meilensteinen. Nie während eines Trainings.",
+    "birthday": "Geburtstag",
+    "victoryLink": "Siegersong (Link zu YouTube oder Spotify)",
+    "victoryHint": "Erscheint als Knopf bei großen Meilensteinen.",
+    "linkInvalid": "Bitte einen Link einfügen, der mit https:// beginnt.",
+    "sound": "Feier-Sound",
+    "soundDefault": "Eingebaute Fanfare",
+    "soundOwn": "Eigener Sound vom Handy",
+    "play": "Anhören",
+    "choose": "Eigenen wählen",
+    "soundRemove": "Eigenen Sound entfernen",
+    "soundSaved": "Sound gespeichert ✓",
+    "soundTooBig": "Die Datei ist zu groß (höchstens 3 MB).",
+    "messages": "Nachrichten vom Sohn",
+    "messagesNone": "Keine eingespielt",
+    "messagesLoaded": "{n} Nachrichten eingespielt",
+    "messagesImport": "Datei einspielen",
+    "messagesSaved": "Nachrichten gespeichert ✓",
+    "messagesInvalid": "Diese Datei enthält keine Nachrichten für die App."
+  },
+  "journey": {
+    "title": "Ruderreise",
+    "lead": "Jeder geruderte Meter bringt dich weiter durch Litauen.",
+    "laps_one": "{count} Runde geschafft",
+    "laps_other": "{count} Runden geschafft",
+    "mapLabel": "Karte: zuletzt {city}, als Nächstes {next}",
+    "next": "Noch {km} km bis {city}.",
+    "home": "Wieder zu Hause – eine Runde geschafft.",
+    "note": "Entfernungen ungefähr nach Straßenkilometern. Es zählen die Meter vom Rudergerät."
   }
 }

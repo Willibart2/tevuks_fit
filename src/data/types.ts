@@ -217,3 +217,23 @@ export interface MobilityVideo {
   minutes: number;
   type: 'short' | 'gentle' | 'back' | 'full';
 }
+
+export interface JourneyStop {
+  id: string;
+  name: string;
+  /** Approximate road km from the start of the loop. */
+  km: number;
+  lat: number;
+  lon: number;
+  big?: boolean;
+  fact: Text3;
+}
+
+export interface JourneyFile {
+  loopKm: number;
+  stops: JourneyStop[];
+}
+
+export interface FunFile {
+  phrases: Text3[];
+}

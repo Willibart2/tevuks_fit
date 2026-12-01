@@ -3,7 +3,9 @@ import exercisesJson from './exercises.json';
 import workoutsJson from './workouts.json';
 import planJson from './plan.json';
 import mobilityVideosJson from './mobility_videos.json';
-import type { Exercise, Lang, MobilityVideo, PlanFile, Text3, WorkoutsFile } from './types';
+import journeyJson from './journey.json';
+import funJson from './fun.json';
+import type { Exercise, FunFile, JourneyFile, Lang, MobilityVideo, PlanFile, Text3, WorkoutsFile } from './types';
 
 export const exercises = exercisesJson as unknown as Exercise[];
 export const workoutsFile = workoutsJson as unknown as WorkoutsFile;
@@ -11,6 +13,8 @@ export const workouts = workoutsFile.workouts;
 export const cardioSplits = workoutsFile.cardioSplits;
 export const plan = planJson as unknown as PlanFile;
 export const mobilityVideos = mobilityVideosJson as unknown as MobilityVideo[];
+export const journey = journeyJson as unknown as JourneyFile;
+export const fun = funJson as unknown as FunFile;
 
 const byId = new Map(exercises.map((e) => [e.id, e]));
 
