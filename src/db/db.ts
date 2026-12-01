@@ -38,6 +38,49 @@ export interface AppSettings extends BaseRecord {
   weekOverrides: Record<string, 'done' | 'repeat' | 'travel'>;
   /** Home equipment (defaults from plan.json). */
   equipment?: EquipmentDefaults;
+  /** Ask "Was yesterday alcohol-free?" on the first opening of the day. */
+  askAlcohol: boolean;
+  /** Optional daily steps entry. */
+  stepsEnabled: boolean;
+}
+
+export type MeasureKind =
+  | 'weight'
+  | 'waist'
+  | 'restingHr'
+  | 'stiffness'
+  | 'vo2max'
+  | 'sleep'
+  | 'steps'
+  | 'pushupMax'
+  | 'row2000Sec'
+  | 'row2000Hr';
+
+export interface Measurement extends BaseRecord {
+  date: string;
+  kind: MeasureKind;
+  value: number;
+  /** Set when the value was taken during a 4-week test. */
+  testId?: string;
+}
+
+export interface PhotoRecord extends BaseRecord {
+  date: string;
+  kind: 'display' | 'posture';
+  sessionId?: string;
+  testId?: string;
+  blob: Blob;
+  width: number;
+  height: number;
+}
+
+export interface TestRecord extends BaseRecord {
+  date: string;
+  trainingWeek: number;
+  phaseId: number;
+  completedAt?: number;
+  /** Decision at the end of a phase. */
+  phaseDecision?: 'next' | 'repeat';
 }
 
 /** One record per calendar day. */
@@ -46,6 +89,8 @@ export interface DayLog extends BaseRecord {
   location?: Location;
   mobility?: boolean;
   alcoholFree?: boolean;
+  /** The alcohol question was answered or postponed on this day. */
+  alcoholAsked?: boolean;
 }
 
 /**
@@ -127,6 +172,9 @@ export class TevuksDb extends Dexie {
   active!: EntityTable<ActiveRecord, 'id'>;
   dayLog!: EntityTable<DayLog, 'id'>;
   progress!: EntityTable<ProgressRecord, 'id'>;
+  measurements!: EntityTable<Measurement, 'id'>;
+  photos!: EntityTable<PhotoRecord, 'id'>;
+  tests!: EntityTable<TestRecord, 'id'>;
 
   constructor(name = 'tevuks_fit') {
     super(name);
@@ -146,6 +194,17 @@ export class TevuksDb extends Dexie {
       active: 'id',
       dayLog: 'id, updatedAt',
       progress: 'id, updatedAt',
+    });
+    this.version(4).stores({
+      settings: 'id',
+      sessions: 'id, date, workoutId, updatedAt',
+      sets: 'id, sessionId, exerciseId, date, updatedAt',
+      active: 'id',
+      dayLog: 'id, updatedAt',
+      progress: 'id, updatedAt',
+      measurements: 'id, date, kind, testId, updatedAt',
+      photos: 'id, date, kind, sessionId, testId, updatedAt',
+      tests: 'id, date, updatedAt',
     });
   }
 }

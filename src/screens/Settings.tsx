@@ -36,7 +36,7 @@ export function Settings({ settings }: { settings: AppSettings }) {
       <section className="card">
         <h2>{t('settings.training')}</h2>
         <p className="muted small">{t('settings.trainingHint')}</p>
-        {(['showVideos', 'showCues', 'showLastTime', 'sound', 'vibration'] as const).map((k) => (
+        {(['showVideos', 'showCues', 'showLastTime', 'sound', 'vibration', 'askAlcohol', 'stepsEnabled'] as const).map((k) => (
           <label key={k} className="switch-row">
             <span>
               {t(`settings.${k}`)}

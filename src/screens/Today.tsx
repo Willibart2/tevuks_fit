@@ -130,6 +130,44 @@ function TodayView({ settings, training }: { settings: AppSettings; training: Tr
       {!state.restart && state.repeat === 'missed' && <p className="note">{t('today.repeatWeek', { n: state.trainingWeek })}</p>}
       {state.repeat === 'travel' && <p className="note">{t('today.afterTravel', { n: state.trainingWeek })}</p>}
 
+      {settings.askAlcohol && !training.days[todayISO]?.alcoholAsked && training.days[yISO]?.alcoholFree === undefined && (
+        <section className="card ask-card">
+          <p className="big">{t('alcohol.question')}</p>
+          <div className="btn-row">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={async () => {
+                await updateDay(yISO, { alcoholFree: true });
+                await updateDay(todayISO, { alcoholAsked: true });
+              }}
+            >
+              {t('alcohol.yes')}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={async () => {
+                await updateDay(yISO, { alcoholFree: false });
+                await updateDay(todayISO, { alcoholAsked: true });
+              }}
+            >
+              {t('alcohol.no')}
+            </button>
+          </div>
+          <button type="button" className="link-btn" onClick={() => void updateDay(todayISO, { alcoholAsked: true })}>
+            {t('alcohol.later')}
+          </button>
+        </section>
+      )}
+
+      {state.light && (
+        <a className="card card-accent test-card" href={href({ name: 'test' })}>
+          <span className="big">{t('today.testCardTitle')}</span>
+          <span className="muted">{t('today.testCardText')}</span>
+        </a>
+      )}
+
       <section className="suggestion">
         <span className="suggestion-eyebrow">{t(`suggest.${suggestion.reason}`)}</span>
         <span className="suggestion-title">{text(sw.name, lang)}</span>
@@ -212,7 +250,7 @@ function TodayView({ settings, training }: { settings: AppSettings; training: Tr
         </p>
       </section>
 
-      <div className="quick-grid">
+      <div className={`quick-grid ${settings.stepsEnabled ? 'quick-grid-4' : ''}`}>
         <a className="quick-btn" href={href({ name: 'start', id: 'walk' })}>
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="13" cy="4" r="2" />
@@ -241,6 +279,14 @@ function TodayView({ settings, training }: { settings: AppSettings; training: Tr
           </svg>
           {t('today.quickAlcoholFree')}
         </button>
+        {settings.stepsEnabled && (
+          <a className="quick-btn" href={href({ name: 'measure', kind: 'steps' })}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M8 3c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM16 9c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z" />
+            </svg>
+            {t('today.quickSteps')}
+          </a>
+        )}
       </div>
     </main>
   );

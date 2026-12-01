@@ -22,6 +22,8 @@ import { Backfill } from './screens/Backfill';
 import { Choose } from './screens/Choose';
 import { Phases } from './screens/Phases';
 import { Help } from './screens/Help';
+import { Measure } from './screens/Measure';
+import { TestScreen } from './screens/TestScreen';
 import { updateDay } from './db/days';
 import { db } from './db/db';
 import { toISODate } from './logic/dates';
@@ -106,7 +108,7 @@ function Shell({ settings }: { settings: AppSettings }) {
       {route.name === 'today' && <Today settings={settings} />}
       {route.name === 'exercises' && <Exercises />}
       {route.name === 'exercise' && <ExerciseDetail id={route.id} />}
-      {route.name === 'history' && <History settings={settings} />}
+      {route.name === 'history' && <History settings={settings} tab={route.tab} />}
       {route.name === 'settings' && <Settings settings={settings} />}
       {route.name === 'start' && <WorkoutStart workoutId={route.id} settings={settings} />}
       {route.name === 'play' && <Play settings={settings} />}
@@ -115,6 +117,8 @@ function Shell({ settings }: { settings: AppSettings }) {
       {route.name === 'choose' && <Choose settings={settings} />}
       {route.name === 'phases' && <Phases settings={settings} />}
       {route.name === 'help' && <Help topic={route.topic} />}
+      {route.name === 'measure' && <Measure settings={settings} kind={route.kind} />}
+      {route.name === 'test' && <TestScreen settings={settings} />}
       {!inWorkout && <BottomNav current={route} />}
     </div>
   );

@@ -88,7 +88,10 @@
     "missingOther_other": "{count} other sessions (rowing, circuit or long)",
     "quickWalk": "Walk",
     "quickMobility": "Mobility done",
-    "quickAlcoholFree": "Alcohol-free day"
+    "quickAlcoholFree": "Alcohol-free day",
+    "quickSteps": "Steps",
+    "testCardTitle": "4-week test this week",
+    "testCardText": "About 30 minutes. Tap here, we go step by step."
   },
   "exercises": {
     "title": "Exercises",
@@ -188,7 +191,12 @@
     "walksTitle": "Walks on {date}",
     "more": "Show older weeks",
     "deleteShort": "Delete",
-    "redDay": "red day"
+    "redDay": "red day",
+    "tab": {
+      "list": "List",
+      "calendar": "Calendar",
+      "curves": "Curves"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -245,7 +253,9 @@
     "removePlate": "Remove",
     "dumbbellRange": "One dumbbell: {one} · two at once: {two} each",
     "barbellRange": "Possible: {list} kg",
-    "resetEquipment": "Reset to the original equipment"
+    "resetEquipment": "Reset to the original equipment",
+    "askAlcohol": "Ask in the morning: alcohol-free day?",
+    "stepsEnabled": "Track steps"
   },
   "location": {
     "home": "Home",
@@ -385,7 +395,8 @@
     "effort": "How hard was it? (optional)",
     "effortScale": "1 = very easy · 10 = maximum",
     "note": "Note (optional)",
-    "save": "Save"
+    "save": "Save",
+    "photoHint": "Photo of the rower display – no typing needed. Still enter the metres below so they show in the curve."
   },
   "walk": {
     "title": "Log a walk",
@@ -477,7 +488,8 @@
     "done": "done",
     "youAreHere": "You are here: training week {n}.",
     "estimatedEnd": "Phase end around {date}.",
-    "note": "Phases 5–7 are a first proposal and will be checked together before week 17."
+    "note": "Phases 5–7 are a first proposal and will be checked together before week 17.",
+    "testNow": "Open 4-week test"
   },
   "help": {
     "title": "How it works",
@@ -509,5 +521,128 @@
     "safetyQuestion": "Do you have a rack or a partner to spot you?",
     "safetyYes": "Yes – barbell bench press",
     "safetyNo": "No – floor press instead"
+  },
+  "alcohol": {
+    "question": "Alcohol-free today?",
+    "yes": "Yes",
+    "no": "Not today",
+    "later": "Later"
+  },
+  "calendar": {
+    "prev": "Previous month",
+    "next": "Next month",
+    "legend": "K = strength · Z = circuit · R/L/I = cardio · ● walk · ○ mobility · ◇ alcohol-free · faded = does not count yet",
+    "nothing": "Nothing logged on this day.",
+    "alcoholTitle": "Alcohol-free days",
+    "alcoholStats": "This week: {week} · This month: {month}",
+    "streak": "{n} days in a row – great!"
+  },
+  "chart": {
+    "tapHint": "Tap the curve to see the values.",
+    "showTable": "Show as table",
+    "hideTable": "Hide table"
+  },
+  "curves": {
+    "weight": "Body weight",
+    "weightAvg": "7-day average",
+    "weightDay": "Daily value",
+    "waist": "Waist",
+    "rowMeters": "Rowing: metres",
+    "rowPace": "Rowing: time per 500 m",
+    "lowerIsBetter": "Lower is better.",
+    "cardioHr": "Cardio: average heart rate",
+    "bpm": "bpm",
+    "row2000": "2000 m test: time",
+    "row2000Hr": "2000 m test: heart rate",
+    "pushupMax": "Push-ups in a row",
+    "circuit": "Circuit: reps",
+    "exercises": "Main exercises",
+    "exWeight": "Heaviest weight",
+    "exReps": "Total reps",
+    "empty": "No values yet. Curves appear after the first sessions and measurements."
+  },
+  "measure": {
+    "title": "Log measurements",
+    "save": "Save",
+    "saved": "Saved ✓",
+    "recent": "Recent entries",
+    "addPosture": "Take posture photo",
+    "kind": {
+      "weight": "Weight",
+      "waist": "Waist",
+      "restingHr": "Resting heart rate",
+      "stiffness": "Morning stiffness",
+      "vo2max": "VO2max",
+      "sleep": "Sleep",
+      "steps": "Steps",
+      "pushupMax": "Push-ups",
+      "row2000Sec": "2000 m time",
+      "row2000Hr": "2000 m heart rate",
+      "posture": "Posture photo"
+    },
+    "unit": {
+      "weight": "kg",
+      "waist": "cm",
+      "restingHr": "bpm",
+      "stiffness": "min",
+      "vo2max": "ml/kg/min",
+      "sleep": "h",
+      "steps": "steps",
+      "pushupMax": "reps",
+      "row2000Sec": "m:ss",
+      "row2000Hr": "bpm"
+    },
+    "hint": {
+      "weight": "In the morning after getting up, before breakfast. The curve shows the 7-day average – single days vary.",
+      "waist": "Every 2 weeks, in the morning, at navel height, breathe out relaxed.",
+      "restingHr": "From the Garmin watch (weekly value).",
+      "stiffness": "How many minutes are you stiff in the morning? 0 = not at all.",
+      "vo2max": "From the Garmin watch.",
+      "sleep": "Average hours per night (optional, from the watch).",
+      "steps": "Just a hint, not a goal.",
+      "pushupMax": "Clean push-ups in a row.",
+      "row2000Sec": "Time for 2000 m.",
+      "row2000Hr": "Average heart rate in the 2000 m test.",
+      "posture": "From the side, same spot, same light. Stays on this phone only."
+    }
+  },
+  "photo": {
+    "title": "Photo",
+    "add": "Take photo",
+    "saving": "Saving …",
+    "error": "The photo could not be saved.",
+    "open": "Show photo large",
+    "delete": "Delete photo"
+  },
+  "test": {
+    "stepOf": "Test · step {i} of {n}",
+    "rowTime": "Time (minutes:seconds)",
+    "rowNote": "Brisk but controlled (effort 6–7 of 10). Not a max test.",
+    "weightAvg": "Your 7-day average: {kg} kg",
+    "already": "Already entered: {value}",
+    "invalid": "Please enter a valid number (time e.g. 9:45).",
+    "next": "Next",
+    "saveNext": "Save and continue",
+    "skip": "Skip",
+    "doneTitle": "Test done!",
+    "praise": "{n} values better than last test. Very good!",
+    "praiseFirst": "Thanks! This is your baseline for the next tests.",
+    "change": "{name}: {from} → {to}",
+    "sincePrev": "Since the last test",
+    "sincePhaseStart": "Since the start of the phase",
+    "phaseDone": "Phase {n} “{name}” is complete",
+    "whatsNew": "Phase {n} “{name}” brings:",
+    "nextPhase": "Continue to phase {n}",
+    "repeatPhase": "Repeat phase",
+    "decidedNext": "From next week: phase {n}.",
+    "decidedRepeat": "We do phase {n} once more. Weights stay.",
+    "toToday": "Back to Today",
+    "row": {
+      "fitter": "Rowing: you got fitter – faster or with a lower heart rate.",
+      "harder": "Rowing: faster, but with a higher heart rate – good work, a bit calmer next time.",
+      "same": "Rowing: about the same as last time.",
+      "slower": "Rowing: a bit slower than last time. It happens – sleep and daily form count too."
+    },
+    "yourValues": "Your values"
   }
 }

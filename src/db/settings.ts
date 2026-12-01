@@ -19,6 +19,8 @@ export const DEFAULT_SETTINGS: Omit<AppSettings, 'updatedAt'> = {
   nordicWalking: false,
   quietBeforeHour: plan.quietBeforeHour,
   weekOverrides: {},
+  askAlcohol: true,
+  stepsEnabled: false,
 };
 
 export async function getSettings(database: TevuksDb = db): Promise<AppSettings> {
